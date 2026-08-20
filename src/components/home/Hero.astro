@@ -26,7 +26,7 @@ function trustDetail(item: (typeof hero.trust)[number]): string {
 }
 ---
 
-<section class="relative bg-off-white" aria-labelledby="hero-heading">
+<section class="relative bg-off-white [overflow-x:clip]" aria-labelledby="hero-heading">
   <div class="container-wide pt-10 md:pt-14 lg:pt-20 xl:pt-24 pb-14 lg:pb-0">
     <h1 id="hero-heading">
       <span class="block text-eyebrow text-green-deep mb-5 lg:mb-7" data-animate="fade-up">
@@ -57,9 +57,11 @@ function trustDetail(item: (typeof hero.trust)[number]): string {
         >
           {hero.lead}
         </p>
-        <div class="mt-8 flex flex-col sm:flex-row gap-3" data-animate="fade-up" data-delay="0.45">
-          <Button variant="primary" size="large" href={primaryCta.href}>{primaryCta.label}</Button>
-          <Button variant="phone" size="large" ariaLabel={`Call ${business.phone}`}>
+        <div class="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3" data-animate="fade-up" data-delay="0.45">
+          <Button variant="primary" size="large" href={primaryCta.href} class="whitespace-nowrap">
+            {primaryCta.label}
+          </Button>
+          <Button variant="phone" size="large" ariaLabel={`Call ${business.phone}`} class="whitespace-nowrap">
             Call {business.phone}
           </Button>
         </div>
@@ -67,7 +69,7 @@ function trustDetail(item: (typeof hero.trust)[number]): string {
 
       <!-- Image -->
       <figure
-        class="relative z-10 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2 lg:-mb-24 lg:self-end"
+        class="relative z-10 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2 lg:-mt-12 lg:-mb-24 lg:self-start lg:mr-[calc(-1*(max(0px,(100vw-var(--container-wide))/2)+32px))]"
         data-animate="image"
         data-delay="0.25"
       >
