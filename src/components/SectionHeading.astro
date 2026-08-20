@@ -1,0 +1,77 @@
+---
+/**
+ * SectionHeading — editorial split heading used across homepage sections.
+ *
+ *  eyebrow + large heading on the left (7/12), optional intro + link on the right (5/12),
+ *  bottom-aligned so the intro reads as a counterpoint to the heading.
+ *
+ *  tone "light" (default) for off-white/white/sage sections, "dark" for charcoal/green.
+ */
+export interface Props {
+  id: string;
+  eyebrow: string;
+  heading: string;
+  intro?: string;
+  link?: { label: string; href: string };
+  tone?: "light" | "dark";
+  /** Heading size utility. */
+  size?: "display" | "h2";
+  class?: string;
+}
+
+const {
+  id,
+  eyebrow,
+  heading,
+  intro,
+  link,
+  tone = "light",
+  size = "display",
+  class: className = "",
+} = Astro.props;
+
+const eyebrowColour = tone === "dark" ? "text-green-lime" : "text-green-deep";
+const introColour = tone === "dark" ? "text-white/75" : "text-slate";
+const linkColour =
+  tone === "dark" ? "text-white hover:text-green-lime" : "text-green-deep hover:text-green-mid";
+const headingSize = size === "display" ? "text-display-lg" : "text-h2";
+---
+
+<div class:list={["grid gap-6 lg:grid-cols-12 lg:gap-x-10 lg:items-end", className]}>
+  <div class="lg:col-span-7">
+    <p class:list={["text-eyebrow mb-5", eyebrowColour]} data-animate="fade-up">{eyebrow}</p>
+    <h2 id={id} class:list={[headingSize, "max-w-[16ch]"]} data-animate="heading">
+      {heading}
+    </h2>
+  </div>
+  {
+    (intro || link) && (
+      <div class="lg:col-span-4 lg:col-start-9 flex flex-col gap-5" data-animate="fade-up" data-delay="0.15">
+        {intro && <p class:list={["text-[1.0625rem] leading-relaxed max-w-[44ch]", introColour]}>{intro}</p>}
+        {link && (
+          <a
+            href={link.href}
+            class:list={[
+              "group inline-flex items-center gap-2 min-h-[44px] font-semibold underline-offset-[0.2em] decoration-[1.5px] hover:underline transition-colors duration-200 rounded-sm self-start",
+              linkColour,
+            ]}
+          >
+            {link.label}
+            <svg
+              class="size-4 transition-transform duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:translate-x-[3px]"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 8h10M9 4l4 4-4 4" />
+            </svg>
+          </a>
+        )}
+      </div>
+    )
+  }
+</div>

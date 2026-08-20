@@ -13,6 +13,7 @@
  *     <div data-animate="mask">…</div>
  *     <figure data-animate="image"><img …></figure>
  *     <ul data-stagger=".card" data-stagger-gap="0.08">…</ul>
+ *     <div data-parallax="8" class="parallax-media"><img …></div>
  */
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -183,6 +184,32 @@ export function staggerChildren(
   return tween.scrollTrigger ?? null;
 }
 
+/**
+ * Subtle scrubbed parallax for full-bleed media. The inner <img> travels from
+ * -amount% to +amount% of its own height while the wrapper crosses the viewport.
+ * Pair with the `.parallax-media` class (oversized, absolutely positioned <img>).
+ */
+export function parallax(target: Target, amount: number = 8): ScrollTrigger | null {
+  const el = resolve(target);
+  if (!el || prefersReducedMotion()) return null;
+  const img = el.querySelector("img, video") ?? el.firstElementChild ?? el;
+  const tween = gsap.fromTo(
+    img,
+    { yPercent: -amount },
+    {
+      yPercent: amount,
+      ease: "none",
+      scrollTrigger: {
+        trigger: el,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: true,
+      },
+    },
+  );
+  return tween.scrollTrigger ?? null;
+}
+
 /* ------------------------------------------------------------------ */
 /* Declarative binding                                                 */
 /* ------------------------------------------------------------------ */
@@ -205,7 +232,7 @@ function optsFromDataset(el: HTMLElement): AnimationOptions {
   };
 }
 
-/** Binds all [data-animate] and [data-stagger] elements inside root. */
+/** Binds all [data-animate], [data-parallax] and [data-stagger] elements inside root. */
 export function bindDeclarative(root: ParentNode = document): ScrollTrigger[] {
   const triggers: ScrollTrigger[] = [];
 
@@ -228,6 +255,11 @@ export function bindDeclarative(root: ParentNode = document): ScrollTrigger[] {
       default:
         st = fadeUp(el, opts);
     }
+    if (st) triggers.push(st);
+  });
+
+  root.querySelectorAll<HTMLElement>("[data-parallax]").forEach((el) => {
+    const st = parallax(el, num(el.dataset.parallax) ?? 8);
     if (st) triggers.push(st);
   });
 

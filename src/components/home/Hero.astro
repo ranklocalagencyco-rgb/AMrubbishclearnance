@@ -1,0 +1,114 @@
+---
+/**
+ * Hero — oversized masked headline, short lead, two CTAs, trust row and a large real photo.
+ *
+ * Layout (lg+): headline spans the full width; below it an asymmetric 5/7 grid —
+ * copy + CTAs left, image right. The image bleeds to the container's right edge and
+ * overlaps the dark brand-statement section beneath it (lg:-mb-24 / BrandStatement lg:pt-52).
+ * Mobile order: headline → lead → CTAs → image → trust row.
+ *
+ * Image: src/data/homepage.ts → hero.image (swap the file in src/assets/images/).
+ */
+import { Picture } from "astro:assets";
+import Button from "../Button.astro";
+import { business } from "../../data/business";
+import { primaryCta } from "../../data/navigation";
+import { hero } from "../../data/homepage";
+
+function trustDetail(item: (typeof hero.trust)[number]): string {
+  if ("detail" in item) return item.detail;
+  switch (item.detailKey) {
+    case "wasteCarrierRegistration":
+      return `Reg. ${business.wasteCarrierRegistration}`;
+    case "hours":
+      return business.openingHoursDisplay;
+  }
+}
+---
+
+<section class="relative bg-off-white" aria-labelledby="hero-heading">
+  <div class="container-wide pt-10 md:pt-14 lg:pt-20 xl:pt-24 pb-14 lg:pb-0">
+    <h1 id="hero-heading">
+      <span class="block text-eyebrow text-green-deep mb-5 lg:mb-7" data-animate="fade-up">
+        {hero.kicker}
+      </span>
+      {
+        hero.headline.map((line, i) => (
+          <span
+            class="block text-display-hero text-ink"
+            data-animate="mask"
+            data-delay={String(0.1 + i * 0.12)}
+          >
+            {line}
+          </span>
+        ))
+      }
+    </h1>
+
+    <div
+      class="mt-10 md:mt-12 lg:mt-16 grid gap-x-10 gap-y-10 lg:grid-cols-12 lg:grid-rows-[auto_1fr] xl:gap-x-16"
+    >
+      <!-- Lead + CTAs -->
+      <div class="lg:col-span-5 lg:row-start-1 lg:pt-2">
+        <p
+          class="text-[1.0625rem] md:text-lead text-slate max-w-[46ch]"
+          data-animate="fade-up"
+          data-delay="0.35"
+        >
+          {hero.lead}
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row gap-3" data-animate="fade-up" data-delay="0.45">
+          <Button variant="primary" size="large" href={primaryCta.href}>{primaryCta.label}</Button>
+          <Button variant="phone" size="large" ariaLabel={`Call ${business.phone}`}>
+            Call {business.phone}
+          </Button>
+        </div>
+      </div>
+
+      <!-- Image -->
+      <figure
+        class="relative z-10 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2 lg:-mr-8 lg:-mb-24 lg:self-end"
+        data-animate="image"
+        data-delay="0.25"
+      >
+        <div class="relative aspect-[4/3] sm:aspect-[16/10] overflow-hidden bg-sage">
+          <Picture
+            src={hero.image.src}
+            alt={hero.image.alt}
+            formats={["avif", "webp"]}
+            widths={[640, 960, 1280, 1600, 2048]}
+            sizes="(min-width: 1024px) 60vw, 100vw"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            pictureAttributes={{ class: "absolute inset-0 h-full w-full" }}
+            class="h-full w-full object-cover"
+          />
+        </div>
+        <figcaption
+          class="absolute left-0 bottom-0 bg-ink text-white text-small font-medium px-4 py-2.5 max-w-[80%]"
+        >
+          {hero.imageCaption}
+        </figcaption>
+      </figure>
+
+      <!-- Trust row -->
+      <dl
+        class="lg:col-span-5 lg:row-start-2 lg:self-end grid grid-cols-3 gap-x-4 gap-y-5 border-t border-border pt-6 lg:pb-10"
+        data-stagger
+        data-delay="0.55"
+      >
+        {
+          hero.trust.map((item) => (
+            <div>
+              <dt class="font-display font-semibold text-[0.95rem] md:text-[1.05rem] leading-snug text-ink">
+                {item.label}
+              </dt>
+              <dd class="mt-1.5 text-small text-slate font-normal tnum">{trustDetail(item)}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>

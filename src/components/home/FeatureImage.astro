@@ -1,0 +1,39 @@
+---
+/**
+ * FeatureImage — full-width documentary photograph with a subtle scroll parallax
+ * (data-parallax + .parallax-media, see animations.ts) and overlay copy on a bottom scrim.
+ * Image and copy: src/data/homepage.ts → feature.
+ */
+import { Image } from "astro:assets";
+import { feature } from "../../data/homepage";
+---
+
+<section class="relative bg-ink text-white" aria-labelledby="feature-heading">
+  <div
+    class="parallax-media relative w-full overflow-hidden aspect-[4/5] sm:aspect-[4/3] lg:aspect-[21/9] max-h-[860px]"
+    data-parallax="8"
+  >
+    <Image
+      src={feature.image.src}
+      alt={feature.image.alt}
+      widths={[768, 1200, 1600, 2048]}
+      sizes="100vw"
+      loading="lazy"
+      decoding="async"
+    />
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/15 to-transparent"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="absolute inset-x-0 bottom-0">
+      <div class="container-wide pb-8 md:pb-12 lg:pb-16">
+        <div class="max-w-[28ch]" data-animate="fade-up">
+          <p class="text-eyebrow text-green-lime mb-4">{feature.eyebrow}</p>
+          <h2 id="feature-heading" class="text-h2 text-white">{feature.heading}</h2>
+          <p class="mt-4 text-small text-white/75 font-normal">{feature.caption}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

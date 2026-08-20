@@ -9,6 +9,7 @@
  *  - ogImage?     absolute OG image URL (defaults to business.defaultOgImage)
  *  - noindex?     adds <meta name="robots" content="noindex, nofollow"> (default false)
  *  - schema?      JSON-LD object (normally a @graph from src/utils/schema.ts)
+ *  - actionBar?   show the mobile sticky Call / Quote bar (default true; off on /contact)
  *
  * Slots:
  *  - default      page content
@@ -17,6 +18,7 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import MobileActionBar from "../components/MobileActionBar.astro";
 import { business } from "../data/business";
 
 export interface Props {
@@ -26,6 +28,7 @@ export interface Props {
   ogImage?: string;
   noindex?: boolean;
   schema?: Record<string, unknown>;
+  actionBar?: boolean;
 }
 
 const {
@@ -35,6 +38,7 @@ const {
   ogImage = business.defaultOgImage,
   noindex = false,
   schema,
+  actionBar = true,
 } = Astro.props;
 
 // Enforce the no-trailing-slash convention defensively.
@@ -51,6 +55,7 @@ const jsonLd = schema ? JSON.stringify(schema).replace(/</g, "\u003c") : null;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add("js");</script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
@@ -110,6 +115,8 @@ const jsonLd = schema ? JSON.stringify(schema).replace(/</g, "\u003c") : null;
     </main>
 
     <Footer />
+
+    {actionBar && <MobileActionBar />}
 
     <script>
       import { initAnimations } from "../scripts/animations";

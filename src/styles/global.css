@@ -134,6 +134,24 @@
   letter-spacing: -0.02em;
 }
 
+/* Homepage hero — 48px mobile → 110px at 1440px+ */
+@utility text-display-hero {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7.6vw, 6.875rem);
+  line-height: 0.94;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+/* Large section headings — 40px → 72px */
+@utility text-display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4.6vw, 4.5rem);
+  line-height: 1;
+  font-weight: 720;
+  letter-spacing: -0.025em;
+}
+
 @utility text-h1 {
   font-family: var(--font-display);
   font-size: clamp(2.75rem, 5vw, 4.75rem);
@@ -195,6 +213,12 @@
 
 /* Mobile hero cap — style guide §5 mobile scale (2.55rem–3.2rem) */
 @media (max-width: 639px) {
+  .text-display-hero {
+    font-size: clamp(2.9rem, 13vw, 3.5rem);
+  }
+  .text-display-lg {
+    font-size: clamp(2.25rem, 9vw, 2.75rem);
+  }
   .text-display-xl {
     font-size: clamp(2.55rem, 11vw, 3.2rem);
   }
@@ -244,6 +268,40 @@
 /* ------------------------------------------------------------------ */
 .js-ready [data-animate] {
   will-change: transform, opacity;
+}
+
+/*
+ * Flash-free reveals. BaseLayout adds `.js` to <html> inline in <head>; animations.ts
+ * adds `.js-ready` once GSAP has written its inline "from" states. Between those two
+ * moments, reveal targets are held hidden by CSS so they never flash before animating.
+ * Safety net: if GSAP never initialises, everything is forced visible after 2.5s.
+ * Reduced motion never hides anything.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .js:not(.js-ready):not(.reduced-motion) :is([data-animate], [data-stagger] > *) {
+    opacity: 0;
+    animation: am-force-visible 0.01s linear 2.5s forwards;
+  }
+  .js:not(.js-ready):not(.reduced-motion) [data-animate="mask"] {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+@keyframes am-force-visible {
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Full-bleed parallax images: the <img> is oversized and moved by GSAP (data-parallax). */
+.parallax-media > img,
+.parallax-media > picture > img {
+  position: absolute;
+  inset-inline: 0;
+  top: -10%;
+  height: 120%;
+  width: 100%;
+  object-fit: cover;
 }
 
 /* ------------------------------------------------------------------ */

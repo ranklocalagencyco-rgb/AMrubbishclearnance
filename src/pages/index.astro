@@ -4,25 +4,42 @@
  * Purpose: primary landing page converting Windsor-area searchers into quote requests.
  *
  * Schema: full LocalBusiness (the ONLY page that emits it) + WebSite + WebPage.
- * CONTENT: built by the separate homepage prompt. Do not add sections here yet.
+ *
+ * All copy and imagery live in src/data/homepage.ts (and src/data/reviews.ts);
+ * the components under src/components/home/ are presentation only.
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Section from "../components/Section.astro";
+import Hero from "../components/home/Hero.astro";
+import BrandStatement from "../components/home/BrandStatement.astro";
+import ServicesShowcase from "../components/home/ServicesShowcase.astro";
+import TrustSection from "../components/home/TrustSection.astro";
+import FeatureImage from "../components/home/FeatureImage.astro";
+import BeforeAfter from "../components/home/BeforeAfter.astro";
+import HowItWorks from "../components/home/HowItWorks.astro";
+import ReviewsSection from "../components/home/ReviewsSection.astro";
+import CustomerTypes from "../components/home/CustomerTypes.astro";
+import AreasWeCover from "../components/home/AreasWeCover.astro";
+import FinalCta from "../components/home/FinalCta.astro";
 import { business, absoluteUrl } from "../data/business";
 import { homepageSchema } from "../utils/schema";
 
 const title = `Waste Removal Service in Windsor, Berkshire | ${business.name}`;
-const description = "[PLACEHOLDER] Meta description for the homepage — to be written in the homepage build.";
+const description =
+  "Licensed, insured rubbish clearance and waste removal across Windsor, Berkshire and nearby. House, garden, office and commercial clearance. Free quotes, open 7 days.";
 const canonical = absoluteUrl("/");
 const schema = homepageSchema(title, description);
 ---
 
 <BaseLayout title={title} description={description} canonical={canonical} schema={schema}>
-
-  <Section>
-    <p class="text-eyebrow text-green-deep mb-4">Page stub</p>
-    <h1 class="text-h1">Waste Removal Service in Windsor Berkshire</h1>
-    <!-- CONTENT: homepage sections (hero, trust strip, services showcase, how it works, areas, CTA) — homepage build prompt -->
-  </Section>
-
+  <Hero />
+  <BrandStatement />
+  <ServicesShowcase />
+  <TrustSection />
+  <FeatureImage />
+  <BeforeAfter />
+  <HowItWorks />
+  <ReviewsSection />
+  <CustomerTypes />
+  <AreasWeCover />
+  <FinalCta />
 </BaseLayout>
