@@ -1,0 +1,37 @@
+---
+/**
+ * Services hub — CSV: "Our Clearance Services" (rubbish removal Windsor, 20 SV)
+ * Purpose: navigational hub introducing all eight services and passing authority to each.
+ * Schema: CollectionPage + BreadcrumbList (hasPart → the 8 service pages).
+ */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Section from "../../components/Section.astro";
+import { business, absoluteUrl } from "../../data/business";
+import { services } from "../../data/services";
+import { hubSchema } from "../../utils/schema";
+
+const path = "/services";
+const title = `Our Clearance Services | ${business.name}`;
+const description = "[PLACEHOLDER] Meta description for the services hub — to be written.";
+const canonical = absoluteUrl(path);
+const schema = hubSchema(
+  path,
+  "Our Clearance Services",
+  description,
+  [
+    { name: "Home", url: "/" },
+    { name: "Services", url: path },
+  ],
+  services.map((s) => s.path),
+);
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} schema={schema}>
+
+  <Section>
+    <p class="text-eyebrow text-green-deep mb-4">Page stub</p>
+    <h1 class="text-h1">Our Clearance Services</h1>
+    <!-- CONTENT: services hub — intro + 8 service cards linking to each service page -->
+  </Section>
+
+</BaseLayout>

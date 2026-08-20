@@ -1,17 +1,28 @@
 ---
+/**
+ * Homepage — CSV: "Waste Removal Service in Windsor Berkshire" (waste removal Windsor, 40 SV)
+ * Purpose: primary landing page converting Windsor-area searchers into quote requests.
+ *
+ * Schema: full LocalBusiness (the ONLY page that emits it) + WebSite + WebPage.
+ * CONTENT: built by the separate homepage prompt. Do not add sections here yet.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import { business, absoluteUrl } from "../data/business";
+import { homepageSchema } from "../utils/schema";
 
+const title = `Waste Removal Service in Windsor, Berkshire | ${business.name}`;
+const description = "[PLACEHOLDER] Meta description for the homepage — to be written in the homepage build.";
+const canonical = absoluteUrl("/");
+const schema = homepageSchema(title, description);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title={title} description={description} canonical={canonical} schema={schema}>
+
+  <Section>
+    <p class="text-eyebrow text-green-deep mb-4">Page stub</p>
+    <h1 class="text-h1">Waste Removal Service in Windsor Berkshire</h1>
+    <!-- CONTENT: homepage sections (hero, trust strip, services showcase, how it works, areas, CTA) — homepage build prompt -->
+  </Section>
+
+</BaseLayout>

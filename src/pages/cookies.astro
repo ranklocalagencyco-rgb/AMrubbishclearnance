@@ -1,0 +1,26 @@
+---
+/**
+ * Cookies Policy — /cookies (noindex, nofollow; excluded from the sitemap)
+ * Schema: WebPage + BreadcrumbList.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import { business, absoluteUrl } from "../data/business";
+import { utilityPageSchema } from "../utils/schema";
+
+const path = "/cookies";
+const title = `Cookies Policy | ${business.name}`;
+const description = `[PLACEHOLDER] Cookies Policy for ${business.name}.`;
+const canonical = absoluteUrl(path);
+const schema = utilityPageSchema(path, "Cookies Policy", description);
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} schema={schema} noindex>
+
+  <Section>
+    <p class="text-eyebrow text-green-deep mb-4">Page stub</p>
+    <h1 class="text-h1">Cookies Policy</h1>
+    <!-- CONTENT: cookies policy — client-supplied legal copy -->
+  </Section>
+
+</BaseLayout>

@@ -1,0 +1,40 @@
+---
+/**
+ * Service page — /services/end-of-tenancy-clearance
+ * Data: src/data/services.ts (title, keyword, placeholder description).
+ * Schema: Service (areaServed Windsor) + WebPage + BreadcrumbList. Provider = canonical business @id.
+ */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Section from "../../components/Section.astro";
+import { business, absoluteUrl } from "../../data/business";
+import { getService } from "../../data/services";
+import { servicePageSchema } from "../../utils/schema";
+
+const service = getService("end-of-tenancy-clearance")!;
+const title = `${service.pageTitle} | ${business.name}`;
+const description = service.description;
+const canonical = absoluteUrl(service.path);
+const schema = servicePageSchema({
+  url: service.path,
+  pageName: service.pageTitle,
+  description,
+  serviceName: service.title,
+  serviceType: service.serviceType,
+  areaServed: { type: "City", name: business.primaryLocation },
+  crumbs: [
+    { name: "Home", url: "/" },
+    { name: "Services", url: "/services" },
+    { name: service.title, url: service.path },
+  ],
+});
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} schema={schema}>
+
+  <Section>
+    <p class="text-eyebrow text-green-deep mb-4">Page stub</p>
+    <h1 class="text-h1">{service.pageTitle}</h1>
+    <!-- CONTENT: end-of-tenancy-clearance service page — hero, what is included, how it works, pricing guidance, areas, FAQ, CTA -->
+  </Section>
+
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+/**
+ * About — CSV: "About AM Rubbish Clearance"
+ * Schema: AboutPage + BreadcrumbList.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import { business, absoluteUrl } from "../data/business";
+import { aboutPageSchema } from "../utils/schema";
+
+const title = `About ${business.name}`;
+const description = "[PLACEHOLDER] Meta description for the about page — to be written.";
+const canonical = absoluteUrl("/about");
+const schema = aboutPageSchema(description);
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} schema={schema}>
+
+  <Section>
+    <p class="text-eyebrow text-green-deep mb-4">Page stub</p>
+    <h1 class="text-h1">About AM Rubbish Clearance</h1>
+    <!-- CONTENT: about page — company story, licensing and insurance, team, values, coverage, CTA -->
+  </Section>
+
+</BaseLayout>

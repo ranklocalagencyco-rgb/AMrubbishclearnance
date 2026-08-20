@@ -1,0 +1,44 @@
+---
+/**
+ * Area-service page — /service-areas/maidenhead/house-clearance
+ * Schema: Service (House Clearance, areaServed = this town) + WebPage + BreadcrumbList.
+ */
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Section from "../../../components/Section.astro";
+import { business, absoluteUrl } from "../../../data/business";
+import { getArea } from "../../../data/areas";
+import { getService } from "../../../data/services";
+import { servicePageSchema } from "../../../utils/schema";
+
+const area = getArea("maidenhead")!;
+const service = getService("house-clearance")!;
+const path = `${area.path}/house-clearance`;
+const pageTitle = `House Clearance ${area.name}`;
+const title = `${pageTitle} | ${business.name}`;
+const description = `[PLACEHOLDER] Meta description for house clearance in ${area.placeName} — to be written.`;
+const canonical = absoluteUrl(path);
+const schema = servicePageSchema({
+  url: path,
+  pageName: pageTitle,
+  description,
+  serviceName: `House Clearance in ${area.name}`,
+  serviceType: service.serviceType,
+  areaServed: { type: "Place", name: area.placeName },
+  crumbs: [
+    { name: "Home", url: "/" },
+    { name: "Areas We Cover", url: "/service-areas" },
+    { name: area.name, url: area.path },
+    { name: "House Clearance", url: path },
+  ],
+});
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} schema={schema}>
+
+  <Section>
+    <p class="text-eyebrow text-green-deep mb-4">Page stub</p>
+    <h1 class="text-h1">{pageTitle}</h1>
+    <!-- CONTENT: maidenhead house clearance page — local house-clearance intro, probate/downsizing, process, CTA -->
+  </Section>
+
+</BaseLayout>

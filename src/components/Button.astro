@@ -1,0 +1,93 @@
+---
+/**
+ * Button — the only CTA component. Style guide §8.
+ *
+ *  primary    Deep Green bg, white text
+ *  secondary  Charcoal bg, white text
+ *  tertiary   text link with arrow, underline on hover/focus
+ *  phone      tel: link styled as secondary with a phone icon
+ *
+ * Min height 50px desktop / 52px mobile. Radius 6px. Public Sans 600 1rem.
+ * No glow, no heavy shadow. Hover = colour shift; arrow moves ≤3px.
+ */
+import { business } from "../data/business";
+
+export interface Props {
+  variant?: "primary" | "secondary" | "tertiary" | "phone";
+  href?: string;
+  size?: "default" | "large";
+  class?: string;
+  /** Accessible label override (e.g. "Call 01753 978604"). */
+  ariaLabel?: string;
+  /** Hide the trailing arrow on primary/secondary. */
+  noArrow?: boolean;
+}
+
+const {
+  variant = "primary",
+  href = variant === "phone" ? business.phoneTel : "/contact",
+  size = "default",
+  class: className = "",
+  ariaLabel,
+  noArrow = false,
+} = Astro.props;
+
+const isPhone = variant === "phone";
+const isTertiary = variant === "tertiary";
+
+const base =
+  "group inline-flex items-center justify-center gap-2 font-body font-semibold text-base leading-none " +
+  "transition-colors duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] " +
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-deep select-none";
+
+const filled =
+  "rounded-sm min-h-[52px] lg:min-h-[50px] px-6 lg:px-7 " +
+  (size === "large" ? "min-h-[56px] lg:min-h-[56px] px-7 lg:px-8 text-[1.0625rem]" : "");
+
+const variants: Record<NonNullable<Props["variant"]>, string> = {
+  primary: `${filled} bg-green-deep text-white hover:bg-green-mid active:bg-green-deep`,
+  secondary: `${filled} bg-ink text-white hover:bg-[#2a2e2c] active:bg-ink`,
+  phone: `${filled} bg-ink text-white hover:bg-[#2a2e2c] active:bg-ink tnum`,
+  tertiary:
+    "min-h-[44px] px-0 text-green-deep underline-offset-[0.2em] decoration-[1.5px] " +
+    "hover:underline focus-visible:underline hover:text-green-mid",
+};
+
+const classes = `${base} ${variants[variant]} ${className}`.trim();
+---
+
+<a href={href} class={classes} aria-label={ariaLabel}>
+  {
+    isPhone && (
+      <svg
+        class="size-[18px] shrink-0"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+      </svg>
+    )
+  }
+  <span><slot>{isPhone ? business.phone : "Get a Free Quote"}</slot></span>
+  {
+    !isPhone && !noArrow && (
+      <svg
+        class={`size-4 shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:translate-x-[3px] group-focus-visible:translate-x-[3px] ${isTertiary ? "" : "opacity-90"}`}
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M3 8h10M9 4l4 4-4 4" />
+      </svg>
+    )
+  }
+</a>

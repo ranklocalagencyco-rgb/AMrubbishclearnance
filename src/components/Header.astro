@@ -1,0 +1,329 @@
+---
+/**
+ * Header — sticky, white, 1px bottom border, no shadow. Style guide §9.
+ *
+ * Desktop ≥1024px: logo | nav (Services ▾, Areas ▾, About, Contact) | phone | primary CTA
+ * Mobile <1024px:  logo | tap-to-call icon | hamburger → full-screen panel with nav, call, CTA
+ *
+ * Compact state (.is-compact) after 100px of scroll: height 88px → 72px, 300ms.
+ */
+import { business } from "../data/business";
+import { mainNav, primaryCta } from "../data/navigation";
+import Button from "./Button.astro";
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const isActive = (href: string) =>
+  href === "/" ? currentPath === "/" : currentPath === href || currentPath.startsWith(`${href}/`);
+
+const phoneIcon =
+  "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2";
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-50 bg-white border-b border-border"
+>
+  <div class="container-wide">
+    <div
+      class="flex items-center justify-between gap-6 h-[70px] lg:h-[88px] transition-[height] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] [.is-compact_&]:lg:h-[72px]"
+    >
+      <!-- Logo -->
+      <a
+        href="/"
+        class="flex items-center gap-3 shrink-0 rounded-sm"
+        aria-label={`${business.name} — home`}
+      >
+        <picture>
+          <source srcset="/images/logo-400.webp" type="image/webp" />
+          <img
+            src="/images/logo.jpg"
+            alt={business.name}
+            width="504"
+            height="596"
+            class="h-[46px] lg:h-[60px] w-auto transition-[height] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] [.is-compact_&]:lg:h-[50px]"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </picture>
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="hidden lg:flex items-center gap-1 ml-auto" aria-label="Primary">
+        <ul class="flex items-center gap-1">
+          {
+            mainNav.map((item) => (
+              <li class="relative group">
+                <a
+                  href={item.href}
+                  class:list={[
+                    "inline-flex items-center gap-1 min-h-[44px] px-3.5 rounded-sm font-body font-medium text-[0.95rem] text-ink",
+                    "hover:text-green-deep transition-colors duration-200",
+                    isActive(item.href) && "text-green-deep",
+                  ]}
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  aria-haspopup={item.children ? "true" : undefined}
+                >
+                  {item.label}
+                  {item.children && (
+                    <svg
+                      class="size-3.5 opacity-70 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M4 6l4 4 4-4" />
+                    </svg>
+                  )}
+                </a>
+
+                {item.children && (
+                  <div class="absolute left-0 top-full pt-2 invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-[opacity,transform,visibility] duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)]">
+                    <ul
+                      class:list={[
+                        "min-w-[240px] rounded-md border border-border bg-white p-2 shadow-card",
+                        item.children.length > 8 && "grid grid-cols-2 min-w-[420px]",
+                      ]}
+                    >
+                      {item.children.map((child) => (
+                        <li>
+                          <a
+                            href={child.href}
+                            class:list={[
+                              "block rounded-sm px-3 py-2.5 text-[0.925rem] font-medium text-ink hover:bg-surface-muted hover:text-green-deep transition-colors duration-200",
+                              isActive(child.href) && "text-green-deep",
+                            ]}
+                            aria-current={isActive(child.href) ? "page" : undefined}
+                          >
+                            {child.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <!-- Desktop phone + CTA -->
+      <div class="hidden lg:flex items-center gap-5 shrink-0">
+        <a
+          href={business.phoneTel}
+          class="inline-flex items-center gap-2 min-h-[44px] font-display font-semibold text-[1.05rem] text-ink tnum hover:text-green-deep transition-colors duration-200 rounded-sm"
+          aria-label={`Call ${business.phone}`}
+        >
+          <svg
+            class="size-[18px] text-green-deep"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d={phoneIcon} />
+          </svg>
+          {business.phone}
+        </a>
+        <Button variant="primary" href={primaryCta.href} noArrow>{primaryCta.label}</Button>
+      </div>
+
+      <!-- Mobile controls -->
+      <div class="flex lg:hidden items-center gap-2">
+        <a
+          href={business.phoneTel}
+          class="inline-flex items-center justify-center size-11 rounded-sm text-green-deep hover:bg-surface-muted transition-colors duration-200"
+          aria-label={`Call ${business.phone}`}
+        >
+          <svg
+            class="size-[22px]"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d={phoneIcon} />
+          </svg>
+        </a>
+        <button
+          type="button"
+          id="menu-toggle"
+          class="inline-flex items-center justify-center size-11 rounded-sm text-ink hover:bg-surface-muted transition-colors duration-200"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          aria-label="Open menu"
+        >
+          <svg
+            class="size-6 menu-icon-open"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg
+            class="size-6 menu-icon-close hidden"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile panel -->
+  <div
+    id="mobile-menu"
+    class="lg:hidden fixed inset-x-0 top-[70px] bottom-0 z-40 bg-white overflow-y-auto hidden"
+    hidden
+  >
+    <nav class="container-standard py-6 flex flex-col min-h-full" aria-label="Mobile">
+      <ul class="flex flex-col divide-y divide-border">
+        {
+          mainNav.map((item) => (
+            <li class="py-1">
+              {item.children ? (
+                <details class="group/details">
+                  <summary class="flex items-center justify-between min-h-[52px] cursor-pointer list-none font-display font-semibold text-[1.35rem] text-ink [&::-webkit-details-marker]:hidden rounded-sm">
+                    <span>{item.label}</span>
+                    <svg
+                      class="size-5 transition-transform duration-200 group-open/details:rotate-180"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M4 6l4 4 4-4" />
+                    </svg>
+                  </summary>
+                  <ul class="pb-3 pl-1 grid grid-cols-1 sm:grid-cols-2 gap-x-6">
+                    <li>
+                      <a
+                        href={item.href}
+                        class="flex items-center min-h-[44px] font-medium text-green-deep"
+                      >
+                        All {item.label.toLowerCase()}
+                      </a>
+                    </li>
+                    {item.children.map((child) => (
+                      <li>
+                        <a
+                          href={child.href}
+                          class="flex items-center min-h-[44px] text-[1.0625rem] text-slate hover:text-green-deep"
+                        >
+                          {child.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ) : (
+                <a
+                  href={item.href}
+                  class="flex items-center min-h-[52px] font-display font-semibold text-[1.35rem] text-ink rounded-sm"
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                >
+                  {item.label}
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mt-auto pt-8 flex flex-col gap-3">
+        <Button variant="phone" class="w-full" ariaLabel={`Call ${business.phone}`}>
+          Call {business.phone}
+        </Button>
+        <Button variant="primary" href={primaryCta.href} class="w-full">{primaryCta.label}</Button>
+        <p class="text-small text-slate text-center pt-2">{business.openingHoursDisplay}</p>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById("site-header");
+  const toggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  const iconOpen = toggle?.querySelector(".menu-icon-open");
+  const iconClose = toggle?.querySelector(".menu-icon-close");
+
+  /* Compact state after 100px of scroll */
+  if (header) {
+    let ticking = false;
+    const update = () => {
+      header.classList.toggle("is-compact", window.scrollY > 100);
+      ticking = false;
+    };
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          requestAnimationFrame(update);
+          ticking = true;
+        }
+      },
+      { passive: true },
+    );
+    update();
+  }
+
+  /* Mobile menu */
+  if (toggle && menu) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      menu.classList.toggle("hidden", !open);
+      menu.toggleAttribute("hidden", !open);
+      iconOpen?.classList.toggle("hidden", open);
+      iconClose?.classList.toggle("hidden", !open);
+      document.documentElement.classList.toggle("overflow-hidden", open);
+      // Pause Lenis while the overlay is open so the page beneath stays put.
+      const lenis = window.__lenis;
+      if (lenis) {
+        if (open) lenis.stop();
+        else lenis.start();
+      }
+    };
+
+    toggle.addEventListener("click", () => {
+      setOpen(toggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    // Close when resizing up to desktop.
+    const mq = window.matchMedia("(min-width: 1024px)");
+    mq.addEventListener("change", (e) => {
+      if (e.matches) setOpen(false);
+    });
+  }
+</script>

@@ -1,0 +1,165 @@
+---
+/**
+ * Footer — Charcoal (#1C1F1E) with white/light text. Style guide §9.
+ *
+ * Columns: brand + contact | Services (all 8) | Areas (top 6 + "View all areas") | Company
+ * Bottom bar: waste carrier reg, company number, copyright, legal links (noindex pages).
+ * No social icons — the client has no social profiles.
+ * The logo is a JPEG with a white ground, so it is omitted on the dark footer; the
+ * brand name is set in Archivo instead.
+ */
+import { business, addressLine } from "../data/business";
+import { footerNav } from "../data/navigation";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-ink text-white" data-bg="charcoal">
+  <div class="container-standard py-14 md:py-16 lg:py-20">
+    <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_0.8fr]">
+      <!-- Brand + contact -->
+      <div class="max-w-sm">
+        <a href="/" class="inline-block font-display font-bold text-[1.35rem] leading-tight tracking-tight rounded-sm">
+          {business.name}
+        </a>
+        <p class="mt-4 text-[0.95rem] leading-relaxed text-white/75">
+          {business.description}
+        </p>
+
+        <address class="not-italic mt-6 space-y-3 text-[0.95rem]">
+          <a
+            href={business.phoneTel}
+            class="inline-flex items-center gap-2.5 min-h-[44px] font-display font-semibold text-[1.15rem] tnum hover:text-green-lime transition-colors duration-200 rounded-sm"
+            aria-label={`Call ${business.phone}`}
+          >
+            <svg
+              class="size-[18px] text-green-lime"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+            </svg>
+            {business.phone}
+          </a>
+          <p class="text-white/75">{addressLine}</p>
+          <p class="text-white/75">{business.openingHoursDisplay}</p>
+        </address>
+      </div>
+
+      <!-- Services -->
+      <nav aria-labelledby="footer-services">
+        <h2 id="footer-services" class="text-eyebrow text-green-lime">Services</h2>
+        <ul class="mt-5 space-y-1">
+          {
+            footerNav.services.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="inline-flex items-center min-h-[36px] text-[0.95rem] text-white/85 hover:text-white hover:underline underline-offset-4 transition-colors duration-200 rounded-sm"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <!-- Areas -->
+      <nav aria-labelledby="footer-areas">
+        <h2 id="footer-areas" class="text-eyebrow text-green-lime">Areas we cover</h2>
+        <ul class="mt-5 space-y-1">
+          {
+            footerNav.areas.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="inline-flex items-center min-h-[36px] text-[0.95rem] text-white/85 hover:text-white hover:underline underline-offset-4 transition-colors duration-200 rounded-sm"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a
+              href="/service-areas"
+              class="inline-flex items-center gap-1.5 min-h-[36px] text-[0.95rem] font-semibold text-green-lime hover:text-white transition-colors duration-200 rounded-sm"
+            >
+              View all areas
+              <svg
+                class="size-4"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 8h10M9 4l4 4-4 4" />
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Company -->
+      <nav aria-labelledby="footer-company">
+        <h2 id="footer-company" class="text-eyebrow text-green-lime">Company</h2>
+        <ul class="mt-5 space-y-1">
+          {
+            footerNav.company.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="inline-flex items-center min-h-[36px] text-[0.95rem] text-white/85 hover:text-white hover:underline underline-offset-4 transition-colors duration-200 rounded-sm"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="border-t border-white/15">
+    <div class="container-standard py-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between text-[0.8125rem] text-white/65">
+      <ul class="flex flex-wrap gap-x-6 gap-y-1">
+        <li>
+          Waste carrier registration <span class="text-white/85 tnum">{business.wasteCarrierRegistration}</span>
+        </li>
+        <li>
+          Company number <span class="text-white/85 tnum">{business.companyNumber}</span>
+        </li>
+        <li>Registered in England &amp; Wales</li>
+      </ul>
+
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
+        <p>&copy; {year} {business.name}. All rights reserved.</p>
+        <ul class="flex flex-wrap gap-x-5">
+          {
+            footerNav.legal.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="inline-flex items-center min-h-[32px] hover:text-white hover:underline underline-offset-4 transition-colors duration-200 rounded-sm"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>

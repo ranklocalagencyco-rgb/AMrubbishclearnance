@@ -1,0 +1,26 @@
+---
+/**
+ * Contact — CSV: "Contact AM Rubbish Clearance"
+ * Schema: ContactPage + BreadcrumbList.
+ * Form: formsubmit.co → redirects to /thank-you (wired in the contact build).
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import { business, absoluteUrl } from "../data/business";
+import { contactPageSchema } from "../utils/schema";
+
+const title = `Contact ${business.name}`;
+const description = "[PLACEHOLDER] Meta description for the contact page — to be written.";
+const canonical = absoluteUrl("/contact");
+const schema = contactPageSchema(description);
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} schema={schema}>
+
+  <Section>
+    <p class="text-eyebrow text-green-deep mb-4">Page stub</p>
+    <h1 class="text-h1">Contact AM Rubbish Clearance</h1>
+    <!-- CONTENT: contact page — quote form (formsubmit.co), phone, opening hours, address, coverage note -->
+  </Section>
+
+</BaseLayout>

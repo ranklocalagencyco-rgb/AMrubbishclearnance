@@ -1,0 +1,37 @@
+---
+/**
+ * Areas hub — CSV: "Areas We Cover" (rubbish clearance near me, 30 SV)
+ * Purpose: hub listing all 12 service areas and passing authority to each area page.
+ * Schema: CollectionPage + BreadcrumbList (hasPart → the 12 area pages).
+ */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Section from "../../components/Section.astro";
+import { business, absoluteUrl } from "../../data/business";
+import { areas } from "../../data/areas";
+import { hubSchema } from "../../utils/schema";
+
+const path = "/service-areas";
+const title = `Areas We Cover | ${business.name}`;
+const description = "[PLACEHOLDER] Meta description for the areas hub — to be written.";
+const canonical = absoluteUrl(path);
+const schema = hubSchema(
+  path,
+  "Areas We Cover",
+  description,
+  [
+    { name: "Home", url: "/" },
+    { name: "Areas We Cover", url: path },
+  ],
+  areas.map((a) => a.path),
+);
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} schema={schema}>
+
+  <Section>
+    <p class="text-eyebrow text-green-deep mb-4">Page stub</p>
+    <h1 class="text-h1">Areas We Cover</h1>
+    <!-- CONTENT: areas hub — coverage intro, 12 area cards grouped by county, Windsor base note -->
+  </Section>
+
+</BaseLayout>

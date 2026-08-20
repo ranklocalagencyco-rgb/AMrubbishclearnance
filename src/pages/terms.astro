@@ -1,0 +1,26 @@
+---
+/**
+ * Terms and Conditions — /terms (noindex, nofollow; excluded from the sitemap)
+ * Schema: WebPage + BreadcrumbList.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import { business, absoluteUrl } from "../data/business";
+import { utilityPageSchema } from "../utils/schema";
+
+const path = "/terms";
+const title = `Terms and Conditions | ${business.name}`;
+const description = `[PLACEHOLDER] Terms and Conditions for ${business.name}.`;
+const canonical = absoluteUrl(path);
+const schema = utilityPageSchema(path, "Terms and Conditions", description);
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} schema={schema} noindex>
+
+  <Section>
+    <p class="text-eyebrow text-green-deep mb-4">Page stub</p>
+    <h1 class="text-h1">Terms and Conditions</h1>
+    <!-- CONTENT: terms and conditions — client-supplied legal copy -->
+  </Section>
+
+</BaseLayout>
