@@ -71,7 +71,7 @@ function trustDetail(item: (typeof hero.trust)[number]): string {
         data-animate="image"
         data-delay="0.25"
       >
-        <div class="relative aspect-[4/3] sm:aspect-[16/10] overflow-hidden bg-sage">
+        <div class="relative aspect-[4/3] sm:aspect-[16/9] overflow-hidden bg-sage">
           <Picture
             src={hero.image.src}
             alt={hero.image.alt}
@@ -82,14 +82,16 @@ function trustDetail(item: (typeof hero.trust)[number]): string {
             fetchpriority="high"
             decoding="async"
             pictureAttributes={{ class: "absolute inset-0 h-full w-full" }}
-            class="h-full w-full object-cover"
+            class="h-full w-full object-cover object-[78%_50%] sm:object-center"
           />
         </div>
-        <figcaption
-          class="absolute left-0 bottom-0 bg-ink text-white text-small font-medium px-4 py-2.5 max-w-[80%]"
-        >
-          {hero.imageCaption}
-        </figcaption>
+        {
+          hero.imageCaption && (
+            <figcaption class="absolute left-0 bottom-0 bg-ink text-white text-small font-medium px-4 py-2.5 max-w-[80%]">
+              {hero.imageCaption}
+            </figcaption>
+          )
+        }
       </figure>
 
       <!-- Trust row -->

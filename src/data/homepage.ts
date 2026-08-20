@@ -10,12 +10,14 @@
  *  - NAP (phone, address, hours) is never typed here — components read it from business.ts.
  *
  * IMAGE RULES:
- *  - Every image below is a genuine client photograph (see the manifest in the image
- *    delivery folder). AI-generated imagery is NOT used on the homepage. If a slot is
- *    later filled with an AI image, it must never sit in a proof section (hero, feature,
- *    before/after).
- *  - The branded-van hero is cropped below the cab window on purpose: the original shows
- *    a child and an adult through the glass. Never use the uncropped original on the site.
+ *  - The hero uses an AI-generated SUPPORTING image (hero-team-vehicle-ai.jpg, from the
+ *    client-approved AI library). It is atmosphere, not proof: it carries no caption and
+ *    must never be described as a real job, location or customer.
+ *  - Every other image below is a genuine client photograph (see the manifest in the
+ *    image delivery folder). Proof sections (feature image, before/after) must stay real.
+ *  - hero-branded-van.jpg (real photo) is kept for reuse; it is cropped below the cab
+ *    window on purpose: the original shows a child and an adult through the glass.
+ *    Never use the uncropped original on the site.
  *  - Swap an image by replacing the file in src/assets/images/ (same name) or by changing
  *    the import below. Keep alt text factual.
  */
@@ -23,7 +25,7 @@ import type { ImageMetadata } from "astro";
 import { getService } from "./services";
 import { areas, type Area, type County } from "./areas";
 
-import heroBrandedVan from "../assets/images/hero-branded-van.jpg";
+import heroTeamVehicle from "../assets/images/hero-team-vehicle-ai.jpg";
 import serviceHouse from "../assets/images/service-house-clearance.jpg";
 import serviceGarden from "../assets/images/service-garden-clearance.jpg";
 import serviceOffice from "../assets/images/service-office-clearance.jpg";
@@ -47,10 +49,11 @@ export const hero = {
   headline: ["Clear space.", "Less stress."],
   lead: "Licensed, fully insured rubbish clearance for homes and businesses across Windsor, Berkshire and the surrounding area. We do the lifting, the loading and the responsible disposal — you get the space back.",
   image: {
-    src: heroBrandedVan,
-    alt: "Side of an AM Rubbish Clearance Ltd branded white van showing the company livery.",
+    src: heroTeamVehicle,
+    alt: "Two clearance workers loading household items into an AM Rubbish Clearance vehicle outside a British home.",
   } satisfies HomeImage,
-  imageCaption: "Our branded, ULEZ-compliant vehicle.",
+  /** Optional label shown bottom-left of the image. Leave empty for AI supporting imagery. */
+  imageCaption: "",
   /** Trust markers under the CTAs. `detail` values that are NAP come from business.ts in the component. */
   trust: [
     { label: "Licensed waste carrier", detailKey: "wasteCarrierRegistration" },
