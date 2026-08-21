@@ -1,0 +1,160 @@
+/**
+ * Service page content model — one object per /services/{slug} page.
+ *
+ * Section order is fixed by am-rubbish-clearance-service-page-prompt.md and rendered by
+ * src/components/service/ServicePage.astro. Copy lives here so the page files stay thin and
+ * every page is guaranteed to share the same components (and the same pricing data).
+ *
+ * Rules that apply to every field:
+ *  - Only client-confirmed facts. No invented prices, counts, awards, guarantees or case studies.
+ *  - NAP, hours and identifiers are never typed into copy — import from business.ts.
+ *  - AI images are atmosphere only and must never be captioned as a real job or place.
+ *  - `confirm: true` on an FAQ emits a <!-- CONFIRM WITH CLIENT --> comment next to a safe answer.
+ */
+import type { ImageMetadata } from "astro";
+
+export interface ServiceImage {
+  src: ImageMetadata;
+  alt: string;
+  /** CSS object-position for tall photos in landscape frames, e.g. "center 35%". */
+  position?: string;
+  /** Real client photograph or AI atmosphere image (never captioned as a job). */
+  kind: "real" | "ai";
+}
+
+export interface IncludedRow {
+  item: string;
+  details: string;
+}
+
+export interface ProcessStep {
+  title: string;
+  body: string;
+}
+
+export interface BeforeAfterPair {
+  title: string;
+  before: ServiceImage;
+  after: ServiceImage;
+}
+
+export interface ProofPoint {
+  title: string;
+  body: string;
+}
+
+export interface AreaLink {
+  label: string;
+  href: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+  /** Wording still to be confirmed with the client — rendered with an HTML comment marker. */
+  confirm?: boolean;
+}
+
+export interface RelatedService {
+  slug: string;
+  /** Specific anchor text, e.g. "Garden clearance for overgrown gardens". */
+  anchor: string;
+  blurb: string;
+}
+
+export interface ComparisonRow {
+  factor: string;
+  waitAndLoad: string;
+  skipHire: string;
+}
+
+export interface ServicePageData {
+  slug: string;
+  meta: {
+    /** <title> without the brand suffix (added by the page). */
+    title: string;
+    description: string;
+  };
+  hero: {
+    eyebrow: string;
+    heading: string;
+    /** Exactly two sentences: what + where, licensed operator. */
+    lead: string;
+    /** Price anchor sentence, e.g. "Clearance from £130". */
+    priceAnchor: string;
+    image: ServiceImage;
+  };
+  need: {
+    heading: string;
+    /** Under 50 words — the primary fan-out answer. */
+    capsule: string;
+    paragraphs: string[];
+    image: ServiceImage;
+  };
+  pricing: {
+    heading: string;
+    capsule: string;
+    variant: "standard" | "garden" | "commercial";
+    /** Optional line under the table, e.g. "A full house is priced by load — send photos." */
+    note?: string;
+  };
+  included: {
+    heading: string;
+    intro: string;
+    rows: IncludedRow[];
+    notAccepted: string;
+  };
+  process: {
+    heading: string;
+    intro: string;
+    steps: [ProcessStep, ProcessStep, ProcessStep];
+  };
+  beforeAfter: {
+    heading: string;
+    intro: string;
+    /** REAL photographs only. null renders labelled placeholder slots. */
+    pair: BeforeAfterPair | null;
+  };
+  /** House and property clearance only — calm, no price anchor, single soft CTA. */
+  sensitive?: {
+    heading: string;
+    paragraphs: string[];
+    points: string[];
+    cta: { label: string; href: string };
+  };
+  /** Wait and load only — the skip-hire comparison. */
+  comparison?: {
+    heading: string;
+    capsule: string;
+    rows: ComparisonRow[];
+    footnote: string;
+  };
+  why: {
+    heading: string;
+    capsule: string;
+    points: ProofPoint[];
+    /** Show the duty-of-care explainer aside (house clearance and wait and load). */
+    dutyOfCare: boolean;
+    image: ServiceImage;
+  };
+  areas: {
+    heading: string;
+    intro: string;
+    links: AreaLink[];
+  };
+  faq: {
+    heading: string;
+    intro: string;
+    items: FaqItem[];
+  };
+  related: {
+    heading: string;
+    items: RelatedService[];
+  };
+  cta: {
+    heading: string;
+    /** Lime second line. */
+    subheading: string;
+    body: string;
+  };
+}

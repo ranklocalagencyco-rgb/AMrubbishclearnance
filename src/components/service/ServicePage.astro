@@ -1,0 +1,87 @@
+---
+/**
+ * ServicePage — the single renderer for every /services/{slug} page.
+ *
+ * Page files are one line: <ServicePage data={houseClearance} />. Section order is fixed by
+ * the build prompt; optional blocks (skip-hire comparison, probate/bereavement) appear only
+ * when the page data defines them.
+ *
+ * Order: Hero → Facts strip → Need → Pricing → [Comparison] → Included → How it works →
+ *        Before/After (real only) → [Sensitive] → Why AM → Areas → FAQ → Related → Final CTA.
+ *
+ * Schema: Service (#service, provider → #business, areaServed City Windsor) + WebPage +
+ * BreadcrumbList (Home > Services > Page) + FAQPage (the accordion is always rendered).
+ * Never ProfessionalService.
+ */
+import { getImage } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ServiceHero from "./ServiceHero.astro";
+import FactsStrip from "./FactsStrip.astro";
+import NeedSection from "./NeedSection.astro";
+import PricingTable from "./PricingTable.astro";
+import ComparisonTable from "./ComparisonTable.astro";
+import IncludedTable from "./IncludedTable.astro";
+import ProcessSteps from "./ProcessSteps.astro";
+import BeforeAfterProof from "./BeforeAfterProof.astro";
+import SensitiveClearance from "./SensitiveClearance.astro";
+import WhyChooseService from "./WhyChooseService.astro";
+import AreaLinks from "./AreaLinks.astro";
+import ServiceFAQ from "./ServiceFAQ.astro";
+import RelatedServices from "./RelatedServices.astro";
+import ServiceCTA from "./ServiceCTA.astro";
+import { business, absoluteUrl } from "../../data/business";
+import { getService } from "../../data/services";
+import { servicePageSchema } from "../../utils/schema";
+import type { ServicePageData } from "../../data/servicePages/types";
+import type { Crumb } from "./Breadcrumbs.astro";
+
+export interface Props {
+  data: ServicePageData;
+}
+const { data } = Astro.props;
+
+const service = getService(data.slug);
+if (!service) throw new Error(`ServicePage: no entry in services.ts for slug "${data.slug}"`);
+
+const title = `${data.meta.title} | ${business.name}`;
+const canonical = absoluteUrl(service.path);
+
+const crumbs: Crumb[] = [
+  { name: "Home", url: "/" },
+  { name: "Services", url: "/services" },
+  { name: service.title, url: service.path },
+];
+
+// Social / schema image: a 1200px JPEG of the hero photograph at an absolute URL.
+const heroImage = await getImage({ src: data.hero.image.src, width: 1200, format: "jpg" });
+const primaryImage = absoluteUrl(heroImage.src);
+
+const schema = servicePageSchema({
+  url: service.path,
+  pageName: data.hero.heading,
+  description: data.meta.description,
+  serviceName: service.title,
+  serviceType: service.serviceType,
+  areaServed: { type: "City", name: business.primaryLocation },
+  crumbs,
+  faqs: data.faq.items.map(({ question, answer }) => ({ question, answer })),
+  primaryImage,
+});
+---
+
+<BaseLayout title={title} description={data.meta.description} canonical={canonical} ogImage={primaryImage} schema={schema}>
+  <ServiceHero hero={data.hero} crumbs={crumbs} />
+  <FactsStrip />
+  <NeedSection need={data.need} />
+  <PricingTable pricing={data.pricing} />
+  {data.comparison && <ComparisonTable comparison={data.comparison} />}
+  <IncludedTable included={data.included} />
+  <ProcessSteps process={data.process} />
+  <BeforeAfterProof beforeAfter={data.beforeAfter} />
+  {data.sensitive && <SensitiveClearance sensitive={data.sensitive} />}
+  <WhyChooseService why={data.why} />
+  <AreaLinks areas={data.areas} />
+  <ServiceFAQ faq={data.faq} />
+  <RelatedServices related={data.related} />
+  <ServiceCTA cta={data.cta} />
+</BaseLayout>

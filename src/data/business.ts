@@ -69,6 +69,12 @@ export const business = {
   googleMapsUrl: "https://www.google.com/maps?cid=4485936366307449211",
   /** Google "write a review" short link from the client's existing site. */
   googleReviewUrl: "https://g.page/r/CXsZw45bP0E-EBM/review",
+  /** WhatsApp click-to-chat on the main mobile number - CLIENT-CONFIRMED channel for photo quotes. */
+  whatsappUrl: "https://wa.me/447857647238",
+  /** Public Environment Agency register where CBDU435706 can be checked. */
+  eaRegisterUrl: "https://environment.data.gov.uk/public-register/view/search-waste-carriers-brokers",
+  /** Same-day collections are CLIENT-CONFIRMED but never guaranteed - use this exact wording. */
+  sameDayLine: "Same-day collections available — call to check today's availability.",
   /** Primary market used in page titles and copy. */
   primaryLocation: "Windsor",
   primaryRegion: "Berkshire",
@@ -76,10 +82,7 @@ export const business = {
     "Professional licensed rubbish clearance and waste-removal company serving domestic and commercial customers across Windsor, Berkshire and surrounding areas.",
   /** Absolute URL of the logo in the production build (public/images/logo.jpg). */
   logoUrl: "https://amrubbishclearance.co.uk/images/logo.jpg",
-  /**
-   * Default Open Graph image. PLACEHOLDER PATH — no asset exists yet.
-   * Add public/images/og-default.jpg (1200x630) before launch.
-   */
+  /** Default Open Graph image (public/images/og-default.jpg, 1200x630). */
   defaultOgImage: "https://amrubbishclearance.co.uk/images/og-default.jpg",
   napVerified: true,
   napVerifiedOn: "2026-08-21",

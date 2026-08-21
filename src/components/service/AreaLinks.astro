@@ -1,0 +1,51 @@
+---
+/**
+ * AreaLinks — "Areas covered" for a service page: heading, one-paragraph intro, two or three
+ * deep links into /service-areas/{slug} and a "View all areas" link to the hub.
+ * Coverage wording comes from each page's data (approx. 30 miles around Windsor); no invented towns.
+ */
+import Section from "../Section.astro";
+import Icon from "../Icon.astro";
+import type { ServicePageData } from "../../data/servicePages/types";
+
+export interface Props {
+  areas: ServicePageData["areas"];
+  id?: string;
+}
+const { areas, id = "areas-heading" } = Astro.props;
+---
+
+<Section bg="white" width="wide" aria-labelledby={id}>
+  <div class="grid gap-10 lg:grid-cols-12 lg:gap-x-12 lg:items-start">
+    <div class="lg:col-span-6">
+      <p class="text-eyebrow text-green-deep mb-4" data-animate="fade-up">Areas covered</p>
+      <h2 id={id} class="text-h2 max-w-[16ch]" data-animate="heading">{areas.heading}</h2>
+      <p class="mt-6 text-[1.0625rem] leading-relaxed text-slate max-w-[56ch]" data-animate="fade-up">{areas.intro}</p>
+    </div>
+
+    <nav class="lg:col-span-5 lg:col-start-8" aria-label="Service areas for this service" data-animate="fade-up" data-delay="0.1">
+      <ul class="divide-y divide-border border-y border-border">
+        {
+          areas.links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="group flex items-center justify-between gap-4 py-4 min-h-[56px] font-display font-semibold text-[1.1rem] text-ink hover:text-green-deep rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-deep"
+              >
+                <span>{link.label}</span>
+                <Icon name="arrow-right" class="size-5 shrink-0 text-green-deep transition-transform duration-200 group-hover:translate-x-[3px]" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a
+        href="/service-areas"
+        class="mt-5 inline-flex min-h-[44px] items-center gap-2 font-semibold text-green-deep underline-offset-[0.2em] decoration-[1.5px] hover:underline hover:text-green-mid rounded-sm"
+      >
+        View all areas
+        <Icon name="arrow-right" class="size-4" />
+      </a>
+    </nav>
+  </div>
+</Section>

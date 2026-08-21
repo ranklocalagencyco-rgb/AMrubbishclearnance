@@ -1,0 +1,65 @@
+---
+/**
+ * IncludedTable — "What is included" as a two-column table (item + details, 6–10 rows)
+ * followed by a clearly separated "What we cannot take" note.
+ */
+import Section from "../Section.astro";
+import Icon from "../Icon.astro";
+import type { ServicePageData } from "../../data/servicePages/types";
+
+export interface Props {
+  included: ServicePageData["included"];
+  id?: string;
+}
+const { included, id = "included-heading" } = Astro.props;
+---
+
+<Section bg="off-white" width="wide" aria-labelledby={id}>
+  <div class="grid gap-10 lg:grid-cols-12 lg:gap-x-12">
+    <div class="lg:col-span-4">
+      <p class="text-eyebrow text-green-deep mb-4" data-animate="fade-up">Scope</p>
+      <h2 id={id} class="text-h2 max-w-[12ch]" data-animate="heading">{included.heading}</h2>
+      <p class="mt-6 text-[1.0625rem] leading-relaxed text-slate max-w-[42ch]" data-animate="fade-up">
+        {included.intro}
+      </p>
+    </div>
+
+    <div class="min-w-0 lg:col-span-8" data-animate="fade-up" data-delay="0.1">
+      <div class="overflow-hidden rounded-md border border-border bg-white shadow-card">
+        <table class="w-full text-[0.95rem] md:text-base">
+          <caption class="sr-only">{included.heading}</caption>
+          <thead class="bg-surface-muted border-b border-border">
+            <tr>
+              <th scope="col" class="px-4 py-3 text-left text-eyebrow text-slate font-bold w-[36%]">Included</th>
+              <th scope="col" class="px-4 py-3 text-left text-eyebrow text-slate font-bold">Details</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border">
+            {
+              included.rows.map((row) => (
+                <tr>
+                  <th scope="row" class="px-4 py-3.5 align-top text-left font-semibold text-ink">
+                    <span class="inline-flex items-start gap-2.5">
+                      <Icon name="check" class="size-[18px] shrink-0 text-green-deep mt-[3px]" strokeWidth={2.2} />
+                      <span>{row.item}</span>
+                    </span>
+                  </th>
+                  <td class="px-4 py-3.5 align-top text-slate leading-relaxed">{row.details}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-6 flex items-start gap-3 rounded-md border border-warning/30 bg-white px-5 py-4">
+        <Icon name="alert-triangle" class="size-5 shrink-0 text-warning mt-0.5" />
+        <div>
+          <h3 class="font-display font-semibold text-ink text-[1.0625rem]">What we cannot take</h3>
+          <p class="mt-1 text-[0.95rem] leading-relaxed text-slate">{included.notAccepted}</p>
+          <!-- CONFIRM WITH CLIENT: exclusion list wording -->
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>

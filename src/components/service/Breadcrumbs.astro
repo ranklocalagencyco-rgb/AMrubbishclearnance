@@ -1,0 +1,51 @@
+---
+/**
+ * Breadcrumbs — visible trail matching the BreadcrumbList schema (Home > Services > Name).
+ * Last item is the current page (aria-current). No trailing slashes on hrefs.
+ */
+import Icon from "../Icon.astro";
+
+export interface Crumb {
+  name: string;
+  url: string;
+}
+export interface Props {
+  items: Crumb[];
+  tone?: "light" | "dark";
+  class?: string;
+}
+const { items, tone = "light", class: className = "" } = Astro.props;
+const linkColour = tone === "dark" ? "text-white/70 hover:text-white" : "text-slate hover:text-green-deep";
+const currentColour = tone === "dark" ? "text-white" : "text-ink";
+const sepColour = tone === "dark" ? "text-white/40" : "text-border";
+---
+
+<nav aria-label="Breadcrumb" class:list={["text-small", className]}>
+  <ol class="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+    {
+      items.map((item, i) => {
+        const last = i === items.length - 1;
+        return (
+          <li class="flex items-center gap-x-1.5">
+            {i > 0 && <Icon name="chevron-right" class={`size-3.5 ${sepColour}`} strokeWidth={2} />}
+            {last ? (
+              <span class:list={["font-semibold", currentColour]} aria-current="page">
+                {item.name}
+              </span>
+            ) : (
+              <a
+                href={item.url}
+                class:list={[
+                  "inline-flex min-h-[32px] items-center rounded-sm transition-colors duration-200 underline-offset-[0.2em] hover:underline",
+                  linkColour,
+                ]}
+              >
+                {item.name}
+              </a>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+</nav>

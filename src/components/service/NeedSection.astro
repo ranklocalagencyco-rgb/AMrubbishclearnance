@@ -1,0 +1,52 @@
+---
+/**
+ * NeedSection — "Problem / need" block: question-form H2, a <50-word answer capsule
+ * (the primary fan-out answer), then two or three supporting paragraphs beside an action
+ * photograph (4:3).
+ *
+ * <!-- AI ACCEPTABLE --> for the action image — atmosphere only, never captioned as a job.
+ */
+import { Image } from "astro:assets";
+import Section from "../Section.astro";
+import type { ServicePageData } from "../../data/servicePages/types";
+
+export interface Props {
+  need: ServicePageData["need"];
+  id?: string;
+}
+const { need, id = "need-heading" } = Astro.props;
+const position = need.image.position ?? "center";
+---
+
+<Section bg="off-white" width="wide" aria-labelledby={id}>
+  <div class="grid gap-10 lg:grid-cols-12 lg:gap-x-12">
+    <div class="lg:col-span-7">
+      <h2 id={id} class="text-h2 max-w-[18ch]" data-animate="heading">{need.heading}</h2>
+      <p
+        class="mt-7 border-l-4 border-green-lime bg-white rounded-r-md px-5 py-4 text-[1.0625rem] md:text-[1.125rem] leading-relaxed text-ink max-w-[62ch]"
+        data-animate="fade-up"
+      >
+        {need.capsule}
+      </p>
+      <div class="mt-7 space-y-5 text-[1.0625rem] leading-relaxed text-slate max-w-[64ch]" data-animate="fade-up" data-delay="0.1">
+        {need.paragraphs.map((paragraph: string) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+
+    <!-- AI ACCEPTABLE — action image slot, 4:3. Atmosphere only; no caption. -->
+    <figure class="lg:col-span-5 lg:pt-3" data-animate="image">
+      <div class="relative overflow-hidden rounded-md shadow-card bg-surface-muted aspect-[4/3]">
+        <Image
+          src={need.image.src}
+          alt={need.image.alt}
+          widths={[480, 768, 1024, 1280]}
+          sizes="(min-width: 1024px) 40vw, 100vw"
+          loading="lazy"
+          decoding="async"
+          class="absolute inset-0 h-full w-full object-cover"
+          style={`object-position: ${position}`}
+        />
+      </div>
+    </figure>
+  </div>
+</Section>

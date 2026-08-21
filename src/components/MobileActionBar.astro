@@ -1,16 +1,15 @@
 ---
 /**
- * MobileActionBar — sticky bottom Call / Quote bar, shown below the lg breakpoint.
+ * MobileActionBar — sticky bottom Call / WhatsApp / Quote bar, shown below the lg breakpoint.
  *
- * Sits at z-30 so the mobile menu panel (z-40) covers it while open. A spacer of
- * the same height follows the footer so nothing is hidden behind the bar.
- * Safe-area padding handles iPhone home indicators.
+ * Three equal columns: call (charcoal), WhatsApp (white, client-confirmed photo-quote channel)
+ * and the primary quote CTA (deep green). Sits at z-30 so the mobile menu panel (z-40) covers
+ * it while open. A spacer of the same height follows the footer so nothing is hidden behind
+ * the bar. Safe-area padding handles iPhone home indicators.
  */
+import Icon from "./Icon.astro";
 import { business } from "../data/business";
 import { primaryCta } from "../data/navigation";
-
-const phoneIcon =
-  "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2";
 ---
 
 <div
@@ -18,43 +17,31 @@ const phoneIcon =
   role="region"
   aria-label="Quick contact"
 >
-  <div class="grid grid-cols-2 gap-px bg-border">
+  <div class="grid grid-cols-3 gap-px bg-border">
     <a
       href={business.phoneTel}
-      class="flex items-center justify-center gap-2 min-h-[60px] bg-ink text-white font-body font-semibold text-[0.95rem] tnum active:bg-[#2a2e2c]"
+      class="flex items-center justify-center gap-1.5 min-h-[60px] px-2 bg-ink text-white font-body font-semibold text-[0.9rem] tnum active:bg-[#2a2e2c]"
       aria-label={`Call ${business.phone}`}
     >
-      <svg
-        class="size-[18px] text-green-lime"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d={phoneIcon} />
-      </svg>
+      <Icon name="phone" class="size-[18px] shrink-0 text-green-lime" />
       Call now
     </a>
     <a
-      href={primaryCta.href}
-      class="flex items-center justify-center gap-2 min-h-[60px] bg-green-deep text-white font-body font-semibold text-[0.95rem] active:bg-green-mid"
+      href={business.whatsappUrl}
+      target="_blank"
+      rel="noopener"
+      class="flex items-center justify-center gap-1.5 min-h-[60px] px-2 bg-white text-ink font-body font-semibold text-[0.9rem] active:bg-surface-muted"
+      aria-label="WhatsApp photos for a fast quote (opens in a new tab)"
     >
-      {primaryCta.label}
-      <svg
-        class="size-4 opacity-90"
-        viewBox="0 0 16 16"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M3 8h10M9 4l4 4-4 4" />
-      </svg>
+      <Icon name="message-circle" class="size-[18px] shrink-0 text-green-deep" />
+      WhatsApp
+    </a>
+    <a
+      href={primaryCta.href}
+      class="flex items-center justify-center gap-1.5 min-h-[60px] px-2 bg-green-deep text-white font-body font-semibold text-[0.9rem] active:bg-green-mid"
+    >
+      Free Quote
+      <Icon name="arrow-right" class="size-4 shrink-0 opacity-90" />
     </a>
   </div>
 </div>

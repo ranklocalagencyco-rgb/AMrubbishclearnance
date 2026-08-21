@@ -1,0 +1,52 @@
+---
+/**
+ * SensitiveClearance — probate / bereavement block for house and property clearance.
+ * Calm, muted surface, no price anchor, no urgency, one soft CTA ("Talk to us about your
+ * situation"). Deliberately quieter than the surrounding sections.
+ */
+import Section from "../Section.astro";
+import Button from "../Button.astro";
+import Icon from "../Icon.astro";
+import { business } from "../../data/business";
+import type { ServicePageData } from "../../data/servicePages/types";
+
+export interface Props {
+  sensitive: NonNullable<ServicePageData["sensitive"]>;
+  id?: string;
+}
+const { sensitive, id = "sensitive-heading" } = Astro.props;
+---
+
+<Section bg="muted" width="standard" aria-labelledby={id}>
+  <div class="grid gap-10 lg:grid-cols-12 lg:gap-x-12">
+    <div class="lg:col-span-7">
+      <p class="text-eyebrow text-green-deep mb-4 inline-flex items-center gap-2" data-animate="fade-up">
+        <Icon name="heart" class="size-4" />
+        Probate and bereavement
+      </p>
+      <h2 id={id} class="text-h2 max-w-[16ch]" data-animate="heading">{sensitive.heading}</h2>
+      <div class="mt-6 space-y-5 text-[1.0625rem] leading-relaxed text-slate max-w-[62ch]" data-animate="fade-up">
+        {sensitive.paragraphs.map((paragraph: string) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 lg:pt-12" data-animate="fade-up" data-delay="0.1">
+      <ul class="space-y-3.5 rounded-md bg-white border border-border px-6 py-6">
+        {
+          sensitive.points.map((point) => (
+            <li class="flex items-start gap-3 text-[0.975rem] leading-relaxed text-ink">
+              <Icon name="check" class="size-[18px] shrink-0 text-green-deep mt-[3px]" strokeWidth={2.2} />
+              <span>{point}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-6 flex flex-col sm:flex-row sm:items-center gap-4">
+        <Button variant="secondary" href={sensitive.cta.href} class="whitespace-nowrap">{sensitive.cta.label}</Button>
+        <a href={business.phoneTel} class="inline-flex min-h-[44px] items-center font-semibold text-ink tnum underline-offset-[0.2em] hover:underline rounded-sm">
+          or call {business.phone}
+        </a>
+      </div>
+    </div>
+  </div>
+</Section>

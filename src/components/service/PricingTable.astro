@@ -1,0 +1,151 @@
+---
+// PRICING: client-confirmed 2026-08-21. Every figure below is rendered from src/data/pricing.ts — never type a price here.
+/**
+ * PricingTable — the one pricing component used on every service page.
+ *
+ *  variant "standard"    load prices + itemised surcharges
+ *  variant "garden"      + clean soil / hardcore per-load rates
+ *  variant "commercial"  + clean soil / hardcore per-load rates
+ *
+ * Question-form H2, a short capsule, the tables, an optional note and the photo-quote CTA.
+ * Numbers use tabular figures. All values come from src/data/pricing.ts.
+ */
+import Section from "../Section.astro";
+import Button from "../Button.astro";
+import Icon from "../Icon.astro";
+import { business } from "../../data/business";
+import { primaryCta } from "../../data/navigation";
+import { loadPrices, additionalCharges, specialistRates, formatGBP } from "../../data/pricing";
+import type { ServicePageData } from "../../data/servicePages/types";
+
+export interface Props {
+  pricing: ServicePageData["pricing"];
+  id?: string;
+}
+const { pricing, id = "pricing-heading" } = Astro.props;
+const showSpecialist = pricing.variant === "garden" || pricing.variant === "commercial";
+
+const th = "px-3 md:px-4 py-3 text-left text-eyebrow text-slate font-bold";
+const td = "px-3 md:px-4 py-3.5 align-top";
+---
+
+<Section bg="white" width="wide" id="pricing" aria-labelledby={id}>
+  <div class="grid gap-10 lg:grid-cols-12 lg:gap-x-12">
+    <div class="min-w-0 lg:col-span-4">
+      <p class="text-eyebrow text-green-deep mb-4" data-animate="fade-up">Published prices</p>
+      <h2 id={id} class="text-h2 max-w-[12ch]" data-animate="heading">{pricing.heading}</h2>
+      <p class="mt-6 text-[1.0625rem] leading-relaxed text-slate max-w-[42ch]" data-animate="fade-up">
+        {pricing.capsule}
+      </p>
+      {pricing.note && (
+        <p class="mt-5 flex items-start gap-2.5 text-small text-ink max-w-[42ch]" data-animate="fade-up">
+          <Icon name="info" class="size-[18px] shrink-0 text-green-deep mt-0.5" />
+          <span>{pricing.note}</span>
+        </p>
+      )}
+      <div class="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3 lg:flex-col lg:items-start" data-animate="fade-up">
+        <Button variant="primary" href={primaryCta.href}>Send photos, get a price</Button>
+        <a
+          href={business.whatsappUrl}
+          rel="noopener"
+          target="_blank"
+          class="inline-flex min-h-[44px] items-center gap-2 font-semibold text-green-deep underline-offset-[0.2em] decoration-[1.5px] hover:underline hover:text-green-mid rounded-sm"
+        >
+          <Icon name="message-circle" class="size-5" />
+          WhatsApp photos for a fast quote
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="min-w-0 lg:col-span-8 space-y-8" data-animate="fade-up" data-delay="0.1">
+      <!-- Load prices -->
+      <div class="overflow-hidden rounded-md border border-border bg-white shadow-card">
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[440px] text-[0.95rem] md:text-base">
+            <caption class="sr-only">Load prices, labour included and maximum weight</caption>
+            <thead class="bg-surface-muted border-b border-border">
+              <tr>
+                <th scope="col" class={th}>Load size</th>
+                <th scope="col" class={th}>Price</th>
+                <th scope="col" class={th}>Labour included</th>
+                <th scope="col" class={th}>Max weight</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              {
+                loadPrices.map((row) => (
+                  <tr>
+                    <th scope="row" class:list={[td, "font-display font-semibold text-ink whitespace-nowrap"]}>
+                      {row.label}
+                    </th>
+                    <td class:list={[td, "font-display font-semibold text-[1.125rem] text-green-deep tnum whitespace-nowrap"]}>
+                      {formatGBP(row.price)}
+                    </td>
+                    <td class:list={[td, "text-slate tnum"]}>{row.labour}</td>
+                    <td class:list={[td, "text-slate tnum"]}>{row.maxWeightKg.toLocaleString("en-GB")} kg</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="border-t border-border bg-off-white px-4 py-3 text-small text-slate">
+          Loading, transport and licensed disposal are included in every load price.
+          <!-- CONFIRM WITH CLIENT: VAT inclusive/exclusive wording -->
+        </p>
+      </div>
+
+      <div class:list={["grid gap-8", showSpecialist && "md:grid-cols-2"]}>
+        <!-- Itemised surcharges -->
+        <div class="overflow-hidden rounded-md border border-border bg-white">
+          <table class="w-full text-[0.95rem]">
+            <caption class="px-4 pt-4 pb-2 text-left font-display font-semibold text-ink">Itemised extras</caption>
+            <thead class="sr-only">
+              <tr><th scope="col">Item</th><th scope="col">Price</th></tr>
+            </thead>
+            <tbody class="divide-y divide-border border-t border-border">
+              {
+                additionalCharges.map((line) => (
+                  <tr>
+                    <th scope="row" class:list={[td, "font-semibold text-ink text-left w-[38%]"]}>{line.item}</th>
+                    <td class:list={[td, "tnum text-slate"]}>
+                      {line.price}
+                      {line.note && <span class="block text-small text-slate/90 mt-0.5">{line.note}</span>}
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+
+        {
+          showSpecialist && (
+            <div class="overflow-hidden rounded-md border border-border bg-white">
+              <table class="w-full text-[0.95rem]">
+                <caption class="px-4 pt-4 pb-2 text-left font-display font-semibold text-ink">
+                  Heavy materials, priced per load or ton
+                </caption>
+                <thead class="sr-only">
+                  <tr><th scope="col">Material</th><th scope="col">Rate</th></tr>
+                </thead>
+                <tbody class="divide-y divide-border border-t border-border">
+                  {specialistRates.map((line) => (
+                    <tr>
+                      <th scope="row" class:list={[td, "font-semibold text-ink text-left w-[38%]"]}>{line.item}</th>
+                      <td class:list={[td, "tnum text-slate"]}>
+                        {line.price}
+                        {line.note && <span class="block text-small text-slate/90 mt-0.5">{line.note}</span>}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</Section>

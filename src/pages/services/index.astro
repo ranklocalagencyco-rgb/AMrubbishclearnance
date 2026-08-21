@@ -1,37 +1,170 @@
 ---
 /**
- * Services hub — CSV: "Our Clearance Services" (rubbish removal Windsor, 20 SV)
- * Purpose: navigational hub introducing all eight services and passing authority to each.
+ * Services hub — /services
+ * Navigational hub introducing all eight services and passing authority to each.
+ *
+ * Layout is deliberately NOT the homepage 3×3 grid: eight horizontal editorial cards
+ * (photo left, copy right) in two columns on desktop, one on mobile.
  * Schema: CollectionPage + BreadcrumbList (hasPart → the 8 service pages).
  */
+import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Section from "../../components/Section.astro";
+import Button from "../../components/Button.astro";
+import Icon from "../../components/Icon.astro";
+import Breadcrumbs from "../../components/service/Breadcrumbs.astro";
 import { business, absoluteUrl } from "../../data/business";
-import { services } from "../../data/services";
+import { services, getService } from "../../data/services";
+import { primaryCta } from "../../data/navigation";
+import { googleRating, reviewsUrl } from "../../data/reviews";
+import { fromPriceText } from "../../data/pricing";
+import { hubMeta, hubCards } from "../../data/servicePages/hub";
 import { hubSchema } from "../../utils/schema";
 
 const path = "/services";
-const title = `Our Clearance Services | ${business.name}`;
-const description = "[PLACEHOLDER] Meta description for the services hub — to be written.";
+const title = `${hubMeta.title} | ${business.name}`;
+const description = hubMeta.description;
 const canonical = absoluteUrl(path);
-const schema = hubSchema(
-  path,
-  "Our Clearance Services",
-  description,
-  [
-    { name: "Home", url: "/" },
-    { name: "Services", url: path },
-  ],
-  services.map((s) => s.path),
-);
+const crumbs = [
+  { name: "Home", url: "/" },
+  { name: "Services", url: path },
+];
+const schema = hubSchema(path, hubMeta.heading, description, crumbs, services.map((s) => s.path));
+
+const cards = hubCards.map((card) => {
+  const service = getService(card.slug);
+  if (!service) throw new Error(`Services hub: unknown slug "${card.slug}"`);
+  return { ...card, title: service.title, href: service.path };
+});
+if (cards.length !== services.length) {
+  throw new Error("Services hub: every service in services.ts needs a hub card.");
+}
+
+const trust = [
+  { icon: "shield-check", label: "Licensed waste carrier", value: business.wasteCarrierRegistration, href: business.eaRegisterUrl },
+  { icon: "clipboard-check", label: "Fully insured", value: "Domestic and commercial" },
+  { icon: "clock", label: business.openingHoursShort, value: "Free quotations" },
+  { icon: "star", label: `${googleRating.value.toFixed(1)} on Google`, value: `${googleRating.count} reviews`, href: reviewsUrl },
+] as const;
 ---
 
 <BaseLayout title={title} description={description} canonical={canonical} schema={schema}>
+  <header class="bg-white" aria-labelledby="hub-heading">
+    <div class="container-wide pt-6 pb-12 md:pt-8 md:pb-16 lg:pb-20">
+      <Breadcrumbs items={crumbs} />
+      <div class="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-x-12 lg:items-end">
+        <div class="lg:col-span-7">
+          <p class="text-eyebrow text-green-deep mb-4" data-animate="fade-up">Domestic and commercial clearance</p>
+          <h1 id="hub-heading" class="text-h1 max-w-[14ch]" data-animate="heading">{hubMeta.heading}</h1>
+          <p class="mt-6 text-lead text-slate max-w-[58ch]" data-animate="fade-up">{hubMeta.intro}</p>
+          <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-4" data-animate="fade-up" data-delay="0.1">
+            <Button href={primaryCta.href} size="large">Send photos, get a price</Button>
+            <p class="text-[0.95rem] text-slate">
+              Every service from <span class="font-semibold text-ink tnum">{fromPriceText}</span>, loading and disposal included.
+            </p>
+          </div>
+        </div>
+        <p class="lg:col-span-4 lg:col-start-9 text-[0.95rem] leading-relaxed text-slate border-l-2 border-green-lime pl-5" data-animate="fade-up">
+          {business.sameDayLine}
+        </p>
+      </div>
+    </div>
+  </header>
 
-  <Section>
-    <p class="text-eyebrow text-green-deep mb-4">Page stub</p>
-    <h1 class="text-h1">Our Clearance Services</h1>
-    <!-- CONTENT: services hub — intro + 8 service cards linking to each service page -->
+  <Section bg="off-white" width="wide" aria-label="All clearance services">
+    <ol class="grid gap-6 lg:grid-cols-2 lg:gap-8" data-stagger>
+      {
+        cards.map((card, i) => (
+          <li>
+            <article class="group grid h-full overflow-hidden rounded-md border border-border bg-white shadow-card sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+              <a href={card.href} class="relative block aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden bg-surface-muted" tabindex="-1" aria-hidden="true">
+                <Image
+                  src={card.image.src}
+                  alt=""
+                  widths={[400, 640, 800]}
+                  sizes="(min-width: 1024px) 22vw, (min-width: 640px) 40vw, 100vw"
+                  loading={i < 2 ? "eager" : "lazy"}
+                  decoding="async"
+                  class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  style={`object-position: ${card.image.position ?? "center"}`}
+                />
+              </a>
+              <div class="flex flex-col p-6 md:p-7">
+                <p class="text-eyebrow text-slate tnum">{String(i + 1).padStart(2, "0")}</p>
+                <h2 class="mt-2 font-display font-semibold text-[1.35rem] leading-snug text-ink">
+                  <a href={card.href} class="hover:text-green-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-deep rounded-sm">
+                    {card.title}
+                  </a>
+                </h2>
+                <p class="mt-3 text-[0.975rem] leading-relaxed text-slate flex-1">{card.outcome}</p>
+                <a
+                  href={card.href}
+                  class="mt-5 inline-flex min-h-[44px] items-center gap-2 font-semibold text-green-deep underline-offset-[0.2em] decoration-[1.5px] hover:underline hover:text-green-mid rounded-sm"
+                >
+                  {card.anchor}
+                  <Icon name="arrow-right" class="size-4 transition-transform duration-200 group-hover:translate-x-[3px]" />
+                </a>
+              </div>
+            </article>
+          </li>
+        ))
+      }
+    </ol>
   </Section>
 
+  <section class="bg-white border-y border-border" aria-label="Licence, insurance, hours and reviews">
+    <div class="container-wide py-8 lg:py-10">
+      <ul class="grid grid-cols-1 gap-y-5 gap-x-8 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+        {
+          trust.map((item) => (
+            <li class="flex items-start gap-3.5">
+              <Icon name={item.icon} class="size-6 shrink-0 text-green-deep mt-0.5" />
+              <div class="text-[0.95rem] leading-snug">
+                <p class="font-display font-semibold text-ink">{item.label}</p>
+                {"href" in item && item.href ? (
+                  <a href={item.href} target="_blank" rel="noopener" class="mt-1 inline-block text-slate tnum underline underline-offset-[0.2em] decoration-border hover:decoration-green-deep hover:text-green-deep rounded-sm">
+                    {item.value}<span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                ) : (
+                  <p class="mt-1 text-slate tnum">{item.value}</p>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-ink text-white" aria-labelledby="hub-cta-heading" data-bg="charcoal">
+    <div class="container-wide py-16 md:py-20 lg:py-24">
+      <div class="grid gap-10 lg:grid-cols-12 lg:gap-x-12 lg:items-center">
+        <div class="lg:col-span-7">
+          <h2 id="hub-cta-heading" class="text-h2 max-w-[16ch]" data-animate="heading">
+            Tell us what needs clearing.
+            <span class="block text-green-lime">We will tell you the price.</span>
+          </h2>
+          <p class="mt-6 text-[1.0625rem] md:text-lead text-white/80 max-w-[50ch]" data-animate="fade-up">
+            Not sure which service fits? Send a few photos or describe the job and we will quote the right one, with no
+            obligation. {business.openingHoursShort}, across Windsor, Berkshire and surrounding areas.
+          </p>
+        </div>
+        <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3" data-animate="fade-up" data-delay="0.1">
+          <Button variant="accent" size="large" href={primaryCta.href} class="sm:flex-1">Send photos, get a price</Button>
+          <Button variant="outline" size="large" href={business.phoneTel} icon="phone" ariaLabel={`Call ${business.phone}`} class="sm:flex-1 tnum">
+            Call {business.phone}
+          </Button>
+          <a
+            href={business.whatsappUrl}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex min-h-[56px] items-center justify-center gap-2 rounded-sm px-4 font-semibold text-white underline-offset-[0.2em] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            <Icon name="message-circle" class="size-[18px] text-green-lime" />
+            WhatsApp photos for a fast quote<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

@@ -1,8 +1,8 @@
 /**
  * The 8 core clearance services — source: am-rubbish-clearance-site-architecture.csv
  *
- * `description` values are PLACEHOLDERS for meta descriptions / schema until final copy
- * is written. They are prefixed "[PLACEHOLDER]" so they cannot slip into production unnoticed.
+ * `description` is the one-sentence service summary used by schema, hub cards and footer lists.
+ * Per-page meta descriptions live in src/data/servicePages/{slug}.ts.
  */
 export interface Service {
   /** Display name used in navigation and headings. */
@@ -23,7 +23,7 @@ export interface Service {
   difficulty: number;
   /** schema.org serviceType value. */
   serviceType: string;
-  /** Placeholder description — replace with final copy. */
+  /** One-sentence service summary (schema + listings). */
   description: string;
   /** Purpose from the CSV — who the page serves. */
   purpose: string;
@@ -45,7 +45,7 @@ export const services: Service[] = [
     difficulty: 0,
     serviceType: "House Clearance",
     description:
-      "[PLACEHOLDER] Full and part house clearance across Windsor and Berkshire from a licensed, insured local team.",
+      "Full and part house clearance across Windsor and Berkshire by a licensed, insured local team, including probate and bereavement clearances.",
     purpose:
       "Sales page for full and part house clearances serving homeowners and families handling probate or downsizing",
     relatedAreas: ["beaconsfield", "maidenhead", "ascot"],
@@ -62,7 +62,7 @@ export const services: Service[] = [
     difficulty: 0,
     serviceType: "Garden Clearance",
     description:
-      "[PLACEHOLDER] Garden and green waste clearance in Windsor and surrounding areas, loaded and removed by a licensed carrier.",
+      "Garden clearance across Windsor and Berkshire: green waste, sheds, fencing, soil and rubble loaded and removed by a licensed carrier.",
     purpose:
       "Sales page for garden and green waste clearance serving homeowners and landlords",
     relatedAreas: ["maidenhead", "marlow", "ascot"],
@@ -79,7 +79,7 @@ export const services: Service[] = [
     difficulty: 0,
     serviceType: "Office Clearance",
     description:
-      "[PLACEHOLDER] Office furniture and equipment clearance for businesses across Windsor and Berkshire.",
+      "Office clearance across Windsor and Berkshire: desks, chairs, IT equipment and filing removed by a licensed carrier with waste transfer notes.",
     purpose:
       "Sales page for office furniture and equipment clearance serving businesses and facilities managers",
     relatedAreas: ["staines", "maidenhead", "egham"],
@@ -96,7 +96,7 @@ export const services: Service[] = [
     difficulty: 0,
     serviceType: "Commercial Clearance",
     description:
-      "[PLACEHOLDER] Shop, warehouse and commercial unit clearances in Windsor and the surrounding area.",
+      "Commercial clearance for shops, warehouses and units across Windsor and Berkshire by a licensed carrier with waste transfer notes.",
     purpose:
       "Sales page for shop warehouse and commercial unit clearances serving business owners and commercial agents",
     relatedAreas: ["staines", "langley", "maidenhead"],
@@ -113,7 +113,7 @@ export const services: Service[] = [
     difficulty: 0,
     serviceType: "Wait and Load Rubbish Removal",
     description:
-      "[PLACEHOLDER] Wait and load rubbish removal in Windsor, the skip-hire alternative with no permit and no skip left on the road.",
+      "Wait and load rubbish removal across Windsor and Berkshire: the skip-hire alternative with no permit, no loading and nothing left outside.",
     purpose:
       "Sales page explaining the skip-hire alternative wait and load service for cost-conscious customers comparing options",
     relatedAreas: ["langley", "datchet", "staines"],
@@ -130,7 +130,7 @@ export const services: Service[] = [
     difficulty: 0,
     serviceType: "End of Tenancy Clearance",
     description:
-      "[PLACEHOLDER] End of tenancy clearance for landlords, letting agents and tenants across Windsor and Berkshire.",
+      "End of tenancy clearance across Windsor and Berkshire: furniture, white goods and left-behind belongings removed between tenants.",
     purpose:
       "Sales page for end of tenancy clearances serving landlords letting agents and outgoing tenants",
     relatedAreas: ["staines", "egham", "maidenhead"],
@@ -147,7 +147,7 @@ export const services: Service[] = [
     difficulty: 0,
     serviceType: "Property Clearance",
     description:
-      "[PLACEHOLDER] Whole-property clearances for executors, solicitors and estate agents in Windsor and Berkshire.",
+      "Whole-property clearance across Windsor and Berkshire for executors, solicitors, agents and landlords, including garages, lofts and outbuildings.",
     purpose:
       "Sales page for whole-property clearances serving executors solicitors and estate agents",
     relatedAreas: ["ascot", "virginia-water", "sunningdale"],
@@ -164,7 +164,7 @@ export const services: Service[] = [
     difficulty: 0,
     serviceType: "Flat Clearance",
     description:
-      "[PLACEHOLDER] Flat and apartment clearances for tenants, landlords and block managers across Windsor.",
+      "Flat clearance across Windsor and Berkshire: apartments and maisonettes cleared by a licensed carrier, with stairs, lifts and parking handled.",
     purpose:
       "Sales page for flat and apartment clearances serving tenants landlords and block managers",
     relatedAreas: ["maidenhead", "staines", "langley"],

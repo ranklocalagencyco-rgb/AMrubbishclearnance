@@ -1,0 +1,99 @@
+---
+/**
+ * ServiceCTA — closing call to action on charcoal. Centred composition with a three-way
+ * contact card (quote / call / WhatsApp) — deliberately NOT the homepage FinalCta layout
+ * (no van panel bleeding in from the right).
+ *
+ * Hierarchy: "Send photos, get a price" (lime accent, charcoal text) → call → WhatsApp.
+ * Phone, hours and email come from business.ts.
+ */
+import Button from "../Button.astro";
+import Icon from "../Icon.astro";
+import { business } from "../../data/business";
+import { primaryCta } from "../../data/navigation";
+import type { ServicePageData } from "../../data/servicePages/types";
+
+export interface Props {
+  cta: ServicePageData["cta"];
+  id?: string;
+}
+const { cta, id = "service-cta-heading" } = Astro.props;
+---
+
+<section class="relative isolate bg-ink text-white overflow-hidden" aria-labelledby={id} data-bg="charcoal">
+  <div class="pointer-events-none absolute -top-24 -right-24 size-[360px] rounded-full border border-white/[0.06]" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -top-10 -right-10 size-[220px] rounded-full border border-green-lime/20" aria-hidden="true"></div>
+
+  <div class="container-wide relative py-16 md:py-20 lg:py-28">
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-x-12 lg:items-center">
+      <div class="lg:col-span-6">
+        <h2 id={id} class="text-h2 max-w-[16ch]" data-animate="heading">
+          {cta.heading}
+          <span class="block text-green-lime">{cta.subheading}</span>
+        </h2>
+        <p class="mt-6 text-[1.0625rem] md:text-lead text-white/80 max-w-[46ch]" data-animate="fade-up">{cta.body}</p>
+        <p class="mt-5 text-[0.95rem] text-white/70 max-w-[46ch]" data-animate="fade-up">{business.sameDayLine}</p>
+
+        <dl class="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2 text-[0.95rem] text-white/80" data-animate="fade-up">
+          <div class="flex items-start gap-2.5">
+            <Icon name="clock" class="size-[18px] shrink-0 text-green-lime mt-[2px]" />
+            <div>
+              <dt class="sr-only">Opening hours</dt>
+              <dd>{business.openingHoursDisplay}</dd>
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <Icon name="mail" class="size-[18px] shrink-0 text-green-lime mt-[2px]" />
+            <div>
+              <dt class="sr-only">Email</dt>
+              <dd>
+                <a href={`mailto:${business.email}`} class="underline underline-offset-[0.2em] decoration-white/40 hover:decoration-green-lime rounded-sm break-all">
+                  {business.email}
+                </a>
+              </dd>
+            </div>
+          </div>
+        </dl>
+      </div>
+
+      <div class="lg:col-span-5 lg:col-start-8" data-animate="fade-up" data-delay="0.1">
+        <div class="rounded-md border border-white/15 bg-white/[0.06] p-6 md:p-8">
+          <p class="text-eyebrow text-green-lime">Three ways to get a price</p>
+          <ol class="mt-5 space-y-3">
+            <li>
+              <Button variant="accent" size="large" href={primaryCta.href} class="w-full">
+                Send photos, get a price
+              </Button>
+            </li>
+            <li>
+              <Button
+                variant="outline"
+                size="large"
+                href={business.phoneTel}
+                icon="phone"
+                ariaLabel={`Call ${business.phone}`}
+                class="w-full tnum"
+              >
+                Call {business.phone}
+              </Button>
+            </li>
+            <li>
+              <a
+                href={business.whatsappUrl}
+                target="_blank"
+                rel="noopener"
+                class="inline-flex w-full min-h-[56px] items-center justify-center gap-2 rounded-sm border border-white/25 px-7 font-semibold text-white hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <Icon name="message-circle" class="size-[18px] text-green-lime" />
+                WhatsApp photos for a fast quote<span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          </ol>
+          <p class="mt-5 text-[0.875rem] text-white/60 leading-relaxed">
+            Licensed waste carrier {business.wasteCarrierRegistration} · Fully insured · Free quotations
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

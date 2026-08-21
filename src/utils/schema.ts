@@ -9,11 +9,12 @@
  *   It is emitted in full ONLY on the homepage. Every other page references it by @id.
  * - Service areas are Service + areaServed — never a second LocalBusiness "branch".
  * - ProfessionalService is deprecated and must not be used.
- * - No aggregateRating, review, priceRange, geo, sameAs or FAQPage unless verified data exists.
+ * - No aggregateRating, review, priceRange, geo or sameAs unless verified data exists.
+ * - FAQPage is emitted ONLY when the page visibly renders the same questions and answers
+ *   (servicePageSchema `faqs` option) - never for hidden or off-page content.
  * - URL convention: trailingSlash "never". Only the bare domain carries a trailing slash.
  *
- * NAP REQUIRES GBP CONFIRMATION BEFORE DEPLOYMENT
- * All NAP values come from src/data/business.ts (business.napVerified is currently false).
+ * All NAP values come from src/data/business.ts (NAP verified against GBP 2026-08-21).
  */
 import { business, absoluteUrl } from "../data/business";
 import { coverageTowns } from "../data/areas";
@@ -31,6 +32,11 @@ export interface BreadcrumbItem {
   name: string;
   /** Absolute or site-relative URL. Relative paths are resolved against the site origin. */
   url: string;
+}
+
+export interface FaqInput {
+  question: string;
+  answer: string;
 }
 
 export interface AreaServedInput {
@@ -217,6 +223,27 @@ export function buildCollectionPage(
   return node;
 }
 
+/**
+ * FAQPage for a visibly rendered FAQ section. Answers must be the same plain text shown on
+ * the page (HTML is stripped defensively). Only call from pages that render the FAQ.
+ */
+export function buildFAQPage(url: string, faqs: FaqInput[]): SchemaNode {
+  return {
+    "@type": "FAQPage",
+    "@id": pageId(url, "faq"),
+    url: toAbsolute(url),
+    isPartOf: { "@id": pageId(url, "webpage") },
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: f.answer.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(),
+      },
+    })),
+  };
+}
+
 export function buildAboutPage(
   url: string,
   options: { name?: string; description?: string; breadcrumbId?: string } = {},
@@ -289,7 +316,10 @@ export function hubSchema(
   ]);
 }
 
-/** Service / area / area-service pages: Service + WebPage + BreadcrumbList. */
+/**
+ * Service / area / area-service pages: Service + WebPage + BreadcrumbList
+ * (+ FAQPage when `faqs` is passed - only do so when the FAQ is rendered on the page).
+ */
 export function servicePageSchema(opts: {
   url: string;
   pageName: string;
@@ -298,17 +328,22 @@ export function servicePageSchema(opts: {
   serviceType: string;
   areaServed?: AreaServedInput | AreaServedInput[];
   crumbs: BreadcrumbItem[];
+  faqs?: FaqInput[];
+  primaryImage?: string;
 }): SchemaNode {
   const breadcrumb = buildBreadcrumb(opts.crumbs);
-  return buildGraph([
+  const nodes: SchemaNode[] = [
     buildService(opts.serviceName, opts.url, opts.description, opts.areaServed, {
       serviceType: opts.serviceType,
     }),
     buildWebPage(opts.url, opts.pageName, opts.description, {
       breadcrumbId: breadcrumb["@id"] as string,
+      primaryImage: opts.primaryImage,
     }),
     breadcrumb,
-  ]);
+  ];
+  if (opts.faqs?.length) nodes.push(buildFAQPage(opts.url, opts.faqs));
+  return buildGraph(nodes);
 }
 
 /** About page: AboutPage + BreadcrumbList. */

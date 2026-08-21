@@ -1,0 +1,60 @@
+---
+/**
+ * ComparisonTable — "Wait and load vs skip hire" (wait-and-load page only).
+ * Three columns: factor, wait and load, skip hire. On small screens each row stacks into a
+ * card with labelled cells so nothing needs horizontal scrolling.
+ */
+import Section from "../Section.astro";
+import type { ServicePageData } from "../../data/servicePages/types";
+
+export interface Props {
+  comparison: NonNullable<ServicePageData["comparison"]>;
+  id?: string;
+}
+const { comparison, id = "comparison-heading" } = Astro.props;
+---
+
+<Section bg="off-white" width="wide" aria-labelledby={id}>
+  <div class="grid gap-6 lg:grid-cols-12 lg:gap-x-10 lg:items-end">
+    <div class="lg:col-span-6">
+      <p class="text-eyebrow text-green-deep mb-4" data-animate="fade-up">Wait and load vs skip hire</p>
+      <h2 id={id} class="text-h2 max-w-[14ch]" data-animate="heading">{comparison.heading}</h2>
+    </div>
+    <p class="lg:col-span-5 lg:col-start-8 text-[1.0625rem] leading-relaxed text-slate max-w-[48ch]" data-animate="fade-up">
+      {comparison.capsule}
+    </p>
+  </div>
+
+  <div class="mt-10 lg:mt-12 overflow-hidden rounded-md border border-border bg-white shadow-card" data-animate="fade-up">
+    <table class="w-full text-[0.95rem] md:text-base comparison-table">
+      <caption class="sr-only">Wait and load compared with skip hire</caption>
+      <thead class="hidden md:table-header-group bg-surface-muted border-b border-border">
+        <tr>
+          <th scope="col" class="px-5 py-3.5 text-left text-eyebrow text-slate font-bold w-[18%]">Factor</th>
+          <th scope="col" class="px-5 py-3.5 text-left text-eyebrow text-green-deep font-bold">Wait and load</th>
+          <th scope="col" class="px-5 py-3.5 text-left text-eyebrow text-slate font-bold">Skip hire</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-border">
+        {
+          comparison.rows.map((row) => (
+            <tr class="block md:table-row px-5 py-4 md:p-0">
+              <th scope="row" class="block md:table-cell md:px-5 md:py-4 text-left font-display font-semibold text-ink align-top">
+                {row.factor}
+              </th>
+              <td class="block md:table-cell mt-2 md:mt-0 md:px-5 md:py-4 align-top text-ink leading-relaxed md:bg-green-deep/[0.04]">
+                <span class="md:hidden block text-eyebrow text-green-deep mb-1">Wait and load</span>
+                {row.waitAndLoad}
+              </td>
+              <td class="block md:table-cell mt-3 md:mt-0 md:px-5 md:py-4 align-top text-slate leading-relaxed">
+                <span class="md:hidden block text-eyebrow text-slate mb-1">Skip hire</span>
+                {row.skipHire}
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-4 text-small text-slate max-w-[80ch]">{comparison.footnote}</p>
+</Section>
