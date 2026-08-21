@@ -74,7 +74,8 @@ export const houseClearance: ServicePageData = {
     cta: { label: "Talk to us about your situation", href: "/contact" },
   },
   why: {
-    heading: "Why choose AM Rubbish Clearance for a house clearance?",
+    heading: "Why choose AM Rubbish Clearance",
+    accent: "for a house clearance?",
     capsule: `Because you can check everything we say. Our waste carrier registration ${reg} is on the Environment Agency public register, we are insured, and our prices are published on this page before you call.`,
     points: standardProofPoints,
     dutyOfCare: true,

@@ -73,7 +73,8 @@ export const flatClearance: ServicePageData = {
     pair: null,
   },
   why: {
-    heading: "Why choose AM Rubbish Clearance for a flat clearance?",
+    heading: "Why choose AM Rubbish Clearance",
+    accent: "for a flat clearance?",
     capsule: `Flats come with neighbours, managing agents and shared spaces, so you need a team that is insured and accountable. Our registration ${reg} is on the Environment Agency public register, we are insured for work inside apartment buildings, and our vehicles are ULEZ and Euro 6 compliant for town-centre blocks.`,
     points: standardProofPoints,
     dutyOfCare: false,

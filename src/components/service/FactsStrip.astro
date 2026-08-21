@@ -1,62 +1,38 @@
 ---
 /**
- * FactsStrip — the "answer block" under the hero: four verifiable facts, each a big value
- * with a one-line explanation, plus the conditional same-day line.
+ * FactsStrip — the "answer block" under every service hero: four verifiable facts in the
+ * shared TrustBand (Deep Green band, round icon badges — same as the homepage trust strip),
+ * plus the conditional same-day line.
  *
- * Every value is resolved from pricing.ts / business.ts. Deep Green band with sage/white
- * text (lime is reserved for charcoal backgrounds).
+ * Every value is resolved from pricing.ts / business.ts; nothing is typed in here.
  */
+import TrustBand, { type TrustBandItem } from "../TrustBand.astro";
 import { business } from "../../data/business";
 import { fromPriceText, fromWeightText } from "../../data/pricing";
 
-const facts = [
+const items: TrustBandItem[] = [
   {
-    value: `From ${fromPriceText}`,
-    label: `Quarter load, up to ${fromWeightText}. Loading and disposal included.`,
+    icon: "pound-sterling",
+    title: `From ${fromPriceText} a load`,
+    body: `Quarter load, up to ${fromWeightText}. Loading and disposal included.`,
   },
   {
-    value: "7 days a week",
-    label: business.openingHoursDisplay.replace(/^Open 7 days a week, /, "Open ") + ".",
+    icon: "clock",
+    title: business.openingHoursShort,
+    body: business.openingHoursDisplay.replace(/^Open 7 days a week, /, "Open ") + ".",
   },
   {
-    value: "Quote from photos",
-    label: "Send photos for a firm price. You do not need to be there if access is arranged.",
+    icon: "camera",
+    title: "Quote from photos",
+    body: "Send a few photos for a firm price. No site visit for most jobs.",
   },
   {
-    value: `Licence ${business.wasteCarrierRegistration}`,
-    label: "Check it on the Environment Agency register. Fully insured.",
-    href: business.eaRegisterUrl,
+    icon: "shield-check",
+    title: `Licence ${business.wasteCarrierRegistration}`,
+    body: "Fully insured.",
+    link: { label: "Check the EA register", href: business.eaRegisterUrl, external: true },
   },
 ];
 ---
 
-<section class="bg-green-deep text-white" aria-label="Key facts" data-bg="green">
-  <div class="container-wide py-8 lg:py-10">
-    <dl class="grid grid-cols-1 gap-y-6 gap-x-8 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
-      {
-        facts.map((fact) => (
-          <div class="border-l-2 border-green-lime/70 pl-4">
-            <dt class="font-display font-semibold text-[1.25rem] leading-tight tnum text-white">{fact.value}</dt>
-            <dd class="mt-1.5 text-[0.9375rem] leading-snug text-white/80">
-              {fact.label}
-              {fact.href && (
-                <>
-                  {" "}
-                  <a
-                    href={fact.href}
-                    rel="noopener"
-                    target="_blank"
-                    class="inline-flex items-center gap-1 font-semibold text-sage underline underline-offset-[0.2em] hover:text-white rounded-sm"
-                  >
-                    View register<span class="sr-only"> (opens in a new tab)</span>
-                  </a>
-                </>
-              )}
-            </dd>
-          </div>
-        ))
-      }
-    </dl>
-    <p class="mt-6 text-small text-white/80">{business.sameDayLine}</p>
-  </div>
-</section>
+<TrustBand items={items} ariaLabel="Key facts" note={business.sameDayLine} />

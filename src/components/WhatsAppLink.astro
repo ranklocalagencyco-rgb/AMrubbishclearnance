@@ -1,0 +1,37 @@
+---
+/**
+ * WhatsAppLink — the client-confirmed "WhatsApp photos for a fast quote" text link.
+ * URL and wording come from business.ts. tone "dark" for charcoal/green bands, "light" for
+ * white/off-white sections. Opens in a new tab (announced to screen readers).
+ */
+import Icon from "./Icon.astro";
+import { business } from "../data/business";
+
+export interface Props {
+  tone?: "dark" | "light";
+  class?: string;
+  "data-animate"?: string;
+  "data-delay"?: string;
+}
+const { tone = "dark", class: className = "", ...rest } = Astro.props;
+const colours =
+  tone === "dark"
+    ? "text-white decoration-white/40 focus-visible:outline-white"
+    : "text-green-deep hover:text-green-mid decoration-[1.5px] focus-visible:outline-green-deep";
+const iconColour = tone === "dark" ? "text-green-lime" : "text-green-deep";
+---
+
+<a
+  href={business.whatsappUrl}
+  target="_blank"
+  rel="noopener"
+  class:list={[
+    "inline-flex min-h-[44px] items-center gap-2 font-semibold underline-offset-[0.2em] hover:underline rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2",
+    colours,
+    className,
+  ]}
+  {...rest}
+>
+  <Icon name="message-circle" class:list={["size-5", iconColour]} />
+  WhatsApp photos for a fast quote<span class="sr-only"> (opens in a new tab)</span>
+</a>

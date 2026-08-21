@@ -8,6 +8,83 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+## Visual language (every page)
+
+The homepage defines the look. Every other page — services, service areas, about, contact,
+legal — is assembled from the same shared components so it reads as the same site by
+construction. Do not design a new section style for a new page; bind the data to the kit.
+
+### The page kit (`src/components/`)
+
+| Component | Use it for | Notes |
+| --- | --- | --- |
+| `PageHero` | The hero of EVERY page | Full-bleed photo on charcoal, left-weighted scrim, eyebrow → H1 → lime tagline → lead → accent + outline CTAs. `size="display"` on the homepage only; `size="h1"` + `crumbs` on inner pages. Slots: `chip`, `after`. |
+| `TrustBand` | Deep-green facts strip directly under the hero | Round `bg-white/10` icon badges, sage icons. 3–4 items, values from `business.ts` / `pricing.ts` / `reviews.ts`. Optional `note` (e.g. `business.sameDayLine`). |
+| `ServiceCard` | Any card that links to a service | Image-top, round Deep Green icon badge, centred title, stretched link. Presentation (icon, image, blurb) comes from `src/data/serviceCards.ts` — never re-declare it. |
+| `ProofPanel` | "Why choose AM" on any page | Charcoal, photo bleeding in from the right, H2 + lime `accent` line, 2-col icon-badge points, slot for extra proof (links, duty-of-care aside). |
+| `ClosingCta` | The last section of EVERY page | Charcoal, branded van bleeding in from the right (`hero-branded-van.jpg` by default — the cropped, approved photo), H2 + lime `accent`, accent + outline buttons, hours · email line. |
+| `WhatsAppLink` | The "WhatsApp photos for a fast quote" link | `tone="dark"` on charcoal, `tone="light"` on white/off-white. |
+| `Section`, `SectionHeading`, `Button`, `Icon`, `service/Breadcrumbs` | Everything in between | `Section bg` is the only way to set a section background. |
+
+Homepage components in `src/components/home/` are thin bindings of the kit (`Hero` → `PageHero`,
+`TrustStrip` → `TrustBand`, `WhyChoose` → `ProofPanel`, `FinalCta` → `ClosingCta`). If a kit
+component changes, the homepage changes with it — that is intended. Check the homepage after
+editing any kit component.
+
+### Page rhythm
+
+Hero (charcoal photo) → TrustBand (deep green) → content sections alternating `white` /
+`off-white` / `sage` → ProofPanel (charcoal) where the page argues for the company → ClosingCta
+(charcoal). Two charcoal sections never sit next to each other; separate them with a light
+section. `bg="sage"` is reserved for real before/after photography and quiet evidence blocks.
+
+### Colour rules
+
+- Lime (`green-lime`) is an accent on charcoal only: hero tagline, H2 accent lines, eyebrows on
+  charcoal, small icons on charcoal. Never lime text on white or off-white.
+- Lime backgrounds (the `accent` button) always carry `ink` text. Never white text on lime.
+- On white/off-white, links and eyebrows are `green-deep`; icon badges are `bg-green-deep text-white`.
+- On deep green, badges are `bg-white/10 ring-1 ring-white/20 text-sage`.
+- Body copy on charcoal is `text-white/80`; leads `text-white/85`.
+
+### Typography
+
+`font-display` for headings, `text-eyebrow` for eyebrows, `text-h2`/`text-h3`/`text-lead`/`text-small`
+utilities for everything else. Heading sizes are set inside the kit — do not override them per page.
+Keep H2s short enough to hold in two lines at `max-w-[16ch]`; push the qualifier into the lime
+`accent` prop.
+
+### Buttons and CTAs
+
+- Exactly one `accent` button per section; its partner is `outline` (on charcoal) or `secondary`
+  (on light backgrounds). Phone buttons use `icon="phone"` and `ariaLabel`.
+- Button labels come from `navigation.ts` (`primaryCta`) or `business.ts` (`Call ${business.phone}`).
+- No trailing slashes on any href. Same-day wording is only `business.sameDayLine`.
+
+### Images
+
+- Real photographs are preferred everywhere. AI images (`kind: "ai"` in `servicePages/images.ts`)
+  are atmosphere only: never captioned or described as a real job, place or customer.
+- The branded van is only ever `hero-branded-van.jpg` (cropped). Never use the uncropped original
+  or the manifest image `branded-clearance-van-01`.
+- Always `astro:assets` `<Image>`/`<Picture>` with `widths` + `sizes`; hero images eager +
+  `fetchpriority="high"`, everything else lazy.
+
+### Copy and data
+
+- NAP, hours, licence, WhatsApp and email come from `src/data/business.ts`. Never type them in a
+  component or page.
+- Prices from `src/data/pricing.ts` only. Ratings/review counts from `src/data/reviews.ts` only.
+- Do not invent awards, accreditations, guarantees, job volumes, environmental claims, branches,
+  case studies or testimonials. Unverified client facts stay marked `CONFIRM WITH CLIENT`.
+- Schema: no `ProfessionalService`; `FAQPage` only when the FAQ is visually rendered.
+
+### Before shipping a page
+
+`npx astro check` (0/0/0) → `npm run build` → screenshot at 1440 and 500 and compare with the
+homepage: same hero, same trust band, same card, same charcoal panels. If something needed a
+new one-off style, move it into the kit instead.
+
 ## Documentation
 
 Full documentation: https://docs.astro.build

@@ -1,18 +1,18 @@
 ---
 /**
- * ServiceHero — split hero for service pages: copy on the left, landscape photograph on the
- * right. Deliberately NOT the homepage full-bleed charcoal composition.
+ * ServiceHero — service-page binding of the shared PageHero (same full-bleed photograph,
+ * charcoal scrim, lime tagline and accent/outline CTAs as the homepage).
  *
- *  - Breadcrumbs > eyebrow > H1 > two-sentence lead > price anchor > CTA row > trust line.
- *  - CTA hierarchy: quote (primary) → call (secondary) → WhatsApp (tertiary text link).
+ *  - Breadcrumbs (dark tone) > eyebrow > H1 > lime price line > two-sentence lead > CTA row
+ *    (accent quote → outline call) > WhatsApp link > trust line.
  *  - Trust line values come from business.ts; nothing is typed in here.
- *  - Image slot: 16:9 / 4:3 landscape. <!-- REAL IMAGE PREFERRED --> AI images are atmosphere
- *    only and are never captioned.
+ *  - <!-- REAL IMAGE PREFERRED --> AI images are atmosphere only and are never captioned.
+ *    The left half is covered by the scrim, so choose `position` to keep the subject right.
  */
-import { Image } from "astro:assets";
-import Button from "../Button.astro";
+import PageHero from "../PageHero.astro";
 import Icon from "../Icon.astro";
-import Breadcrumbs, { type Crumb } from "./Breadcrumbs.astro";
+import WhatsAppLink from "../WhatsAppLink.astro";
+import type { Crumb } from "./Breadcrumbs.astro";
 import { business } from "../../data/business";
 import { primaryCta } from "../../data/navigation";
 import type { ServicePageData } from "../../data/servicePages/types";
@@ -22,76 +22,43 @@ export interface Props {
   crumbs: Crumb[];
 }
 const { hero, crumbs } = Astro.props;
-const position = hero.image.position ?? "center";
+const tagline = hero.tagline ?? `${hero.priceAnchor}.`;
 ---
 
-<header class="bg-white text-ink" data-bg="white">
-  <div class="container-wide pt-6 md:pt-8 pb-12 md:pb-16 lg:pb-20">
-    <Breadcrumbs items={crumbs} />
+<PageHero
+  id="service-hero-heading"
+  size="h1"
+  crumbs={crumbs}
+  eyebrow={hero.eyebrow}
+  heading={hero.heading}
+  tagline={tagline}
+  lead={hero.lead}
+  image={{ src: hero.image.src, alt: hero.image.alt, position: hero.image.position ?? "center" }}
+  primaryCta={{ label: primaryCta.label, href: primaryCta.href }}
+  secondaryCta={{
+    label: `Call ${business.phone}`,
+    href: business.phoneTel,
+    icon: "phone",
+    ariaLabel: `Call ${business.phone}`,
+  }}
+>
+  <Fragment slot="after">
+    <WhatsAppLink class="mt-5" data-animate="fade-up" data-delay="0.25" />
 
-    <div class="mt-8 md:mt-10 grid gap-10 lg:grid-cols-12 lg:gap-x-12 lg:items-center">
-      <div class="lg:col-span-6 xl:col-span-6">
-        <p class="text-eyebrow text-green-deep" data-animate="fade-up">{hero.eyebrow}</p>
-        <h1 class="mt-4 text-h1 max-w-[14ch]" data-animate="heading">{hero.heading}</h1>
-        <p class="mt-6 text-[1.0625rem] md:text-lead text-slate max-w-[52ch]" data-animate="fade-up">
-          {hero.lead}
-        </p>
-
-        <p
-          class="mt-6 inline-flex items-center gap-2.5 rounded-sm bg-sage px-4 py-2.5 font-display font-semibold text-[1.05rem] text-ink tnum"
-          data-animate="fade-up"
-        >
-          <Icon name="pound-sterling" class="size-5 text-green-deep" />
-          {hero.priceAnchor}
-          <span class="font-body font-medium text-[0.9rem] text-slate">· loading and disposal included</span>
-        </p>
-
-        <div class="mt-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3" data-animate="fade-up" data-delay="0.1">
-          <Button variant="primary" size="large" href={primaryCta.href}>{primaryCta.label}</Button>
-          <Button variant="phone" size="large" ariaLabel={`Call ${business.phone}`} />
-        </div>
-        <a
-          href={business.whatsappUrl}
-          class="group mt-4 inline-flex min-h-[44px] items-center gap-2 font-semibold text-green-deep underline-offset-[0.2em] decoration-[1.5px] hover:underline hover:text-green-mid rounded-sm"
-          rel="noopener"
-          target="_blank"
-          data-animate="fade-up"
-          data-delay="0.15"
-        >
-          <Icon name="message-circle" class="size-5" />
-          WhatsApp photos for a fast quote
-          <span class="sr-only">(opens in a new tab)</span>
-        </a>
-
-        <ul class="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-small text-slate" aria-label="Licence, insurance and hours">
-          <li class="inline-flex items-center gap-1.5">
-            <Icon name="shield-check" class="size-4 text-green-deep" />
-            <span>Licensed waste carrier <span class="tnum font-semibold text-ink">{business.wasteCarrierRegistration}</span></span>
-          </li>
-          <li aria-hidden="true" class="text-border">·</li>
-          <li>Fully insured</li>
-          <li aria-hidden="true" class="text-border">·</li>
-          <li>{business.openingHoursShort}</li>
-        </ul>
-      </div>
-
-      <!-- REAL IMAGE PREFERRED — hero slot, 16:9 (lg 16:10, mobile 4:3). AI images are atmosphere only. -->
-      <figure class="lg:col-span-6 relative" data-animate="image">
-        <div class="relative overflow-hidden rounded-md shadow-card bg-surface-muted aspect-[4/3] lg:aspect-[16/10]">
-          <Image
-            src={hero.image.src}
-            alt={hero.image.alt}
-            widths={[640, 960, 1280, 1600]}
-            sizes="(min-width: 1024px) 48vw, 100vw"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-            class="absolute inset-0 h-full w-full object-cover"
-            style={`object-position: ${position}`}
-          />
-        </div>
-        <span class="absolute -bottom-4 -left-4 hidden lg:block size-24 ring-motif opacity-60" aria-hidden="true"></span>
-      </figure>
-    </div>
-  </div>
-</header>
+    <ul
+      class="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 text-small text-white/80"
+      aria-label="Licence, insurance and hours"
+      data-animate="fade-up"
+      data-delay="0.3"
+    >
+      <li class="inline-flex items-center gap-1.5">
+        <Icon name="shield-check" class="size-4 text-green-lime" />
+        <span>Licensed waste carrier <span class="tnum font-semibold text-white">{business.wasteCarrierRegistration}</span></span>
+      </li>
+      <li aria-hidden="true" class="text-white/40">·</li>
+      <li>Fully insured</li>
+      <li aria-hidden="true" class="text-white/40">·</li>
+      <li>{business.openingHoursShort}</li>
+    </ul>
+  </Fragment>
+</PageHero>

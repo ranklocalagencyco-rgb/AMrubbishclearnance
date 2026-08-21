@@ -1,0 +1,129 @@
+---
+/**
+ * ClosingCta — the closing call to action for EVERY page: charcoal band with the real
+ * branded van photograph bleeding in from the right (homepage FinalCta composition).
+ *
+ *  - H2 + lime second line → body → [note] → accent + outline buttons → slot (e.g. WhatsApp
+ *    link) → hours · email line from business.ts.
+ *  - hero-branded-van.jpg is a GENUINE client photo, cropped below the cab window on purpose.
+ *    Never swap in the uncropped original. Pass `image` only to use another REAL photo.
+ *  - Lime accent buttons carry charcoal text; the secondary action is a white outline.
+ */
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import Button from "./Button.astro";
+import { business } from "../data/business";
+import brandedVan from "../assets/images/hero-branded-van.jpg";
+
+export interface CtaButton {
+  label: string;
+  href: string;
+  icon?: "phone";
+  ariaLabel?: string;
+}
+
+export interface Props {
+  id?: string;
+  heading: string;
+  /** Lime second line. */
+  accent: string;
+  body: string;
+  /** Quiet line under the body, e.g. business.sameDayLine. */
+  note?: string;
+  /** Lime accent button. */
+  primary: CtaButton;
+  /** White outline button. */
+  secondary?: CtaButton;
+  image?: { src: ImageMetadata; alt: string; position?: string };
+  /** Show the hours · email line (default true). */
+  contactLine?: boolean;
+  class?: string;
+}
+
+const {
+  id = "cta-heading",
+  heading,
+  accent,
+  body,
+  note,
+  primary,
+  secondary,
+  image = { src: brandedVan, alt: "AM Rubbish Clearance branded van parked on a residential street.", position: "60% center" },
+  contactLine = true,
+  class: className = "",
+} = Astro.props;
+---
+
+<section class:list={["relative isolate bg-ink text-white overflow-hidden", className]} aria-labelledby={id} data-bg="charcoal">
+  <!-- Van photo: stacked on small screens, right-hand panel on lg+ -->
+  <div class="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[48%]" data-animate="image">
+    <div class="relative aspect-[16/9] lg:aspect-auto lg:h-full overflow-hidden">
+      <Image
+        src={image.src}
+        alt={image.alt}
+        widths={[640, 960, 1280, 1600, 2048]}
+        sizes="(min-width: 1024px) 48vw, 100vw"
+        loading="lazy"
+        decoding="async"
+        class="absolute inset-0 h-full w-full object-cover"
+        style={`object-position: ${image.position ?? "center"}`}
+      />
+      <div
+        class="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-transparent lg:bg-gradient-to-r lg:from-ink lg:via-ink/15 lg:to-transparent"
+        aria-hidden="true"
+      >
+      </div>
+    </div>
+  </div>
+
+  <div class="container-wide relative">
+    <div class="py-14 md:py-20 lg:py-28 lg:max-w-[52%] lg:pr-10">
+      <h2 id={id} class="text-h2 max-w-[14ch]" data-animate="heading">
+        {heading}
+        <span class="block text-green-lime">{accent}</span>
+      </h2>
+      <p class="mt-6 text-[1.0625rem] md:text-lead text-white/80 max-w-[46ch]" data-animate="fade-up">
+        {body}
+      </p>
+      {note && <p class="mt-4 text-[0.95rem] text-white/70 max-w-[46ch]" data-animate="fade-up">{note}</p>}
+      <div class="mt-9 flex flex-col sm:flex-row sm:flex-wrap gap-3" data-animate="fade-up" data-delay="0.1">
+        <Button
+          variant="accent"
+          size="large"
+          href={primary.href}
+          icon={primary.icon}
+          ariaLabel={primary.ariaLabel}
+          class="whitespace-nowrap"
+        >
+          {primary.label}
+        </Button>
+        {
+          secondary && (
+            <Button
+              variant="outline"
+              size="large"
+              href={secondary.href}
+              icon={secondary.icon}
+              ariaLabel={secondary.ariaLabel}
+              class="whitespace-nowrap"
+            >
+              {secondary.label}
+            </Button>
+          )
+        }
+      </div>
+      <slot />
+      {
+        contactLine && (
+          <p class="mt-6 text-small text-white/80">
+            <span>{business.openingHoursShort}</span>
+            <span aria-hidden="true"> · </span>
+            <a href={`mailto:${business.email}`} class="underline underline-offset-[0.2em] hover:text-white rounded-sm">
+              {business.email}
+            </a>
+          </p>
+        )
+      }
+    </div>
+  </div>
+</section>

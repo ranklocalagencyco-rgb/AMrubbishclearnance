@@ -1,0 +1,162 @@
+---
+/**
+ * PageHero — THE hero for every page (homepage and inner pages share this component).
+ *
+ * Full-bleed photograph on charcoal with a left-weighted gradient scrim, copy on the left:
+ * [breadcrumbs] → eyebrow → H1 → lime tagline → lead → [chip slot] → CTA row → [after slot].
+ *
+ *  - The photograph is the LCP element: eager, fetchpriority high, AVIF/WebP via <Picture>.
+ *    AI images are atmosphere only (no caption); real photographs are preferred.
+ *  - Copy sits on the darkest part of the scrim (ink/92 → ink/25) so white and lime both
+ *    clear WCAG AA whatever the photo. Lime on charcoal = 6.96:1.
+ *  - CTA hierarchy is fixed: accent (lime bg, charcoal text) → outline (white border).
+ *    Never white text on lime.
+ *  - No reveal animation on the image (LCP) — copy uses light fade-ups only.
+ *
+ *  size  "display" — homepage headline (clamp 2.75–4.5rem, 560–720px tall)
+ *        "h1"      — inner pages (clamp 2.25–3.5rem, 500–620px tall, room for breadcrumbs)
+ */
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import Button from "./Button.astro";
+import Breadcrumbs, { type Crumb } from "./service/Breadcrumbs.astro";
+import { primaryCta as defaultPrimary } from "../data/navigation";
+
+export interface HeroCta {
+  label: string;
+  href: string;
+  icon?: "phone";
+  ariaLabel?: string;
+}
+
+export interface Props {
+  id?: string;
+  eyebrow: string;
+  heading: string;
+  /** Lime line under the headline (short, factual). */
+  tagline?: string;
+  lead?: string;
+  image: { src: ImageMetadata; alt: string; position?: string };
+  crumbs?: Crumb[];
+  /** Lime accent button. Defaults to the site-wide primary CTA. */
+  primaryCta?: HeroCta;
+  /** White outline button. */
+  secondaryCta?: HeroCta;
+  size?: "display" | "h1";
+}
+
+const {
+  id = "hero-heading",
+  eyebrow,
+  heading,
+  tagline,
+  lead,
+  image,
+  crumbs,
+  primaryCta = defaultPrimary as HeroCta,
+  secondaryCta,
+  size = "display",
+} = Astro.props;
+
+const headingClass =
+  size === "display"
+    ? "text-[clamp(2.75rem,5vw,4.5rem)] max-w-[12ch]"
+    : "text-[clamp(2.25rem,4.2vw,3.5rem)] max-w-[14ch]";
+const minHeight =
+  size === "display"
+    ? "min-h-[560px] md:min-h-[600px] lg:min-h-[660px] xl:min-h-[720px] py-16 md:py-20 lg:py-24"
+    : "min-h-[500px] md:min-h-[540px] lg:min-h-[600px] xl:min-h-[620px] pt-6 pb-14 md:pt-8 md:pb-16 lg:pb-20";
+const taglineClass =
+  size === "display"
+    ? "text-[1.5rem] md:text-[1.85rem] lg:text-[2.1rem]"
+    : "text-[1.35rem] md:text-[1.6rem] lg:text-[1.8rem]";
+---
+
+<section class="relative isolate bg-ink text-white overflow-hidden" aria-labelledby={id} data-bg="charcoal">
+  <!-- Background photograph -->
+  <div class="absolute inset-0 -z-20" aria-hidden="true">
+    <Picture
+      src={image.src}
+      alt=""
+      formats={["avif", "webp"]}
+      widths={[768, 1080, 1440, 1920, 2400]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      pictureAttributes={{ class: "block h-full w-full" }}
+      class="h-full w-full object-cover"
+      style={`object-position: ${image.position ?? "center"}`}
+    />
+  </div>
+  <!-- Gradient scrim: solid enough behind the copy, open on the right so the photo reads -->
+  <div
+    class="absolute inset-0 -z-10 bg-gradient-to-r from-ink/92 via-ink/70 via-45% to-ink/25"
+    aria-hidden="true"
+  >
+  </div>
+  <div class="absolute inset-x-0 bottom-0 h-24 -z-10 bg-gradient-to-t from-ink/60 to-transparent" aria-hidden="true"></div>
+
+  <div class="container-wide">
+    <div class:list={["flex flex-col", minHeight, crumbs ? "justify-start" : "justify-center"]}>
+      {crumbs && <Breadcrumbs items={crumbs} tone="dark" class="mb-8 md:mb-10 lg:mb-12" />}
+      <div class:list={["max-w-[40rem]", crumbs && "my-auto"]}>
+        <p class="text-eyebrow text-white/85 mb-5" data-animate="fade-up">{eyebrow}</p>
+        <h1
+          id={id}
+          class:list={["font-display font-bold text-white leading-[1.02] tracking-[-0.03em] [text-wrap:balance]", headingClass]}
+          data-animate="heading"
+        >
+          {heading}
+        </h1>
+        {
+          tagline && (
+            <p
+              class:list={["mt-4 font-display font-semibold text-green-lime leading-tight tracking-tight", taglineClass]}
+              data-animate="fade-up"
+              data-delay="0.1"
+            >
+              {tagline}
+            </p>
+          )
+        }
+        {
+          lead && (
+            <p class="mt-6 text-lead text-white/85 max-w-[46ch]" data-animate="fade-up" data-delay="0.15">
+              {lead}
+            </p>
+          )
+        }
+        <slot name="chip" />
+        <div class="mt-9 flex flex-col sm:flex-row sm:flex-wrap gap-3" data-animate="fade-up" data-delay="0.2">
+          <Button
+            variant="accent"
+            size="large"
+            href={primaryCta.href}
+            icon={primaryCta.icon}
+            ariaLabel={primaryCta.ariaLabel}
+            class="whitespace-nowrap"
+          >
+            {primaryCta.label}
+          </Button>
+          {
+            secondaryCta && (
+              <Button
+                variant="outline"
+                size="large"
+                href={secondaryCta.href}
+                icon={secondaryCta.icon}
+                ariaLabel={secondaryCta.ariaLabel}
+                noArrow
+                class="whitespace-nowrap"
+              >
+                {secondaryCta.label}
+              </Button>
+            )
+          }
+        </div>
+        <slot name="after" />
+      </div>
+    </div>
+  </div>
+</section>

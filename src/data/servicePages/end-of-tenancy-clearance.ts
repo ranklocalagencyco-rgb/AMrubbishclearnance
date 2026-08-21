@@ -73,7 +73,8 @@ export const endOfTenancyClearance: ServicePageData = {
     pair: null,
   },
   why: {
-    heading: "Why choose AM Rubbish Clearance between tenancies?",
+    heading: "Why choose AM Rubbish Clearance",
+    accent: "between tenancies?",
     capsule: `Landlords and agents need the property clear quickly, and they need to be sure the waste was disposed of legally. Our registration ${reg} is on the Environment Agency public register, we are insured for work inside rental properties, and we are open seven days a week for tight turnarounds.`,
     points: standardProofPoints,
     dutyOfCare: false,

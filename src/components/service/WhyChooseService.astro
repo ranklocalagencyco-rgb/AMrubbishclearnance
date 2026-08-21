@@ -1,18 +1,17 @@
 ---
 /**
- * WhyChooseService — charcoal proof section. Capsule + numbered proof points in trust order
- * (licence → EA register → insured → Google reviews), a 3:2 detail photograph and, on the
- * house-clearance and wait-and-load pages, the duty-of-care explainer aside.
+ * WhyChooseService — service-page binding of the shared ProofPanel (charcoal band, icon-badge
+ * proof points, photograph bleeding in from the right — the homepage WhyChoose composition).
  *
- * Composition is different from the homepage WhyChoose (no bleeding right-hand panel):
- * the photo sits in a framed 3:2 slot above the aside.
- *
+ * Below the points: verification links (EA register → Google reviews → Companies House) and,
+ * on the house-clearance and wait-and-load pages, the duty-of-care explainer aside.
  * Contrast: lime on charcoal 6.96:1 (accents only), white/80 on charcoal ≥ 9:1.
  */
-import { Image } from "astro:assets";
+import ProofPanel, { type ProofPanelPoint } from "../ProofPanel.astro";
 import Icon from "../Icon.astro";
 import { business } from "../../data/business";
 import { googleRating, reviewsUrl } from "../../data/reviews";
+import { whyAccent } from "../../data/servicePages/shared";
 import type { ServicePageData } from "../../data/servicePages/types";
 
 export interface Props {
@@ -20,116 +19,66 @@ export interface Props {
   id?: string;
 }
 const { why, id = "why-heading" } = Astro.props;
-const position = why.image.position ?? "center";
 const ratingText = googleRating.value.toFixed(1);
+const points: ProofPanelPoint[] = why.points.map((p) => ({ icon: p.icon ?? "check", title: p.title, body: p.body }));
+const linkClass =
+  "inline-flex min-h-[44px] items-center gap-2 font-semibold text-white underline underline-offset-[0.2em] decoration-white/40 hover:decoration-green-lime rounded-sm";
 ---
 
-<section class="bg-ink text-white" aria-labelledby={id} data-bg="charcoal">
-  <div class="container-wide py-14 md:py-20 lg:py-24 xl:py-28">
-    <div class="grid gap-12 lg:grid-cols-12 lg:gap-x-12">
-      <div class="lg:col-span-7">
-        <p class="text-eyebrow text-green-lime mb-4" data-animate="fade-up">Why AM Rubbish Clearance</p>
-        <h2 id={id} class="text-h2 max-w-[16ch]" data-animate="heading">{why.heading}</h2>
-        <p class="mt-6 text-[1.0625rem] md:text-[1.125rem] leading-relaxed text-white/80 max-w-[60ch]" data-animate="fade-up">
-          {why.capsule}
+<ProofPanel
+  id={id}
+  eyebrow="Why AM Rubbish Clearance"
+  heading={why.heading}
+  accent={why.accent ?? whyAccent}
+  intro={why.capsule}
+  points={points}
+  image={why.image}
+>
+  <ul class="mt-10 flex flex-col sm:flex-row sm:flex-wrap gap-x-8 gap-y-2 text-[0.95rem] text-white/80" data-animate="fade-up">
+    <li>
+      <a href={business.eaRegisterUrl} rel="noopener" target="_blank" class={linkClass}>
+        <Icon name="external-link" class="size-4 text-green-lime" />
+        Check {business.wasteCarrierRegistration} on the EA register<span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </li>
+    <li>
+      <a href={reviewsUrl} rel="noopener" target="_blank" class={linkClass}>
+        <Icon name="star" class="size-4 text-green-lime" />
+        Rated {ratingText} from {googleRating.count} Google reviews<span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </li>
+    <li class="inline-flex min-h-[44px] items-center gap-2 tnum">
+      <Icon name="file-text" class="size-4 text-green-lime" />
+      Companies House {business.companyNumber}
+    </li>
+  </ul>
+
+  {
+    why.dutyOfCare && (
+      <aside class="mt-8 rounded-md border border-white/15 bg-white/[0.06] px-6 py-6" aria-labelledby="duty-heading" data-animate="fade-up">
+        <h3 id="duty-heading" class="flex items-center gap-2.5 font-display font-semibold text-[1.1rem] text-white">
+          <Icon name="scale" class="size-5 text-green-lime" />
+          Your duty of care, in one minute
+        </h3>
+        <p class="mt-3 text-[0.95rem] leading-relaxed text-white/80">
+          Householders have a legal duty of care for their waste. If someone you pay takes it away and it is fly-tipped,
+          you can be fined: councils can issue a fixed penalty of up to £600, and prosecution is possible for serious
+          cases. The protection is simple: only use a registered waste carrier and check the registration before you book.
         </p>
-
-        <ol class="mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2" data-stagger>
-          {
-            why.points.map((point, i) => (
-              <li class="flex items-start gap-4">
-                <span
-                  class="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-green-lime/60 font-display font-bold text-green-lime tnum text-[0.95rem]"
-                  aria-hidden="true"
-                >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3 class="font-display font-semibold text-[1.1rem] leading-snug text-white">{point.title}</h3>
-                  <p class="mt-1.5 text-[0.95rem] leading-relaxed text-white/80">{point.body}</p>
-                </div>
-              </li>
-            ))
-          }
-        </ol>
-
-        <ul class="mt-10 flex flex-col sm:flex-row sm:flex-wrap gap-x-8 gap-y-3 text-[0.95rem] text-white/80">
-          <li>
-            <a
-              href={business.eaRegisterUrl}
-              rel="noopener"
-              target="_blank"
-              class="inline-flex min-h-[44px] items-center gap-2 font-semibold text-white underline underline-offset-[0.2em] decoration-white/40 hover:decoration-green-lime rounded-sm"
-            >
-              <Icon name="external-link" class="size-4 text-green-lime" />
-              Check {business.wasteCarrierRegistration} on the EA register<span class="sr-only"> (opens in a new tab)</span>
-            </a>
-          </li>
-          <li>
-            <a
-              href={reviewsUrl}
-              rel="noopener"
-              target="_blank"
-              class="inline-flex min-h-[44px] items-center gap-2 font-semibold text-white underline underline-offset-[0.2em] decoration-white/40 hover:decoration-green-lime rounded-sm"
-            >
-              <Icon name="star" class="size-4 text-green-lime" />
-              Rated {ratingText} from {googleRating.count} Google reviews<span class="sr-only"> (opens in a new tab)</span>
-            </a>
-          </li>
-          <li class="inline-flex min-h-[44px] items-center gap-2 tnum">
-            <Icon name="file-text" class="size-4 text-green-lime" />
-            Companies House {business.companyNumber}
-          </li>
-        </ul>
-      </div>
-
-      <div class="lg:col-span-5 flex flex-col gap-8">
-        <!-- REAL IMAGE PREFERRED — detail image slot, 3:2 -->
-        <figure data-animate="image">
-          <div class="relative overflow-hidden rounded-md aspect-[3/2] bg-white/5">
-            <Image
-              src={why.image.src}
-              alt={why.image.alt}
-              widths={[480, 768, 1024, 1280]}
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              loading="lazy"
-              decoding="async"
-              class="absolute inset-0 h-full w-full object-cover"
-              style={`object-position: ${position}`}
-            />
-          </div>
-        </figure>
-
-        {
-          why.dutyOfCare && (
-            <aside class="rounded-md border border-white/15 bg-white/[0.06] px-6 py-6" aria-labelledby="duty-heading" data-animate="fade-up">
-              <h3 id="duty-heading" class="flex items-center gap-2.5 font-display font-semibold text-[1.1rem] text-white">
-                <Icon name="scale" class="size-5 text-green-lime" />
-                Your duty of care, in one minute
-              </h3>
-              <p class="mt-3 text-[0.95rem] leading-relaxed text-white/80">
-                Householders have a legal duty of care for their waste. If someone you pay takes it away and it is
-                fly-tipped, you can be fined: councils can issue a fixed penalty of up to £600, and prosecution is
-                possible for serious cases. The protection is simple: only use a registered waste carrier and check
-                the registration before you book.
-              </p>
-              <p class="mt-3 text-[0.95rem] leading-relaxed text-white/80">
-                Ours is <span class="font-semibold text-white tnum">{business.wasteCarrierRegistration}</span> (
-                {business.wasteCarrierType.toLowerCase()}). Search it on the{" "}
-                <a
-                  href={business.eaRegisterUrl}
-                  rel="noopener"
-                  target="_blank"
-                  class="font-semibold text-white underline underline-offset-[0.2em] decoration-white/40 hover:decoration-green-lime rounded-sm"
-                >
-                  Environment Agency public register<span class="sr-only"> (opens in a new tab)</span>
-                </a>
-                {" "}and keep a note of who collected your waste and when.
-              </p>
-            </aside>
-          )
-        }
-      </div>
-    </div>
-  </div>
-</section>
+        <p class="mt-3 text-[0.95rem] leading-relaxed text-white/80">
+          Ours is <span class="font-semibold text-white tnum">{business.wasteCarrierRegistration}</span> (
+          {business.wasteCarrierType.toLowerCase()}). Search it on the{" "}
+          <a
+            href={business.eaRegisterUrl}
+            rel="noopener"
+            target="_blank"
+            class="font-semibold text-white underline underline-offset-[0.2em] decoration-white/40 hover:decoration-green-lime rounded-sm"
+          >
+            Environment Agency public register<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+          {" "}and keep a note of who collected your waste and when.
+        </p>
+      </aside>
+    )
+  }
+</ProofPanel>

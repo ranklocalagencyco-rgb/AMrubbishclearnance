@@ -1,72 +1,21 @@
 ---
 /**
- * FinalCta — closing call to action on charcoal with the real branded van photograph
- * bleeding in from the right (Homepage.png).
- *
- * - hero-branded-van.jpg is a GENUINE client photo, cropped below the cab window on
- *   purpose (see homepage.ts image rules). Never swap in the uncropped original.
- * - Lime accent buttons carry charcoal text; the secondary action is a white outline.
- * - Phone, hours and email come from business.ts.
+ * FinalCta — homepage closing CTA. Presentation is the shared ClosingCta (charcoal + the real
+ * branded van photograph bleeding in from the right); copy from src/data/homepage.ts → finalCta.
+ * Phone, hours and email come from business.ts.
  */
-import { Image } from "astro:assets";
-import Button from "../Button.astro";
+import ClosingCta from "../ClosingCta.astro";
 import { business } from "../../data/business";
 import { primaryCta } from "../../data/navigation";
 import { finalCta } from "../../data/homepage";
 ---
 
-<section class="relative isolate bg-ink text-white overflow-hidden" aria-labelledby="cta-heading" data-bg="charcoal">
-  <!-- Van photo: stacked on small screens, right-hand panel on lg+ -->
-  <div class="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[48%]" data-animate="image">
-    <div class="relative aspect-[16/9] lg:aspect-auto lg:h-full overflow-hidden">
-      <Image
-        src={finalCta.image.src}
-        alt={finalCta.image.alt}
-        widths={[640, 960, 1280, 1600, 2048]}
-        sizes="(min-width: 1024px) 48vw, 100vw"
-        loading="lazy"
-        decoding="async"
-        class="absolute inset-0 h-full w-full object-cover object-[60%_center]"
-      />
-      <div
-        class="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-transparent lg:bg-gradient-to-r lg:from-ink lg:via-ink/15 lg:to-transparent"
-        aria-hidden="true"
-      >
-      </div>
-    </div>
-  </div>
-
-  <div class="container-wide relative">
-    <div class="py-14 md:py-20 lg:py-28 lg:max-w-[52%] lg:pr-10">
-      <h2 id="cta-heading" class="text-h2 max-w-[14ch]" data-animate="heading">
-        {finalCta.heading}
-        <span class="block text-green-lime">{finalCta.subheading}</span>
-      </h2>
-      <p class="mt-6 text-[1.0625rem] md:text-lead text-white/80 max-w-[46ch]" data-animate="fade-up">
-        {finalCta.body}
-      </p>
-      <div class="mt-9 flex flex-col sm:flex-row sm:flex-wrap gap-3" data-animate="fade-up" data-delay="0.1">
-        <Button
-          variant="accent"
-          size="large"
-          href={business.phoneTel}
-          icon="phone"
-          ariaLabel={`Call ${business.phone}`}
-          class="whitespace-nowrap"
-        >
-          Call {business.phone}
-        </Button>
-        <Button variant="outline" size="large" href={primaryCta.href} class="whitespace-nowrap">
-          {primaryCta.label}
-        </Button>
-      </div>
-      <p class="mt-6 text-small text-white/80">
-        <span>{business.openingHoursShort}</span>
-        <span aria-hidden="true"> · </span>
-        <a href={`mailto:${business.email}`} class="underline underline-offset-[0.2em] hover:text-white rounded-sm">
-          {business.email}
-        </a>
-      </p>
-    </div>
-  </div>
-</section>
+<ClosingCta
+  id="cta-heading"
+  heading={finalCta.heading}
+  accent={finalCta.subheading}
+  body={finalCta.body}
+  primary={{ label: `Call ${business.phone}`, href: business.phoneTel, icon: "phone", ariaLabel: `Call ${business.phone}` }}
+  secondary={{ label: primaryCta.label, href: primaryCta.href }}
+  image={{ src: finalCta.image.src, alt: finalCta.image.alt, position: "60% center" }}
+/>

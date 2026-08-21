@@ -15,29 +15,38 @@ export const trustSentence = `We are a licensed waste carrier (registration ${re
 /** One-sentence cost line for capsules and FAQ answers. */
 export const costSentence = `Prices start at ${fromPriceText} for a ${fromPrice.name} (up to ${fromPrice.maxWeightKg} kg) and rise to ${formatGBP(fullLoad.price)} for a ${fullLoad.name} (up to ${fullLoad.maxWeightKg.toLocaleString("en-GB")} kg), with loading and disposal included.`;
 
+/** Lime second line of every "Why choose AM" heading — allowed facts only. */
+export const whyAccent = "Licensed, insured and local.";
+
 /** Proof points rendered in every "Why choose AM" section — order = trust sequencing. */
 export const standardProofPoints: ProofPoint[] = [
   {
+    icon: "shield-check",
     title: "Licensed waste carrier",
     body: `Environment Agency registration ${reg} (${business.wasteCarrierType.toLowerCase()}). Check it yourself on the public register before you book anyone.`,
   },
   {
+    icon: "clipboard-check",
     title: "Fully insured",
     body: "Insured for work inside homes and commercial premises, so you are covered while we carry, load and remove.",
   },
   {
+    icon: "building-2",
     title: "Domestic and commercial",
     body: "One team for houses, flats, gardens, offices, shops and units — the same published prices apply to both.",
   },
   {
+    icon: "truck",
     title: "Responsible disposal",
     body: "Everything we collect is taken to licensed waste facilities. As a registered carrier we are accountable for every load, and you can check our registration before you book.",
   },
   {
+    icon: "leaf",
     title: "ULEZ and Euro 6 compliant vehicles",
     body: "Our vehicles meet current emissions standards, so we can collect inside low-emission zones.",
   },
   {
+    icon: "clock",
     title: business.openingHoursShort,
     body: `${business.openingHoursDisplay}. ${business.sameDayLine}`,
   },

@@ -90,7 +90,8 @@ export const waitAndLoad: ServicePageData = {
     pair: null,
   },
   why: {
-    heading: "Why choose AM Rubbish Clearance instead of a skip?",
+    heading: "Why choose AM Rubbish Clearance",
+    accent: "instead of a skip?",
     capsule: `With a skip you still need to know where the waste ends up; with us you can check. Our registration ${reg} is on the Environment Agency public register, we are insured, and the prices above are the prices you pay.`,
     points: standardProofPoints,
     dutyOfCare: true,

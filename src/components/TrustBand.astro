@@ -1,0 +1,68 @@
+---
+/**
+ * TrustBand — Deep Green band of verified facts with round icon badges (sits under every hero).
+ *
+ *  - Icons are sage on deep green (5.4:1); lime is reserved for charcoal backgrounds.
+ *  - Values must be resolved from business.ts / pricing.ts / reviews.ts by the caller —
+ *    never typed in here. Optional `link` appends a verifiable source (EA register, Google).
+ *  - Optional `note` renders one quiet line underneath (e.g. business.sameDayLine).
+ */
+import Icon from "./Icon.astro";
+import type { IconName } from "./icons";
+
+export interface TrustBandItem {
+  icon: IconName;
+  title: string;
+  body: string;
+  link?: { label: string; href: string; external?: boolean };
+}
+
+export interface Props {
+  items: TrustBandItem[];
+  ariaLabel: string;
+  note?: string;
+  class?: string;
+}
+
+const { items, ariaLabel, note, class: className = "" } = Astro.props;
+---
+
+<section class:list={["bg-green-deep text-white", className]} aria-label={ariaLabel} data-bg="green">
+  <div class="container-wide py-8 lg:py-9">
+    <ul class="grid grid-cols-1 gap-y-6 gap-x-8 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+      {
+        items.map((item) => (
+          <li class="flex items-start gap-4">
+            <span
+              class="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/20 text-sage"
+              aria-hidden="true"
+            >
+              <Icon name={item.icon} class="size-[22px]" />
+            </span>
+            <div class="pt-0.5">
+              <p class="font-display font-semibold text-[1.0625rem] leading-snug text-white">{item.title}</p>
+              <p class="mt-1 text-[0.9375rem] leading-snug text-white/80 tnum">
+                {item.body}
+                {item.link && (
+                  <>
+                    {" "}
+                    <a
+                      href={item.link.href}
+                      rel={item.link.external ? "noopener" : undefined}
+                      target={item.link.external ? "_blank" : undefined}
+                      class="font-semibold text-sage underline underline-offset-[0.2em] hover:text-white rounded-sm"
+                    >
+                      {item.link.label}
+                      {item.link.external && <span class="sr-only"> (opens in a new tab)</span>}
+                    </a>
+                  </>
+                )}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    {note && <p class="mt-6 text-small text-white/80">{note}</p>}
+  </div>
+</section>

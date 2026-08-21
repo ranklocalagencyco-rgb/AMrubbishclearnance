@@ -74,7 +74,8 @@ export const officeClearance: ServicePageData = {
     pair: null,
   },
   why: {
-    heading: "Why choose AM Rubbish Clearance for office clearance?",
+    heading: "Why choose AM Rubbish Clearance",
+    accent: "for office clearance?",
     capsule: `Businesses carry a legal duty of care for their waste, so the carrier you choose matters. Our registration ${reg} is on the Environment Agency public register, we supply waste transfer notes, and we are insured for work inside commercial premises.`,
     points: standardProofPoints,
     dutyOfCare: false,

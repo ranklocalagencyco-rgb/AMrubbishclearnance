@@ -1,12 +1,15 @@
 ---
 /**
- * RelatedServices — three contextual links to sibling service pages with specific anchor text
- * (never a bare "click here" or the homepage 3×3 grid). Paths come from services.ts so a slug
- * change cannot leave a dead link.
+ * RelatedServices — three sibling services as shared ServiceCards (photo, icon badge, title)
+ * with page-specific blurbs and anchor labels from the service data. Paths come from
+ * services.ts and card images/icons from serviceCards.ts, so a slug change cannot leave a
+ * dead link or a missing photo.
  */
 import Section from "../Section.astro";
+import ServiceCard from "../ServiceCard.astro";
 import Icon from "../Icon.astro";
 import { getService } from "../../data/services";
+import { getServiceCard } from "../../data/serviceCards";
 import type { ServicePageData } from "../../data/servicePages/types";
 
 export interface Props {
@@ -18,11 +21,12 @@ const { related, id = "related-heading" } = Astro.props;
 const cards = related.items.map((item) => {
   const service = getService(item.slug);
   if (!service) throw new Error(`RelatedServices: unknown service slug "${item.slug}"`);
-  return { ...item, href: service.path, title: service.shortTitle };
+  const card = getServiceCard(item.slug);
+  return { ...item, href: service.path, title: card.title, icon: card.icon, image: card.image };
 });
 ---
 
-<Section bg="white" width="wide" aria-labelledby={id} padding="tight">
+<Section bg="white" width="wide" aria-labelledby={id}>
   <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
     <div>
       <p class="text-eyebrow text-green-deep mb-4" data-animate="fade-up">Related services</p>
@@ -37,24 +41,19 @@ const cards = related.items.map((item) => {
     </a>
   </div>
 
-  <ul class="mt-10 grid gap-5 md:grid-cols-3" data-stagger>
+  <ul class="mt-10 grid gap-6 lg:gap-7 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
     {
       cards.map((card) => (
-        <li class="h-full">
-          <a
+        <li class="flex">
+          <ServiceCard
+            title={card.title}
             href={card.href}
-            class="group flex h-full flex-col rounded-md border border-border bg-off-white px-6 py-6 transition-colors duration-200 hover:border-green-deep/50 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-deep"
-          >
-            <span class="text-eyebrow text-slate">{card.title}</span>
-            <span class="mt-3 font-display font-semibold text-[1.15rem] leading-snug text-ink group-hover:text-green-deep">
-              {card.anchor}
-            </span>
-            <span class="mt-2 text-[0.95rem] leading-relaxed text-slate flex-1">{card.blurb}</span>
-            <span class="mt-5 inline-flex items-center gap-2 text-[0.95rem] font-semibold text-green-deep">
-              Read more<span class="sr-only"> about {card.title.toLowerCase()}</span>
-              <Icon name="arrow-right" class="size-4 transition-transform duration-200 group-hover:translate-x-[3px]" />
-            </span>
-          </a>
+            blurb={card.blurb}
+            icon={card.icon}
+            image={card.image}
+            label={card.anchor}
+            class="w-full"
+          />
         </li>
       ))
     }

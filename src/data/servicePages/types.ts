@@ -12,6 +12,7 @@
  *  - `confirm: true` on an FAQ emits a <!-- CONFIRM WITH CLIENT --> comment next to a safe answer.
  */
 import type { ImageMetadata } from "astro";
+import type { IconName } from "../../components/icons";
 
 export interface ServiceImage {
   src: ImageMetadata;
@@ -39,6 +40,8 @@ export interface BeforeAfterPair {
 }
 
 export interface ProofPoint {
+  /** Lucide icon for the round badge (ProofPanel). Defaults to "check". */
+  icon?: IconName;
   title: string;
   body: string;
 }
@@ -82,6 +85,8 @@ export interface ServicePageData {
     lead: string;
     /** Price anchor sentence, e.g. "Clearance from £130". */
     priceAnchor: string;
+    /** Lime tagline under the H1. Defaults to the price anchor. */
+    tagline?: string;
     image: ServiceImage;
   };
   need: {
@@ -131,6 +136,8 @@ export interface ServicePageData {
   };
   why: {
     heading: string;
+    /** Lime second line of the heading, e.g. "for a house clearance?". Defaults to shared.ts → whyAccent. */
+    accent?: string;
     capsule: string;
     points: ProofPoint[];
     /** Show the duty-of-care explainer aside (house clearance and wait and load). */

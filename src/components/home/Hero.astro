@@ -1,72 +1,22 @@
 ---
 /**
- * Hero — full-bleed photograph with a charcoal gradient, copy left (Homepage.png).
- *
- * - Background is an AI SUPPORTING image (atmosphere only — no caption, never described
- *   as a real job). It is the LCP element: eager, fetchpriority high, AVIF/WebP via <Picture>.
- * - Text sits on the darkest part of the gradient (ink/90 → ink/30) so white and lime
- *   both clear WCAG AA regardless of the photo behind.
- * - Lime CTA carries charcoal text; the secondary CTA is a white outline (both ≥52px).
- * - No reveal animation on the image (LCP) — copy uses light fade-ups only.
+ * Hero — homepage hero. Presentation lives in the shared PageHero (full-bleed photograph,
+ * charcoal scrim, lime tagline, accent + outline CTAs); this file only binds the copy from
+ * src/data/homepage.ts → hero. The background is an AI SUPPORTING image: atmosphere only.
  */
-import { Picture } from "astro:assets";
-import Button from "../Button.astro";
+import PageHero from "../PageHero.astro";
 import { hero } from "../../data/homepage";
 import { primaryCta } from "../../data/navigation";
 ---
 
-<section class="relative isolate bg-ink text-white overflow-hidden" aria-labelledby="hero-heading">
-  <!-- Background photograph -->
-  <div class="absolute inset-0 -z-20" aria-hidden="true">
-    <Picture
-      src={hero.image.src}
-      alt=""
-      formats={["avif", "webp"]}
-      widths={[768, 1080, 1440, 1920, 2400]}
-      sizes="100vw"
-      loading="eager"
-      fetchpriority="high"
-      decoding="async"
-      pictureAttributes={{ class: "block h-full w-full" }}
-      class="h-full w-full object-cover object-[70%_center]"
-    />
-  </div>
-  <!-- Gradient scrim: solid enough behind the copy, open on the right so the photo reads -->
-  <div
-    class="absolute inset-0 -z-10 bg-gradient-to-r from-ink/92 via-ink/70 via-45% to-ink/25"
-    aria-hidden="true"
-  >
-  </div>
-  <div class="absolute inset-x-0 bottom-0 h-24 -z-10 bg-gradient-to-t from-ink/60 to-transparent" aria-hidden="true"></div>
-
-  <div class="container-wide">
-    <div class="min-h-[560px] md:min-h-[600px] lg:min-h-[660px] xl:min-h-[720px] flex items-center py-16 md:py-20 lg:py-24">
-      <div class="max-w-[40rem]">
-        <p class="text-eyebrow text-white/85 mb-5" data-animate="fade-up">{hero.eyebrow}</p>
-        <h1
-          id="hero-heading"
-          class="font-display font-bold text-white leading-[1.02] tracking-[-0.03em] text-[clamp(2.75rem,5vw,4.5rem)] [text-wrap:balance] max-w-[12ch]"
-          data-animate="heading"
-        >
-          {hero.headline}
-        </h1>
-        <p
-          class="mt-4 font-display font-semibold text-green-lime text-[1.5rem] md:text-[1.85rem] lg:text-[2.1rem] leading-tight tracking-tight"
-          data-animate="fade-up"
-          data-delay="0.1"
-        >
-          {hero.tagline}
-        </p>
-        <p class="mt-6 text-lead text-white/85 max-w-[46ch]" data-animate="fade-up" data-delay="0.15">
-          {hero.lead}
-        </p>
-        <div class="mt-9 flex flex-col sm:flex-row sm:flex-wrap gap-3" data-animate="fade-up" data-delay="0.2">
-          <Button variant="accent" size="large" href={primaryCta.href} class="whitespace-nowrap">{primaryCta.label}</Button>
-          <Button variant="outline" size="large" href={hero.secondaryCta.href} noArrow class="whitespace-nowrap">
-            {hero.secondaryCta.label}
-          </Button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<PageHero
+  id="hero-heading"
+  eyebrow={hero.eyebrow}
+  heading={hero.headline}
+  tagline={hero.tagline}
+  lead={hero.lead}
+  image={{ src: hero.image.src, alt: hero.image.alt, position: "70% center" }}
+  primaryCta={primaryCta}
+  secondaryCta={hero.secondaryCta}
+  size="display"
+/>

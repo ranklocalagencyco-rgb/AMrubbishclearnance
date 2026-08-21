@@ -1,10 +1,10 @@
 ---
 /**
- * TrustStrip — Deep Green band under the hero with four verified facts.
- * Copy: src/data/homepage.ts → trustStrip (NAP-style values resolved from business.ts).
- * Icons are sage on deep green (5.4:1) — lime is reserved for charcoal backgrounds.
+ * TrustStrip — homepage trust band. Presentation is the shared TrustBand (Deep Green, round
+ * icon badges); this file resolves the copy in src/data/homepage.ts → trustStrip, with the
+ * NAP-style values coming from business.ts.
  */
-import Icon from "../Icon.astro";
+import TrustBand from "../TrustBand.astro";
 import { business } from "../../data/business";
 import { trustStrip } from "../../data/homepage";
 
@@ -14,27 +14,8 @@ const resolveBody = (item: (typeof trustStrip)[number]) => {
   if (item.bodyKey === "hours") return "Open every day, from as early as 6am";
   return "";
 };
+
+const items = trustStrip.map((item) => ({ icon: item.icon, title: item.title, body: resolveBody(item) }));
 ---
 
-<section class="bg-green-deep text-white" aria-label="Licence, hours and guarantees" data-bg="green">
-  <div class="container-wide py-8 lg:py-9">
-    <ul class="grid grid-cols-1 gap-y-6 gap-x-8 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
-      {
-        trustStrip.map((item) => (
-          <li class="flex items-start gap-4">
-            <span
-              class="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/20 text-sage"
-              aria-hidden="true"
-            >
-              <Icon name={item.icon} class="size-[22px]" />
-            </span>
-            <div class="pt-0.5">
-              <p class="font-display font-semibold text-[1.0625rem] leading-snug text-white">{item.title}</p>
-              <p class="mt-1 text-[0.9375rem] leading-snug text-white/80 tnum">{resolveBody(item)}</p>
-            </div>
-          </li>
-        ))
-      }
-    </ul>
-  </div>
-</section>
+<TrustBand items={items} ariaLabel="Licence, hours and guarantees" />

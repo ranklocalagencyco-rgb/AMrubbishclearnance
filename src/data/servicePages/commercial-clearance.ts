@@ -74,7 +74,8 @@ export const commercialClearance: ServicePageData = {
     pair: null,
   },
   why: {
-    heading: "Why choose AM Rubbish Clearance for commercial waste?",
+    heading: "Why choose AM Rubbish Clearance",
+    accent: "for commercial waste?",
     capsule: `Your business is responsible for its waste until it reaches a licensed facility, so the carrier you hire matters. Our registration ${reg} is on the Environment Agency public register, every job comes with a waste transfer note, and our vehicles are ULEZ and Euro 6 compliant.`,
     points: standardProofPoints,
     dutyOfCare: false,

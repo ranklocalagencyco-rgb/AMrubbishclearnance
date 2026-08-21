@@ -73,7 +73,8 @@ export const gardenClearance: ServicePageData = {
     pair: null,
   },
   why: {
-    heading: "Why choose AM Rubbish Clearance for garden waste?",
+    heading: "Why choose AM Rubbish Clearance",
+    accent: "for garden waste?",
     capsule: `Garden waste dumped by an unlicensed collector is one of the most common fly-tipping finds, and the householder can be fined for it. Our registration ${reg} is on the Environment Agency public register, and our vehicles are ULEZ and Euro 6 compliant.`,
     points: standardProofPoints,
     dutyOfCare: false,

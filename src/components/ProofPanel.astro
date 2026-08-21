@@ -1,0 +1,97 @@
+---
+/**
+ * ProofPanel — charcoal "why choose AM" band: points with round Deep Green icon badges on the
+ * left, photograph bleeding in from the right (homepage WhyChoose composition).
+ *
+ *  - [eyebrow] → H2 with a lime accent line → [intro] → 2-col icon-badge points → slot (extra
+ *    proof: verification links, duty-of-care aside…).
+ *  - Contrast: lime on charcoal 6.96:1 (accent only), white/80 on charcoal ≥ 9:1.
+ *  - On mobile the photo stacks above the copy at 16:10 so nothing is hidden.
+ *  - The photo is never captioned; AI images are atmosphere only.
+ */
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import Icon from "./Icon.astro";
+import type { IconName } from "./icons";
+
+export interface ProofPanelPoint {
+  icon: IconName;
+  title: string;
+  body: string;
+}
+
+export interface Props {
+  id?: string;
+  eyebrow?: string;
+  heading: string;
+  /** Lime second line of the heading. */
+  accent?: string;
+  intro?: string;
+  points: ProofPanelPoint[];
+  image: { src: ImageMetadata; alt: string; position?: string };
+  class?: string;
+}
+
+const { id = "why-heading", eyebrow, heading, accent, intro, points, image, class: className = "" } = Astro.props;
+---
+
+<section class:list={["relative isolate bg-ink text-white overflow-hidden", className]} aria-labelledby={id} data-bg="charcoal">
+  <!-- Photo: stacked on small screens, absolute right panel on lg+ -->
+  <div class="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[44%] xl:w-[46%]" data-animate="image">
+    <div class="relative aspect-[16/10] lg:aspect-auto lg:h-full overflow-hidden">
+      <Image
+        src={image.src}
+        alt={image.alt}
+        widths={[640, 960, 1280, 1600]}
+        sizes="(min-width: 1024px) 46vw, 100vw"
+        loading="lazy"
+        decoding="async"
+        class="absolute inset-0 h-full w-full object-cover"
+        style={`object-position: ${image.position ?? "center"}`}
+      />
+      <div
+        class="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent lg:bg-gradient-to-r lg:from-ink lg:via-ink/20 lg:to-transparent"
+        aria-hidden="true"
+      >
+      </div>
+    </div>
+  </div>
+
+  <div class="container-wide relative">
+    <div class="py-14 md:py-20 lg:py-28 lg:max-w-[56%] xl:max-w-[54%] lg:pr-10">
+      {eyebrow && <p class="text-eyebrow text-green-lime mb-4" data-animate="fade-up">{eyebrow}</p>}
+      <h2 id={id} class="text-h2 max-w-[16ch]" data-animate="heading">
+        {heading}
+        {accent && <span class="block text-green-lime">{accent}</span>}
+      </h2>
+      {
+        intro && (
+          <p class="mt-6 text-[1.0625rem] md:text-[1.125rem] leading-relaxed text-white/80 max-w-[56ch]" data-animate="fade-up">
+            {intro}
+          </p>
+        )
+      }
+
+      <ul class="mt-10 lg:mt-12 grid gap-x-8 gap-y-8 sm:grid-cols-2" data-stagger>
+        {
+          points.map((point) => (
+            <li class="flex items-start gap-4">
+              <span
+                class="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-green-deep text-white"
+                aria-hidden="true"
+              >
+                <Icon name={point.icon} class="size-[22px]" />
+              </span>
+              <div>
+                <h3 class="font-display font-semibold text-[1.1rem] leading-snug text-white">{point.title}</h3>
+                <p class="mt-1.5 text-[0.95rem] leading-relaxed text-white/80">{point.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+
+      <slot />
+    </div>
+  </div>
+</section>
