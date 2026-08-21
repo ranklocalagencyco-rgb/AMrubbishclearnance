@@ -109,14 +109,6 @@ const headingClass = "text-eyebrow text-green-lime";
             {business.phone}
           </a>
           <a
-            href={business.phoneSecondaryTel}
-            class="flex items-center gap-3 min-h-[40px] text-white tnum hover:text-green-lime transition-colors duration-200 rounded-sm"
-            aria-label={`Call ${business.phoneSecondary}`}
-          >
-            <Icon name="phone" class="size-[18px] text-green-lime shrink-0" />
-            {business.phoneSecondary}
-          </a>
-          <a
             href={`mailto:${business.email}`}
             class="flex items-center gap-3 min-h-[40px] text-white hover:text-green-lime transition-colors duration-200 rounded-sm [overflow-wrap:anywhere]"
           >
@@ -130,10 +122,19 @@ const headingClass = "text-eyebrow text-green-lime";
               {business.address.region}, {business.address.postalCode}
             </span>
           </p>
-          <p class="flex items-start gap-3 pt-1 text-white/80 leading-relaxed">
+          <div class="flex items-start gap-3 pt-1 text-white/80 leading-relaxed">
             <Icon name="clock" class="size-[18px] text-green-lime shrink-0 mt-1" />
-            <span>{business.openingHoursDisplay}</span>
-          </p>
+            <dl class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5">
+              {
+                business.openingHoursRows.map((row) => (
+                  <>
+                    <dt>{row.label}</dt>
+                    <dd class="tnum text-white">{row.hours}</dd>
+                  </>
+                ))
+              }
+            </dl>
+          </div>
         </address>
       </div>
     </div>

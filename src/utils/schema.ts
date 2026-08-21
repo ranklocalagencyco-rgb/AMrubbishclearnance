@@ -73,9 +73,12 @@ export function buildLocalBusiness(): SchemaNode {
     "@type": "LocalBusiness",
     "@id": BUSINESS_ID,
     name: business.name,
+    alternateName: business.gbpName,
     legalName: business.legalName,
     url: `${business.url}/`,
     telephone: business.phone,
+    email: business.email,
+    hasMap: business.googleMapsUrl,
     description: business.description,
     logo: business.logoUrl,
     image: business.logoUrl,
@@ -87,14 +90,12 @@ export function buildLocalBusiness(): SchemaNode {
       postalCode: business.address.postalCode,
       addressCountry: business.address.country,
     },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: [...business.openingHoursSpec.days],
-        opens: business.openingHoursSpec.opens,
-        closes: business.openingHoursSpec.closes,
-      },
-    ],
+    openingHoursSpecification: business.openingHoursSpec.map((spec) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [...spec.days],
+      opens: spec.opens,
+      closes: spec.closes,
+    })),
     areaServed: coverageTowns.map((name) => ({ "@type": "City", name })),
     identifier: [
       {

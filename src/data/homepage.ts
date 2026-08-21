@@ -200,11 +200,7 @@ export const beforeAfter = {
   heading: "See the Difference",
   intro: "Real photographs from our own clearances, not stock imagery. More pairs will be added as customers agree to share them.",
   cta: { label: "Get a Free Quote", href: "/contact" },
-  /**
-   * Both photographs show the same white-painted brick outbuilding (matching pier,
-   * roof joists and plinth). CONFIRM WITH CLIENT that they are from the same job
-   * before launch — if not, remove the pair rather than relabel it.
-   */
+  /** Client confirmed on 2026-08-21 that both photographs are from the same job. */
   pairs: [
     {
       title: "Garage clearance",
@@ -267,9 +263,11 @@ export const whyChoose = {
 /* 6. Reviews                                                          */
 /* ------------------------------------------------------------------ */
 export const reviewsSection = {
-  eyebrow: "Reviews",
+  eyebrow: "Google Reviews",
   heading: "What Our Customers Say",
-  /** Shown until src/data/reviews.ts has real entries. */
+  /** Link text to the Google listing (reviews.ts -> reviewsUrl). */
+  linkLabel: "Read all our reviews on Google",
+  /** Shown only if src/data/reviews.ts is ever emptied again. */
   placeholderTitle: "Verified customer reviews will be published here.",
   placeholderBody:
     "We only publish reviews written by our customers, quoted as given and with their source shown.",

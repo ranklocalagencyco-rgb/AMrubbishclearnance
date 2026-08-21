@@ -1,21 +1,32 @@
 ---
 /**
- * ReviewsSection — card grid of VERIFIED customer reviews (Homepage.png layout).
+ * ReviewsSection — card grid of VERIFIED Google reviews (Homepage.png layout).
  *
- * Data: src/data/reviews.ts. That array is empty by design until the client supplies
- * real, attributable reviews; until then a single honest placeholder card is shown.
- * There is deliberately NO aggregate rating badge ("Rated Excellent", "5.0") — the
- * mockup's one would be an invented claim. Stars are drawn only when a review
- * carries a rating from its source, and always with text for screen readers.
- * Never hard-code a review here.
+ * Data: src/data/reviews.ts — every entry is copied verbatim from the client's
+ * Google Business Profile with the reviewer's public name, date and rating.
+ * The rating line ("5.0 from 122 Google reviews") is the live GBP figure on the
+ * date recorded in `googleRating.checkedOn` — refresh it there, never here.
+ * No aggregateRating / Review schema is emitted (self-serving, ineligible for
+ * rich results). Never hard-code a review in this component.
  */
 import Section from "../Section.astro";
 import Icon from "../Icon.astro";
-import { reviews, reviewsUrl } from "../../data/reviews";
+import { featuredReviews, googleRating, reviewsUrl } from "../../data/reviews";
 import { reviewsSection } from "../../data/homepage";
 
-const hasReviews = reviews.length > 0;
-const shown = reviews.slice(0, 6);
+const shown = featuredReviews.slice(0, 6);
+const hasReviews = shown.length > 0;
+const ratingText = googleRating.value.toFixed(1);
+
+const monthYear = (iso?: string) => {
+  if (!iso) return "";
+  const [y, m] = iso.split("-").map(Number);
+  return new Date(Date.UTC(y, (m ?? 1) - 1, 1)).toLocaleDateString("en-GB", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+};
 ---
 
 <Section bg="off-white" width="wide" aria-labelledby="reviews-heading">
@@ -26,20 +37,33 @@ const shown = reviews.slice(0, 6);
         {reviewsSection.heading}
       </h2>
     </div>
-    {
-      reviewsUrl && (
-        <a
-          href={reviewsUrl}
-          rel="noopener"
-          target="_blank"
-          class="group inline-flex items-center gap-2 min-h-[44px] font-semibold text-green-deep hover:text-green-mid underline-offset-[0.2em] decoration-[1.5px] hover:underline rounded-sm self-start md:self-auto"
-          data-animate="fade-up"
-        >
-          Read all our reviews
-          <Icon name="arrow-right" class="size-4 transition-transform duration-200 group-hover:translate-x-[3px]" />
-        </a>
-      )
-    }
+
+    <div class="flex flex-col items-start gap-2 md:items-end" data-animate="fade-up">
+      <p class="inline-flex items-center gap-2.5">
+        <span class="flex items-center gap-0.5 text-green-fresh" aria-hidden="true">
+          {Array.from({ length: 5 }, () => <Icon name="star" class="size-5 fill-current" />)}
+        </span>
+        <span class="font-display font-semibold text-ink tnum">
+          <span class="text-[1.25rem]">{ratingText}</span>
+          <span class="text-slate font-body font-medium text-[0.95rem]"> from {googleRating.count} Google reviews</span>
+        </span>
+        <span class="sr-only">Rated {ratingText} out of 5 from {googleRating.count} Google reviews</span>
+      </p>
+      {
+        reviewsUrl && (
+          <a
+            href={reviewsUrl}
+            rel="noopener"
+            target="_blank"
+            class="group inline-flex items-center gap-2 min-h-[44px] font-semibold text-green-deep hover:text-green-mid underline-offset-[0.2em] decoration-[1.5px] hover:underline rounded-sm"
+          >
+            {reviewsSection.linkLabel}
+            <Icon name="arrow-right" class="size-4 transition-transform duration-200 group-hover:translate-x-[3px]" />
+            <span class="sr-only">(opens in a new tab)</span>
+          </a>
+        )
+      }
+    </div>
   </div>
 
   {
@@ -48,47 +72,51 @@ const shown = reviews.slice(0, 6);
         {shown.map((review) => (
           <li class="h-full">
             <figure class="flex h-full flex-col rounded-md border border-border bg-white p-6 lg:p-7">
-              {review.rating && (
-                <p class="flex items-center gap-0.5 text-green-fresh">
-                  <span class="sr-only">Rated {review.rating} out of 5</span>
-                  {Array.from({ length: 5 }, (_, i) => (
-                    <Icon
-                      name="star"
-                      class:list={["size-[18px]", i < review.rating! ? "fill-current" : "text-border"]}
-                    />
-                  ))}
-                </p>
-              )}
+              <div class="flex items-center justify-between gap-3">
+                {review.rating && (
+                  <p class="flex items-center gap-0.5 text-green-fresh">
+                    <span class="sr-only">Rated {review.rating} out of 5</span>
+                    {Array.from({ length: 5 }, (_, i) => (
+                      <Icon
+                        name="star"
+                        class:list={["size-[18px]", i < review.rating! ? "fill-current" : "text-border"]}
+                      />
+                    ))}
+                  </p>
+                )}
+                <span class="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-slate">
+                  <Icon name="quote" class="size-4 text-green-deep" />
+                  {review.source}
+                </span>
+              </div>
               <blockquote class="mt-4 flex-1 text-[1rem] leading-relaxed text-ink">
                 <p>"{review.quote}"</p>
               </blockquote>
-              <figcaption class="mt-5 text-small text-slate">
-                <span class="block font-semibold text-ink">- {review.author}</span>
-                <span>
-                  {[review.location, review.service].filter(Boolean).join(" · ")}
-                  {(review.location || review.service) && " · "}
-                  via {review.source}
-                </span>
+              <figcaption class="mt-5 flex items-baseline justify-between gap-3 text-small text-slate">
+                <span class="font-semibold text-ink">{review.author}</span>
+                {review.date && (
+                  <time datetime={review.date} class="tnum whitespace-nowrap">
+                    {monthYear(review.date)}
+                  </time>
+                )}
               </figcaption>
             </figure>
           </li>
         ))}
       </ul>
     ) : (
-      <div class="mt-10 lg:mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6" data-animate="fade-up">
-        <div class="sm:col-span-2 lg:col-span-3 rounded-md border border-dashed border-border bg-white px-6 py-10 md:px-10 md:py-12 flex flex-col md:flex-row md:items-center gap-5 md:gap-8">
-          <span
-            class="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-surface-muted text-green-deep"
-            aria-hidden="true"
-          >
-            <Icon name="message-square" class="size-6" />
-          </span>
-          <div>
-            <p class="font-display font-semibold text-[1.15rem] text-ink">{reviewsSection.placeholderTitle}</p>
-            <p class="mt-1.5 text-[0.95rem] leading-relaxed text-slate max-w-[60ch]">
-              {reviewsSection.placeholderBody}
-            </p>
-          </div>
+      <div class="mt-10 lg:mt-12 rounded-md border border-dashed border-border bg-white px-6 py-10 md:px-10 md:py-12 flex flex-col md:flex-row md:items-center gap-5 md:gap-8" data-animate="fade-up">
+        <span
+          class="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-surface-muted text-green-deep"
+          aria-hidden="true"
+        >
+          <Icon name="message-square" class="size-6" />
+        </span>
+        <div>
+          <p class="font-display font-semibold text-[1.15rem] text-ink">{reviewsSection.placeholderTitle}</p>
+          <p class="mt-1.5 text-[0.95rem] leading-relaxed text-slate max-w-[60ch]">
+            {reviewsSection.placeholderBody}
+          </p>
         </div>
       </div>
     )

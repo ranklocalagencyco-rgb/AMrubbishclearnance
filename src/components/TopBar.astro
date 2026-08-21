@@ -2,7 +2,7 @@
 /**
  * TopBar — slim charcoal utility bar above the header (Homepage.png mockup).
  *
- * Left: waste carrier registration. Right: opening hours + both phone numbers.
+ * Left: waste carrier registration. Right: opening hours + the phone number (GBP-matched).
  * Everything here is read from business.ts. It scrolls away with the page; the
  * sticky header below handles persistent actions.
  */
@@ -24,7 +24,7 @@ import Icon from "./Icon.astro";
     <ul class="flex items-center gap-x-5 lg:gap-x-7">
       <li class="hidden md:inline-flex items-center gap-2 whitespace-nowrap">
         <Icon name="clock" class="size-4 text-green-lime shrink-0" />
-        <span>{business.openingHoursDisplay}</span>
+        <span>{business.openingHoursShort}</span>
       </li>
       <li>
         <a
@@ -34,16 +34,6 @@ import Icon from "./Icon.astro";
         >
           <Icon name="phone" class="size-4 text-green-lime shrink-0" />
           {business.phone}
-        </a>
-      </li>
-      <li class="hidden lg:block">
-        <a
-          href={business.phoneSecondaryTel}
-          class="inline-flex items-center gap-2 min-h-[32px] whitespace-nowrap text-white tnum hover:text-green-lime transition-colors duration-200 rounded-sm"
-          aria-label={`Call ${business.phoneSecondary}`}
-        >
-          <Icon name="phone" class="size-4 text-green-lime shrink-0" />
-          {business.phoneSecondary}
         </a>
       </li>
     </ul>

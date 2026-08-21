@@ -5,54 +5,70 @@
  * Every component, page and schema builder must import from here.
  * Never hard-code the phone number, address or company identifiers elsewhere.
  *
- * NAP REQUIRES GBP CONFIRMATION BEFORE DEPLOYMENT
- * The display format of name, address and primary phone must be checked
- * against the live Google Business Profile. Do not silently change:
- *   - "AM Rubbish Clearance Ltd" to "A.M. Rubbish Clearance"
- *   - "Datchet" to "Slough"
- *   - phone, street or postcode formatting
- * Set `napVerified` to true once confirmed.
+ * NAP VERIFIED AGAINST GOOGLE BUSINESS PROFILE ON 2026-08-21
+ * Checked against the live Google Maps listing (CID 4485936366307449211) and the
+ * Companies House record for company 13539753:
+ *   - Phone: GBP lists ONE number, 07857 647238. The 01753 landline was removed
+ *     from the site at the client's request on 2026-08-21 - do not reintroduce it.
+ *   - Address: GBP hides the street address (service-area business). Companies
+ *     House and Google's structured listing both give the locality as "Slough"
+ *     (145 Horton Road, Slough, Berkshire, SL3 9HW). Datchet is the village the
+ *     business is based in and may be used in prose, but the structured address
+ *     stays "Slough" so it matches GBP and Companies House.
+ *   - Name: GBP shows "A M Rubbish Clearance Ltd"; the website, van livery and
+ *     brand use "AM Rubbish Clearance Ltd". The brand spelling is kept for
+ *     display and schema `name`; the GBP spelling is emitted as `alternateName`.
+ *     Recommended: client edits the GBP name to match the brand.
+ *   - Hours: per-day schedule copied from GBP (see `openingHoursSpec`).
  */
 export const business = {
   name: "AM Rubbish Clearance Ltd",
+  /** Business name exactly as it appears on Google Business Profile (2026-08-21). */
+  gbpName: "A M Rubbish Clearance Ltd",
   legalName: "AMRUBBISHCLEARANCE LTD",
   url: "https://amrubbishclearance.co.uk",
-  phone: "01753 978604",
-  phoneSecondary: "07857 647238",
-  phoneTel: "tel:+441753978604",
-  phoneSecondaryTel: "tel:+447857647238",
-  /**
-   * Email address as printed on the van livery (real photograph). The brief lists
-   * the email as TBC - confirm with the client before launch.
-   */
+  /** Single public number - matches GBP. */
+  phone: "07857 647238",
+  phoneTel: "tel:+447857647238",
+  /** Email as printed on the van livery - confirmed by the client 2026-08-21. */
   email: "info@amrubbishclearance.co.uk",
   address: {
     street: "145 Horton Road",
-    locality: "Datchet",
+    locality: "Slough",
     region: "Berkshire",
     postalCode: "SL3 9HW",
     country: "GB",
   },
+  /** Village the business operates from - for prose only ("based in Datchet"). */
+  baseArea: "Datchet",
   companyNumber: "13539753",
   wasteCarrierRegistration: "CBDU435706",
   wasteCarrierType: "Carrier, Dealer - Upper Tier",
-  openingHours: "Monday-Sunday 06:00-19:00",
-  /** Structured hours for schema. Source: current site — confirm against GBP. */
-  openingHoursSpec: {
-    days: [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday",
-    ],
-    opens: "06:00",
-    closes: "19:00",
-  },
-  /** Human-readable hours for UI. */
-  openingHoursDisplay: "Monday to Sunday, 6am to 7pm",
+  /**
+   * Opening hours exactly as published on Google Business Profile (2026-08-21).
+   * Monday and Sunday open at 06:30, the rest of the week at 06:00.
+   */
+  openingHoursSpec: [
+    { days: ["Monday"], opens: "06:30", closes: "20:00" },
+    { days: ["Tuesday", "Wednesday", "Thursday", "Friday"], opens: "06:00", closes: "20:00" },
+    { days: ["Saturday"], opens: "06:00", closes: "19:00" },
+    { days: ["Sunday"], opens: "06:30", closes: "18:00" },
+  ],
+  /** Compact line for the top bar, trust strip and CTAs. */
+  openingHoursShort: "Open 7 days a week",
+  /** Human-readable rows for the footer, contact page and mobile menu. */
+  openingHoursRows: [
+    { label: "Monday", hours: "6:30am - 8pm" },
+    { label: "Tuesday to Friday", hours: "6am - 8pm" },
+    { label: "Saturday", hours: "6am - 7pm" },
+    { label: "Sunday", hours: "6:30am - 6pm" },
+  ],
+  /** One-line summary when a single string is needed. */
+  openingHoursDisplay: "Open 7 days a week, from 6am (6:30am Mon and Sun)",
+  /** Google Maps listing - used for "read our reviews" links. */
+  googleMapsUrl: "https://www.google.com/maps?cid=4485936366307449211",
+  /** Google "write a review" short link from the client's existing site. */
+  googleReviewUrl: "https://g.page/r/CXsZw45bP0E-EBM/review",
   /** Primary market used in page titles and copy. */
   primaryLocation: "Windsor",
   primaryRegion: "Berkshire",
@@ -65,7 +81,8 @@ export const business = {
    * Add public/images/og-default.jpg (1200x630) before launch.
    */
   defaultOgImage: "https://amrubbishclearance.co.uk/images/og-default.jpg",
-  napVerified: false, // SET TO TRUE AFTER GBP VERIFICATION
+  napVerified: true,
+  napVerifiedOn: "2026-08-21",
 } as const;
 
 export type Business = typeof business;

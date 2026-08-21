@@ -11,7 +11,7 @@ import { trustStrip } from "../../data/homepage";
 const resolveBody = (item: (typeof trustStrip)[number]) => {
   if (item.body) return item.body;
   if (item.bodyKey === "wasteCarrier") return `Waste carrier ${business.wasteCarrierRegistration}, fully insured`;
-  if (item.bodyKey === "hours") return business.openingHoursDisplay;
+  if (item.bodyKey === "hours") return "Open every day, from as early as 6am";
   return "";
 };
 ---
