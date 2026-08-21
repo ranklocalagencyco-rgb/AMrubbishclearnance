@@ -25,6 +25,10 @@ construction. Do not design a new section style for a new page; bind the data to
 | `ClosingCta` | The last section of EVERY page | Charcoal, branded van bleeding in from the right (`hero-branded-van.jpg` by default — the cropped, approved photo), H2 + lime `accent`, accent + outline buttons, hours · email line. |
 | `WhatsAppLink` | The "WhatsApp photos for a fast quote" link | `tone="dark"` on charcoal, `tone="light"` on white/off-white. |
 | `Section`, `SectionHeading`, `Button`, `Icon`, `service/Breadcrumbs` | Everything in between | `Section bg` is the only way to set a section background. |
+| `QuoteForm` | The quote request form (/contact) | formsubmit.co POST, client-side validation, `_next` → /thank-you. Config in `src/data/contactPage.ts`; the endpoint must be confirmed before deployment. |
+| `BusinessDetails` | Address / phone / WhatsApp / email / hours card | Everything read from `business.ts`. `level="h2"` when it is its own section. |
+| `AreaGrid` | The 12-area link list + "View all areas" | Used on /about and /contact; names from `areas.ts`. |
+| `UtilityPage` | The noindex pages (/thank-you, /terms, /privacy, /cookies) | Breadcrumbs → H1 → slot → back link. `noindex`, no schema, no hero, no ClosingCta, no sticky bar. |
 
 Homepage components in `src/components/home/` are thin bindings of the kit (`Hero` → `PageHero`,
 `TrustStrip` → `TrustBand`, `WhyChoose` → `ProofPanel`, `FinalCta` → `ClosingCta`). If a kit
@@ -37,6 +41,19 @@ Hero (charcoal photo) → TrustBand (deep green) → content sections alternatin
 `off-white` / `sage` → ProofPanel (charcoal) where the page argues for the company → ClosingCta
 (charcoal). Two charcoal sections never sit next to each other; separate them with a light
 section. `bg="sage"` is reserved for real before/after photography and quiet evidence blocks.
+
+Two deliberate exceptions, both from the client brief:
+
+- **/about** ends with a soft inline CTA (`Section bg="muted" padding="tight"`: primary + phone
+  buttons, same-day line, WhatsApp link) instead of `ClosingCta`, and its `PageHero` passes
+  `ctas={false}`. It is an informational page; the trust band and the process panel carry the
+  proof.
+- **/contact** has no `ClosingCta` at all — it is the funnel endpoint every other CTA points to.
+  The hero CTAs are Call (accent) + "Request a quote online" (outline → `#quote-form`), the
+  `TrustBand` carries the four load prices, and `BaseLayout` gets
+  `actionBarQuoteHref="#quote-form"` so the sticky mobile bar scrolls to the form.
+
+Noindex pages use `UtilityPage` and nothing else from the kit.
 
 ### Colour rules
 
@@ -56,6 +73,7 @@ Keep H2s short enough to hold in two lines at `max-w-[16ch]`; push the qualifier
 
 ### Buttons and CTAs
 
+- External links (EA register, Companies House) use `Button external` / `target="_blank" rel="noopener"`.
 - Exactly one `accent` button per section; its partner is `outline` (on charcoal) or `secondary`
   (on light backgrounds). Phone buttons use `icon="phone"` and `ariaLabel`.
 - Button labels come from `navigation.ts` (`primaryCta`) or `business.ts` (`Call ${business.phone}`).

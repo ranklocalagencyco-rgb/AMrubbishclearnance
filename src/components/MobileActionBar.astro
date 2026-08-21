@@ -10,6 +10,12 @@
 import Icon from "./Icon.astro";
 import { business } from "../data/business";
 import { primaryCta } from "../data/navigation";
+
+export interface Props {
+  /** Destination of the quote column. /contact passes "#quote-form" so the bar scrolls to its own form. */
+  quoteHref?: string;
+}
+const { quoteHref = primaryCta.href } = Astro.props;
 ---
 
 <div
@@ -37,7 +43,7 @@ import { primaryCta } from "../data/navigation";
       WhatsApp
     </a>
     <a
-      href={primaryCta.href}
+      href={quoteHref}
       class="flex items-center justify-center gap-1.5 min-h-[60px] px-2 bg-green-deep text-white font-body font-semibold text-[0.9rem] active:bg-green-mid"
     >
       Free Quote

@@ -1,0 +1,30 @@
+---
+/**
+ * Privacy Policy — /privacy  (noindex placeholder; client supplies the content)
+ * Minimal UtilityPage: no hero, no schema, no sticky bar.
+ *
+ * LAUNCH BLOCKER: the quote form collects names, phone numbers, email addresses and photos,
+ * so a real privacy policy must be published at this URL before the site goes live.
+ */
+import UtilityPage from "../components/UtilityPage.astro";
+import { business } from "../data/business";
+---
+
+<UtilityPage
+  path="/privacy"
+  heading="Privacy Policy"
+  description={`Privacy policy for ${business.name}: how we handle the details you send us when requesting a quote.`}
+>
+  <!-- Client to provide privacy policy content -->
+  <!-- NOTE: a privacy policy must exist before launch — the quote form collects personal data. -->
+  <p class="text-slate">
+    The privacy policy for {business.name} will be published here. For any questions about how
+    we handle your details, email{" "}
+    <a
+      href={`mailto:${business.email}`}
+      class="inline-flex min-h-[44px] items-center text-green-deep underline-offset-[0.2em] decoration-[1.5px] hover:underline hover:text-green-mid rounded-sm break-all"
+    >
+      {business.email}
+    </a>.
+  </p>
+</UtilityPage>

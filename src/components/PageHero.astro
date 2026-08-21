@@ -43,6 +43,8 @@ export interface Props {
   /** White outline button. */
   secondaryCta?: HeroCta;
   size?: "display" | "h1";
+  /** Render the CTA row (default true). Informational pages such as /about pass false. */
+  ctas?: boolean;
 }
 
 const {
@@ -56,6 +58,7 @@ const {
   primaryCta = defaultPrimary as HeroCta,
   secondaryCta,
   size = "display",
+  ctas = true,
 } = Astro.props;
 
 const headingClass =
@@ -128,6 +131,8 @@ const taglineClass =
           )
         }
         <slot name="chip" />
+        {
+          ctas && (
         <div class="mt-9 flex flex-col sm:flex-row sm:flex-wrap gap-3" data-animate="fade-up" data-delay="0.2">
           <Button
             variant="accent"
@@ -155,6 +160,8 @@ const taglineClass =
             )
           }
         </div>
+          )
+        }
         <slot name="after" />
       </div>
     </div>

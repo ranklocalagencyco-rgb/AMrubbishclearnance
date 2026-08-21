@@ -1,26 +1,26 @@
 ---
 /**
- * Cookies Policy — /cookies (noindex, nofollow; excluded from the sitemap)
- * Schema: WebPage + BreadcrumbList.
+ * Cookie Policy — /cookies  (noindex placeholder; client supplies the content)
+ * Minimal UtilityPage: no hero, no schema, no sticky bar.
  */
-import BaseLayout from "../layouts/BaseLayout.astro";
-import Section from "../components/Section.astro";
-import { business, absoluteUrl } from "../data/business";
-import { utilityPageSchema } from "../utils/schema";
-
-const path = "/cookies";
-const title = `Cookies Policy | ${business.name}`;
-const description = `[PLACEHOLDER] Cookies Policy for ${business.name}.`;
-const canonical = absoluteUrl(path);
-const schema = utilityPageSchema(path, "Cookies Policy", description);
+import UtilityPage from "../components/UtilityPage.astro";
+import { business } from "../data/business";
 ---
 
-<BaseLayout title={title} description={description} canonical={canonical} schema={schema} noindex>
-
-  <Section>
-    <p class="text-eyebrow text-green-deep mb-4">Page stub</p>
-    <h1 class="text-h1">Cookies Policy</h1>
-    <!-- CONTENT: cookies policy — client-supplied legal copy -->
-  </Section>
-
-</BaseLayout>
+<UtilityPage
+  path="/cookies"
+  heading="Cookie Policy"
+  description={`Cookie policy for the ${business.name} website.`}
+>
+  <!-- Client to provide cookie policy content -->
+  <p class="text-slate">
+    The cookie policy for the {business.name} website will be published here. For any questions,
+    email{" "}
+    <a
+      href={`mailto:${business.email}`}
+      class="inline-flex min-h-[44px] items-center text-green-deep underline-offset-[0.2em] decoration-[1.5px] hover:underline hover:text-green-mid rounded-sm break-all"
+    >
+      {business.email}
+    </a>.
+  </p>
+</UtilityPage>

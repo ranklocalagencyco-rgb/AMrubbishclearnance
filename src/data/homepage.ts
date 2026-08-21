@@ -34,7 +34,7 @@ import { serviceCards, type ServiceCardData } from "./serviceCards";
 import heroTeamVehicle from "../assets/images/hero-team-vehicle-ai.jpg";
 import beforeGarage from "../assets/images/before-garage-clearance.jpg";
 import afterGarage from "../assets/images/after-garage-clearance.jpg";
-import whyChooseWorkers from "../assets/images/why-choose-workers-ai.jpg";
+import whyChooseWorkers from "../assets/images/why-choose-workers.jpg";
 import brandedVan from "../assets/images/hero-branded-van.jpg";
 
 export interface HomeImage {

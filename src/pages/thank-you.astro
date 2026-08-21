@@ -1,26 +1,55 @@
 ---
 /**
- * Thank You — /thank-you (noindex, nofollow; excluded from the sitemap)
- * Schema: WebPage + BreadcrumbList.
+ * Thank you — /thank-you  (noindex; the quote form's `_next` redirect target)
+ * Minimal UtilityPage: no hero, no schema, no sticky bar. Phone comes from business.ts.
  */
-import BaseLayout from "../layouts/BaseLayout.astro";
-import Section from "../components/Section.astro";
-import { business, absoluteUrl } from "../data/business";
-import { utilityPageSchema } from "../utils/schema";
+import UtilityPage from "../components/UtilityPage.astro";
+import Icon from "../components/Icon.astro";
+import { business } from "../data/business";
 
-const path = "/thank-you";
-const title = `Thank You | ${business.name}`;
-const description = `[PLACEHOLDER] Thank You for ${business.name}.`;
-const canonical = absoluteUrl(path);
-const schema = utilityPageSchema(path, "Thank You", description);
+const nextSteps = [
+  "We review your photos and details.",
+  "We call or text you with a quote.",
+  "We book a slot that suits you.",
+];
 ---
 
-<BaseLayout title={title} description={description} canonical={canonical} schema={schema} noindex>
+<UtilityPage
+  path="/thank-you"
+  heading="Thanks for your message"
+  title="Thanks for your message"
+  description={`Your quote request has been sent to ${business.name}. We will get back to you shortly.`}
+>
+  <p>
+    We've received your details and will get back to you shortly. For urgent clearances, call us on{" "}
+    <a
+      href={business.phoneTel}
+      class="inline-flex min-h-[44px] items-center font-semibold tnum text-green-deep underline-offset-[0.2em] decoration-[1.5px] hover:underline hover:text-green-mid rounded-sm"
+      aria-label={`Call ${business.phone}`}
+    >
+      {business.phone}
+    </a>.
+  </p>
 
-  <Section>
-    <p class="text-eyebrow text-green-deep mb-4">Page stub</p>
-    <h1 class="text-h1">Thank You</h1>
-    <!-- CONTENT: thank-you page — confirmation message, what happens next, phone fallback -->
-  </Section>
+  <h2 class="text-h3 pt-4">What happens next</h2>
+  <ol class="space-y-3">
+    {
+      nextSteps.map((step, i) => (
+        <li class="flex items-start gap-3">
+          <span
+            class="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-green-deep text-white text-small font-semibold tnum"
+            aria-hidden="true"
+          >
+            {i + 1}
+          </span>
+          <span class="pt-1">{step}</span>
+        </li>
+      ))
+    }
+  </ol>
 
-</BaseLayout>
+  <p class="flex items-center gap-2 text-slate">
+    <Icon name="clock" class="size-4 shrink-0 text-green-deep" />
+    <span>{business.openingHoursShort} · {business.sameDayLine}</span>
+  </p>
+</UtilityPage>

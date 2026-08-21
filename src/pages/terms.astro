@@ -1,26 +1,26 @@
 ---
 /**
- * Terms and Conditions — /terms (noindex, nofollow; excluded from the sitemap)
- * Schema: WebPage + BreadcrumbList.
+ * Terms and Conditions — /terms  (noindex placeholder; client supplies the content)
+ * Minimal UtilityPage: no hero, no schema, no sticky bar.
  */
-import BaseLayout from "../layouts/BaseLayout.astro";
-import Section from "../components/Section.astro";
-import { business, absoluteUrl } from "../data/business";
-import { utilityPageSchema } from "../utils/schema";
-
-const path = "/terms";
-const title = `Terms and Conditions | ${business.name}`;
-const description = `[PLACEHOLDER] Terms and Conditions for ${business.name}.`;
-const canonical = absoluteUrl(path);
-const schema = utilityPageSchema(path, "Terms and Conditions", description);
+import UtilityPage from "../components/UtilityPage.astro";
+import { business } from "../data/business";
 ---
 
-<BaseLayout title={title} description={description} canonical={canonical} schema={schema} noindex>
-
-  <Section>
-    <p class="text-eyebrow text-green-deep mb-4">Page stub</p>
-    <h1 class="text-h1">Terms and Conditions</h1>
-    <!-- CONTENT: terms and conditions — client-supplied legal copy -->
-  </Section>
-
-</BaseLayout>
+<UtilityPage
+  path="/terms"
+  heading="Terms and Conditions"
+  description={`Terms and conditions for ${business.name} rubbish clearance and waste removal services.`}
+>
+  <!-- Client to provide terms content -->
+  <p class="text-slate">
+    Terms and conditions for {business.name} will be published here. For any questions in the
+    meantime, email{" "}
+    <a
+      href={`mailto:${business.email}`}
+      class="inline-flex min-h-[44px] items-center text-green-deep underline-offset-[0.2em] decoration-[1.5px] hover:underline hover:text-green-mid rounded-sm break-all"
+    >
+      {business.email}
+    </a>.
+  </p>
+</UtilityPage>

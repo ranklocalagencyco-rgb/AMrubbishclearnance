@@ -1,0 +1,232 @@
+---
+/**
+ * QuoteForm — the site's quote request form (/contact#quote-form).
+ *
+ *  - Static site: posts to the endpoint in src/data/contactPage.ts (formsubmit.co by default,
+ *    redirecting to /thank-you). <!-- Configure form endpoint before deployment -->
+ *  - Visible labels, semantic input types (tel / email) for the right mobile keyboard,
+ *    autocomplete hints, 52px-tall fields, required markers, errors rendered under the field
+ *    (validated on blur, then on submit; first invalid field receives focus).
+ *  - Photo upload is optional and limited to images; the honeypot field catches bots.
+ *  - Submit button is the only `primary` action in its section; it disables while posting.
+ */
+import Icon from "./Icon.astro";
+import { quoteForm } from "../data/contactPage";
+
+export interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+
+const field =
+  "block w-full min-h-[52px] rounded-sm border border-border bg-white px-4 py-3 text-base text-ink " +
+  "placeholder:text-slate/70 transition-colors duration-200 " +
+  "hover:border-slate/60 focus:border-green-deep focus:outline-none focus:ring-2 focus:ring-green-deep/25 " +
+  "aria-[invalid=true]:border-warning aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-warning/20";
+const label = "block font-body font-semibold text-[0.95rem] text-ink";
+const help = "mt-1.5 text-small text-slate";
+const error = "mt-1.5 hidden text-small font-semibold text-warning";
+/** Digits, spaces, +, brackets and dashes; at least 10 characters. Escaped for the `v`-flag regex browsers compile `pattern` with. */
+const phonePattern = String.raw`[0-9+\(\)\s\-]{10,}`;
+---
+
+<form
+  id={quoteForm.id}
+  class:list={["quote-form scroll-mt-28", className]}
+  action={quoteForm.action}
+  method="POST"
+  enctype="multipart/form-data"
+  novalidate
+  aria-describedby="quote-form-hint"
+>
+  <!-- Configure form endpoint before deployment — see src/data/contactPage.ts -->
+  <input type="hidden" name="_subject" value={quoteForm.subject} />
+  <input type="hidden" name="_next" value={quoteForm.next} />
+  <input type="hidden" name="_template" value="table" />
+  <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+  <p id="quote-form-hint" class="flex items-center gap-2 text-[1.0625rem] font-semibold text-ink">
+    <Icon name="camera" class="size-5 text-green-deep" />
+    {quoteForm.hint}
+  </p>
+
+  <div class="mt-8 grid gap-6 sm:grid-cols-2">
+    <div>
+      <label for="qf-name" class={label}>Name <span class="text-warning" aria-hidden="true">*</span></label>
+      <input
+        id="qf-name"
+        name="name"
+        type="text"
+        class:list={["mt-2", field]}
+        autocomplete="name"
+        required
+        aria-required="true"
+        aria-describedby="qf-name-error"
+        data-error="Please enter your name."
+      />
+      <p id="qf-name-error" class={error} aria-live="polite"></p>
+    </div>
+
+    <div>
+      <label for="qf-phone" class={label}>Phone number <span class="text-warning" aria-hidden="true">*</span></label>
+      <input
+        id="qf-phone"
+        name="phone"
+        type="tel"
+        inputmode="tel"
+        class:list={["mt-2 tnum", field]}
+        autocomplete="tel"
+        required
+        aria-required="true"
+        pattern={phonePattern}
+        aria-describedby="qf-phone-help qf-phone-error"
+        data-error="Please enter a phone number we can call you back on."
+      />
+      <p id="qf-phone-help" class={help}>We will call or text your quote to this number.</p>
+      <p id="qf-phone-error" class={error} aria-live="polite"></p>
+    </div>
+
+    <div class="sm:col-span-2">
+      <label for="qf-email" class={label}>Email <span class="text-warning" aria-hidden="true">*</span></label>
+      <input
+        id="qf-email"
+        name="email"
+        type="email"
+        inputmode="email"
+        class:list={["mt-2", field]}
+        autocomplete="email"
+        required
+        aria-required="true"
+        aria-describedby="qf-email-error"
+        data-error="Please enter a valid email address."
+      />
+      <p id="qf-email-error" class={error} aria-live="polite"></p>
+    </div>
+
+    <div>
+      <label for="qf-service" class={label}>Service needed</label>
+      <div class="relative mt-2">
+        <select id="qf-service" name="service" class:list={["appearance-none pr-11", field]}>
+          <option value="">Choose a service</option>
+          {quoteForm.serviceOptions.map((option) => <option value={option}>{option}</option>)}
+        </select>
+        <Icon name="chevron-down" class="pointer-events-none absolute right-4 top-1/2 size-5 -translate-y-1/2 text-slate" />
+      </div>
+    </div>
+
+    <div>
+      <label for="qf-postcode" class={label}>Property postcode or area</label>
+      <input
+        id="qf-postcode"
+        name="postcode"
+        type="text"
+        class:list={["mt-2", field]}
+        autocomplete="postal-code"
+        placeholder="e.g. SL4 or Windsor"
+      />
+    </div>
+
+    <div class="sm:col-span-2">
+      <label for="qf-message" class={label}>Brief description of the job</label>
+      <textarea
+        id="qf-message"
+        name="message"
+        rows="5"
+        class:list={["mt-2 min-h-[140px] resize-y", field]}
+        placeholder="What needs clearing, roughly how much, and where it is (garden, loft, third floor…)"
+      ></textarea>
+    </div>
+
+    <div class="sm:col-span-2">
+      <label for="qf-photos" class={label}>Photos <span class="font-normal text-slate">(optional)</span></label>
+      <input
+        id="qf-photos"
+        name="attachment"
+        type="file"
+        accept="image/*"
+        multiple
+        class:list={[
+          "mt-2 cursor-pointer file:mr-4 file:min-h-[40px] file:cursor-pointer file:rounded-sm file:border-0 file:bg-green-deep file:px-4 file:font-semibold file:text-white hover:file:bg-green-mid",
+          field,
+        ]}
+        aria-describedby="qf-photos-help"
+      />
+      <p id="qf-photos-help" class={help}>A couple of photos of the items or the space help us quote accurately.</p>
+    </div>
+  </div>
+
+  <p id="qf-summary" class="mt-6 hidden rounded-sm border border-warning/40 bg-warning/5 px-4 py-3 text-small font-semibold text-warning" role="alert"></p>
+
+  <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <button
+      type="submit"
+      class="group inline-flex min-h-[56px] items-center justify-center gap-2 rounded-sm bg-green-deep px-8 font-body text-[1.0625rem] font-semibold leading-none text-white transition-colors duration-200 hover:bg-green-mid active:bg-green-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-deep disabled:cursor-not-allowed disabled:opacity-60"
+      data-submit
+    >
+      <span data-submit-label>{quoteForm.submitLabel}</span>
+      <Icon name="arrow-right" class="size-[18px] transition-transform duration-200 group-hover:translate-x-[3px]" />
+    </button>
+    <p class="text-small text-slate max-w-[36ch]">
+      Free, no-obligation quote. We only use your details to reply about this job.
+    </p>
+  </div>
+</form>
+
+<script>
+  const form = document.getElementById("quote-form") as HTMLFormElement | null;
+  if (form) {
+    const fields = Array.from(
+      form.querySelectorAll<HTMLInputElement>("input[required], input[pattern]"),
+    );
+    const summary = form.querySelector<HTMLElement>("#qf-summary");
+    const button = form.querySelector<HTMLButtonElement>("[data-submit]");
+    const buttonLabel = form.querySelector<HTMLElement>("[data-submit-label]");
+
+    const errorFor = (input: HTMLInputElement) =>
+      document.getElementById(`${input.id}-error`);
+
+    const show = (input: HTMLInputElement, valid: boolean) => {
+      const el = errorFor(input);
+      input.setAttribute("aria-invalid", valid ? "false" : "true");
+      if (el) {
+        el.textContent = valid ? "" : input.dataset.error ?? "Please check this field.";
+        el.classList.toggle("hidden", valid);
+      }
+    };
+
+    fields.forEach((input) => {
+      input.addEventListener("blur", () => {
+        if (input.value.trim() !== "" || input.required) show(input, input.checkValidity());
+      });
+      input.addEventListener("input", () => {
+        if (input.getAttribute("aria-invalid") === "true" && input.checkValidity()) show(input, true);
+      });
+    });
+
+    form.addEventListener("submit", (event) => {
+      const invalid = fields.filter((input) => {
+        const ok = input.checkValidity();
+        show(input, ok);
+        return !ok;
+      });
+      if (invalid.length > 0) {
+        event.preventDefault();
+        if (summary) {
+          summary.textContent =
+            invalid.length === 1
+              ? "One field needs your attention before we can send this."
+              : `${invalid.length} fields need your attention before we can send this.`;
+          summary.classList.remove("hidden");
+        }
+        invalid[0].focus();
+        return;
+      }
+      summary?.classList.add("hidden");
+      if (button && buttonLabel) {
+        button.disabled = true;
+        button.setAttribute("aria-busy", "true");
+        buttonLabel.textContent = "Sending…";
+      }
+    });
+  }
+</script>

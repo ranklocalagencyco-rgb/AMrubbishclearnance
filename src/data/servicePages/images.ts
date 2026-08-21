@@ -36,7 +36,7 @@ import householdItems from "../../assets/images/am-rubbish-clearance-household-i
 
 /* AI atmosphere images */
 import officeWorkersAi from "../../assets/images/service-office-clearance-ai.jpg";
-import loadingWorkersAi from "../../assets/images/why-choose-workers-ai.jpg";
+import loadingWorkersAi from "../../assets/images/why-choose-workers.jpg";
 import houseWorkerAi from "../../assets/images/am-rubbish-clearance-house-clearance-worker-furniture-ai.jpg";
 import gardenWorkersAi from "../../assets/images/am-rubbish-clearance-garden-clearance-workers-ai.jpg";
 import tenancyWorkerAi from "../../assets/images/am-rubbish-clearance-end-of-tenancy-worker-chair-ai.jpg";

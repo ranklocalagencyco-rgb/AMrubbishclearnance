@@ -49,7 +49,7 @@ export const footerNav: {
   allAreas: areas.map((a) => ({ label: a.name, href: a.path })),
   legal: [
     { label: "Terms", href: "/terms" },
-    { label: "Privacy policy", href: "/privacy-policy" },
+    { label: "Privacy policy", href: "/privacy" },
     { label: "Cookies policy", href: "/cookies" },
   ],
 };

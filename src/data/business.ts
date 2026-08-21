@@ -42,6 +42,8 @@ export const business = {
   /** Village the business operates from - for prose only ("based in Datchet"). */
   baseArea: "Datchet",
   companyNumber: "13539753",
+  /** Public Companies House record for the number above. */
+  companiesHouseUrl: "https://find-and-update.company-information.service.gov.uk/company/13539753",
   wasteCarrierRegistration: "CBDU435706",
   wasteCarrierType: "Carrier, Dealer - Upper Tier",
   /**

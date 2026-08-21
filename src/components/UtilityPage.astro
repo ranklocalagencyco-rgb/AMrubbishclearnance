@@ -1,0 +1,57 @@
+---
+/**
+ * UtilityPage — minimal shell for the noindex pages (/thank-you, /terms, /privacy, /cookies).
+ *
+ *  - Wraps BaseLayout with noindex, NO schema and NO sticky action bar (these pages are not
+ *    conversion pages; the thank-you page would only loop back to /contact).
+ *  - No hero, no TrustBand, no ClosingCta: breadcrumbs → H1 → [lead] → slot → "Back to the
+ *    homepage" link. The TopBar, Header and Footer still give the site chrome and contact
+ *    details, so nothing is typed here.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "./Section.astro";
+import Breadcrumbs from "./service/Breadcrumbs.astro";
+import Icon from "./Icon.astro";
+import { business, absoluteUrl } from "../data/business";
+
+export interface Props {
+  path: string;
+  /** Visible H1 and breadcrumb label. */
+  heading: string;
+  /** <title> without the site name suffix — defaults to the heading. */
+  title?: string;
+  description: string;
+  lead?: string;
+}
+const { path, heading, title = heading, description, lead } = Astro.props;
+const crumbs = [
+  { name: "Home", url: "/" },
+  { name: heading, url: path },
+];
+---
+
+<BaseLayout
+  title={`${title} | ${business.name}`}
+  description={description}
+  canonical={absoluteUrl(path)}
+  noindex
+  actionBar={false}
+>
+  <Section bg="white" width="standard" aria-labelledby="utility-heading">
+    <Breadcrumbs items={crumbs} class="mb-8" />
+    <div class="max-w-[68ch]">
+      <h1 id="utility-heading" class="text-h1">{heading}</h1>
+      {lead && <p class="mt-6 text-lead text-slate">{lead}</p>}
+      <div class="mt-8 space-y-5 text-[1.0625rem] leading-relaxed text-ink">
+        <slot />
+      </div>
+      <a
+        href="/"
+        class="mt-10 inline-flex min-h-[44px] items-center gap-2 font-semibold text-green-deep underline-offset-[0.2em] decoration-[1.5px] hover:underline hover:text-green-mid rounded-sm"
+      >
+        <Icon name="chevron-left" class="size-4" />
+        Back to the homepage
+      </a>
+    </div>
+  </Section>
+</BaseLayout>

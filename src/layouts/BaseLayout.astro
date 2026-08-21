@@ -9,7 +9,8 @@
  *  - ogImage?     absolute OG image URL (defaults to business.defaultOgImage)
  *  - noindex?     adds <meta name="robots" content="noindex, nofollow"> (default false)
  *  - schema?      JSON-LD object (normally a @graph from src/utils/schema.ts)
- *  - actionBar?   show the mobile sticky Call / Quote bar (default true; off on /contact)
+ *  - actionBar?   show the mobile sticky Call / Quote bar (default true; off on noindex pages)
+ *  - actionBarQuoteHref?  destination of the bar's quote column (/contact passes "#quote-form")
  *
  * Slots:
  *  - default      page content
@@ -30,6 +31,7 @@ export interface Props {
   noindex?: boolean;
   schema?: Record<string, unknown>;
   actionBar?: boolean;
+  actionBarQuoteHref?: string;
 }
 
 const {
@@ -40,6 +42,7 @@ const {
   noindex = false,
   schema,
   actionBar = true,
+  actionBarQuoteHref,
 } = Astro.props;
 
 // Enforce the no-trailing-slash convention defensively.
@@ -118,7 +121,7 @@ const jsonLd = schema ? JSON.stringify(schema).replace(/</g, "\u003c") : null;
 
     <Footer />
 
-    {actionBar && <MobileActionBar />}
+    {actionBar && <MobileActionBar quoteHref={actionBarQuoteHref} />}
 
     <script>
       import { initAnimations } from "../scripts/animations";

@@ -1,0 +1,51 @@
+---
+/**
+ * AreaGrid — compact list of every service area (links to /service-areas/{slug}) plus a
+ * "View all areas" link to the hub. Used on /about and /contact. Names and counties come
+ * from areas.ts; no towns are invented here.
+ *
+ *  - 2 / 3 columns, 44px+ rows, Deep Green arrow on hover (matches AreaLinks on service pages).
+ *  - tone "light" (default) for white/off-white sections.
+ */
+import Icon from "./Icon.astro";
+import { areas } from "../data/areas";
+
+export interface Props {
+  ariaLabel?: string;
+  /** Show the county under each town (default true). */
+  showCounty?: boolean;
+  class?: string;
+}
+const { ariaLabel = "Service areas", showCounty = true, class: className = "" } = Astro.props;
+---
+
+<nav class:list={[className]} aria-label={ariaLabel} data-animate="fade-up" data-delay="0.1">
+  <ul class="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3 border-t border-border">
+    {
+      areas.map((area) => (
+        <li class="border-b border-border min-w-0">
+          <a
+            href={area.path}
+            class="group flex items-center justify-between gap-4 py-3.5 min-h-[56px] rounded-sm text-ink hover:text-green-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-deep"
+          >
+            <span class="min-w-0">
+              <span class="block font-display font-semibold text-[1.05rem] leading-snug">{area.name}</span>
+              {showCounty && <span class="block text-small text-slate">{area.county}</span>}
+            </span>
+            <Icon
+              name="arrow-right"
+              class="size-5 shrink-0 text-green-deep transition-transform duration-200 group-hover:translate-x-[3px]"
+            />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <a
+    href="/service-areas"
+    class="mt-6 inline-flex min-h-[44px] items-center gap-2 font-semibold text-green-deep underline-offset-[0.2em] decoration-[1.5px] hover:underline hover:text-green-mid rounded-sm"
+  >
+    View all areas
+    <Icon name="arrow-right" class="size-4" />
+  </a>
+</nav>

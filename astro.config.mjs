@@ -14,7 +14,7 @@ export default defineConfig({
     sitemap({
       // Noindex utility pages are excluded from the sitemap.
       filter: (page) =>
-        !["/thank-you", "/terms", "/privacy-policy", "/cookies"].some(
+        !["/thank-you", "/terms", "/privacy", "/cookies"].some(
           (path) => page === `https://amrubbishclearance.co.uk${path}`,
         ),
     }),

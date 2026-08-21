@@ -26,6 +26,8 @@ export interface Props {
   noArrow?: boolean;
   /** Leading icon. "phone" replaces the trailing arrow (use for tel: links on any variant). */
   icon?: "phone";
+  /** Opens in a new tab with rel="noopener" (add an sr-only "(opens in a new tab)" in the slot). */
+  external?: boolean;
 }
 
 const {
@@ -36,6 +38,7 @@ const {
   ariaLabel,
   noArrow = false,
   icon,
+  external = false,
 } = Astro.props;
 
 const isPhone = variant === "phone" || icon === "phone";
@@ -64,7 +67,7 @@ const variants: Record<NonNullable<Props["variant"]>, string> = {
 const classes = `${base} ${variants[variant]} ${className}`.trim();
 ---
 
-<a href={href} class={classes} aria-label={ariaLabel}>
+<a href={href} class={classes} aria-label={ariaLabel} target={external ? "_blank" : undefined} rel={external ? "noopener" : undefined}>
   {
     isPhone && (
       <svg

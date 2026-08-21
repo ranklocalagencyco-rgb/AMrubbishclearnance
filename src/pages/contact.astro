@@ -1,26 +1,155 @@
 ---
 /**
- * Contact — CSV: "Contact AM Rubbish Clearance"
- * Schema: ContactPage + BreadcrumbList.
- * Form: formsubmit.co → redirects to /thank-you (wired in the contact build).
+ * Contact — /contact  (CSV: "Contact AM Rubbish Clearance", transactional)
+ * Funnel endpoint: phone, WhatsApp and the quote form are the first things on the page.
+ *
+ * Built from the page kit: PageHero (accent = call, outline = jump to the form, WhatsApp +
+ * trust line in the `after` slot) → TrustBand re-used as the load-price summary → quote form
+ * beside the BusinessDetails card (white) → areas list with map slot (off-white) → quick links
+ * (white). No ClosingCta: every CTA on the site already points here, so a closing "get a
+ * quote" block would loop back to this page.
+ *
+ * Mobile sticky bar stays on, with its quote column anchored to #quote-form.
+ * Schema: ContactPage (about → #business by @id) + BreadcrumbList.
+ * Copy + form config live in src/data/contactPage.ts; NAP in business.ts; prices in pricing.ts.
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Section from "../components/Section.astro";
+import PageHero from "../components/PageHero.astro";
+import TrustBand from "../components/TrustBand.astro";
+import QuoteForm from "../components/QuoteForm.astro";
+import BusinessDetails from "../components/BusinessDetails.astro";
+import AreaGrid from "../components/AreaGrid.astro";
+import WhatsAppLink from "../components/WhatsAppLink.astro";
+import Icon from "../components/Icon.astro";
 import { business, absoluteUrl } from "../data/business";
 import { contactPageSchema } from "../utils/schema";
+import {
+  contactMeta,
+  contactHero,
+  contactPricing,
+  quoteForm,
+  contactDetails,
+  contactAreas,
+  contactQuickLinks,
+} from "../data/contactPage";
 
-const title = `Contact ${business.name}`;
-const description = "[PLACEHOLDER] Meta description for the contact page — to be written.";
-const canonical = absoluteUrl("/contact");
-const schema = contactPageSchema(description);
+const path = "/contact";
+const canonical = absoluteUrl(path);
+const schema = contactPageSchema(contactMeta.description);
+const crumbs = [
+  { name: "Home", url: "/" },
+  { name: "Contact", url: path },
+];
 ---
 
-<BaseLayout title={title} description={description} canonical={canonical} schema={schema}>
+<BaseLayout
+  title={contactMeta.title}
+  description={contactMeta.description}
+  canonical={canonical}
+  schema={schema}
+  actionBarQuoteHref={`#${quoteForm.id}`}
+>
+  <!-- 1. Hero — phone first, form second, WhatsApp third -->
+  <PageHero
+    id="contact-heading"
+    size="h1"
+    crumbs={crumbs}
+    eyebrow={contactHero.eyebrow}
+    heading={contactHero.heading}
+    tagline={contactHero.tagline}
+    lead={contactHero.lead}
+    image={contactHero.image}
+    primaryCta={{ label: `Call ${business.phone}`, href: business.phoneTel, icon: "phone", ariaLabel: `Call ${business.phone}` }}
+    secondaryCta={{ label: "Request a quote online", href: `#${quoteForm.id}` }}
+  >
+    <Fragment slot="after">
+      <WhatsAppLink class="mt-5" data-animate="fade-up" data-delay="0.25" />
+      <ul
+        class="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 text-small text-white/80"
+        aria-label="Licence, insurance and quotations"
+        data-animate="fade-up"
+        data-delay="0.3"
+      >
+        {
+          contactHero.trustLine.map((item, i) => (
+            <>
+              {i > 0 && (
+                <li aria-hidden="true" class="text-white/40">
+                  ·
+                </li>
+              )}
+              <li class="inline-flex items-center gap-1.5">
+                {i === 0 && <Icon name="shield-check" class="size-4 text-green-lime" />}
+                <span>
+                  {item}
+                  {i === 0 && (
+                    <>
+                      {" "}
+                      <span class="tnum font-semibold text-white">{business.wasteCarrierRegistration}</span>
+                    </>
+                  )}
+                </span>
+              </li>
+            </>
+          ))
+        }
+      </ul>
+    </Fragment>
+  </PageHero>
 
-  <Section>
-    <p class="text-eyebrow text-green-deep mb-4">Page stub</p>
-    <h1 class="text-h1">Contact AM Rubbish Clearance</h1>
-    <!-- CONTENT: contact page — quote form (formsubmit.co), phone, opening hours, address, coverage note -->
+  <!-- 1b. Pricing summary -->
+  <TrustBand items={contactPricing.items} ariaLabel={contactPricing.ariaLabel} note={contactPricing.note} />
+
+  <!-- 2. Quote form + 3. Business details -->
+  <Section bg="white" width="wide" aria-labelledby="quote-heading">
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-x-12 lg:items-start">
+      <div class="lg:col-span-7 min-w-0">
+        <p class="text-eyebrow text-green-deep mb-4" data-animate="fade-up">Free quote</p>
+        <h2 id="quote-heading" class="text-h2 max-w-[16ch]" data-animate="heading">{quoteForm.heading}</h2>
+        <QuoteForm class="mt-8" />
+      </div>
+      <div class="lg:col-span-5 lg:col-start-8 min-w-0">
+        <BusinessDetails heading={contactDetails.heading} intro={contactDetails.intro} />
+      </div>
+    </div>
   </Section>
 
+  <!-- 4. Service area (map slot) -->
+  <Section bg="off-white" width="wide" aria-labelledby="coverage-heading">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-x-12 lg:items-start">
+      <div class="lg:col-span-4">
+        <p class="text-eyebrow text-green-deep mb-4" data-animate="fade-up">Coverage</p>
+        <h2 id="coverage-heading" class="text-h2 max-w-[16ch]" data-animate="heading">{contactAreas.heading}</h2>
+        <p class="mt-6 text-[1.0625rem] leading-relaxed text-slate max-w-[40ch]" data-animate="fade-up">{contactAreas.intro}</p>
+        <!-- Map embed or static map image here (client to supply; no Google Maps embed without the client's API key) -->
+      </div>
+      <AreaGrid class="lg:col-span-8 lg:col-start-5" ariaLabel="Towns we collect from" />
+    </div>
+  </Section>
+
+  <!-- 5. Quick links -->
+  <Section bg="white" width="wide" padding="tight" aria-label="Helpful links">
+    <ul class="grid gap-6 md:grid-cols-2 py-4" data-stagger>
+      {
+        contactQuickLinks.map((link) => (
+          <li class="min-w-0">
+            <a
+              href={link.href}
+              class="group flex h-full items-start justify-between gap-5 rounded-md border border-border bg-off-white p-6 sm:p-7 hover:border-green-deep transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-deep"
+            >
+              <span class="min-w-0">
+                <span class="block font-display font-semibold text-[1.15rem] leading-snug text-ink group-hover:text-green-deep">{link.question}</span>
+                <span class="mt-2 block text-[0.95rem] leading-relaxed text-slate">{link.answer}</span>
+                <span class="mt-4 inline-flex min-h-[24px] items-center gap-2 font-semibold text-green-deep">
+                  {link.label}
+                  <Icon name="arrow-right" class="size-4 transition-transform duration-200 group-hover:translate-x-[3px]" />
+                </span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
 </BaseLayout>
