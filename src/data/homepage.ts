@@ -2,37 +2,47 @@
  * Homepage content — the single place to edit copy, images and ordering for the
  * homepage sections. Components under src/components/home/ are presentation only.
  *
+ * Section order (matches the approved Homepage.png mockup):
+ *   Hero → Trust strip → Services → Before & after → Why choose → Reviews → Final CTA
+ *
  * CONTENT RULES (from the brief):
  *  - Only verified business facts are used: licensed waste carrier (CBDU435706), fully
  *    insured, domestic + commercial, free quotes, open 7 days, ULEZ / Euro 6 vehicles,
  *    ~30-mile coverage from Windsor, sensitive bereavement clearances.
- *  - No invented reviews, statistics, awards, guarantees or same-day promises.
+ *  - No invented reviews, statistics, awards, guarantees, recycling percentages or
+ *    same-day promises. Where the mockup showed one of those ("Same Day Service",
+ *    "we recycle 90%", "Rated Excellent on Trustpilot") it has been replaced with an
+ *    allowed fact or left for real data (reviews.ts).
  *  - NAP (phone, address, hours) is never typed here — components read it from business.ts.
  *
  * IMAGE RULES:
- *  - The hero uses an AI-generated SUPPORTING image (hero-team-vehicle-ai.jpg, from the
- *    client-approved AI library). It is atmosphere, not proof: it carries no caption and
- *    must never be described as a real job, location or customer.
- *  - Every other image below is a genuine client photograph (see the manifest in the
- *    image delivery folder). Proof sections (feature image, before/after) must stay real.
- *  - hero-branded-van.jpg (real photo) is kept for reuse; it is cropped below the cab
- *    window on purpose: the original shows a child and an adult through the glass.
- *    Never use the uncropped original on the site.
- *  - Swap an image by replacing the file in src/assets/images/ (same name) or by changing
- *    the import below. Keep alt text factual.
+ *  - *-ai.jpg files are AI-generated SUPPORTING images from the client-approved AI
+ *    library. They are atmosphere, not proof: no captions, and never described as a
+ *    real job, location or customer.
+ *  - Every other image is a genuine client photograph (see the manifest in the image
+ *    delivery folder). Proof sections (before/after, reviews) must stay real.
+ *  - hero-branded-van.jpg (real photo) is cropped below the cab window on purpose: the
+ *    original shows a child and an adult through the glass. Never use the uncropped
+ *    original on the site.
+ *  - Swap an image by replacing the file in src/assets/images/ (same name) or by
+ *    changing the import below. Keep alt text factual.
  */
 import type { ImageMetadata } from "astro";
-import { getService } from "./services";
-import { areas, type Area, type County } from "./areas";
+import type { IconName } from "../components/icons";
 
 import heroTeamVehicle from "../assets/images/hero-team-vehicle-ai.jpg";
-import serviceHouse from "../assets/images/service-house-clearance.jpg";
+import serviceHouse from "../assets/images/service-house-sofa.jpg";
 import serviceGarden from "../assets/images/service-garden-clearance.jpg";
-import serviceOffice from "../assets/images/service-office-clearance.jpg";
+import serviceOffice from "../assets/images/service-office-clearance-ai.jpg";
+import serviceCommercial from "../assets/images/service-commercial-clearance.jpg";
 import serviceWaitLoad from "../assets/images/service-wait-and-load.jpg";
-import featureLoadedVehicle from "../assets/images/feature-loaded-vehicle.jpg";
+import serviceEndOfTenancy from "../assets/images/service-end-of-tenancy.jpg";
+import serviceProperty from "../assets/images/service-property-clearance.jpg";
+import serviceFlat from "../assets/images/service-house-clearance.jpg";
 import beforeGarage from "../assets/images/before-garage-clearance.jpg";
 import afterGarage from "../assets/images/after-garage-clearance.jpg";
+import whyChooseWorkers from "../assets/images/why-choose-workers-ai.jpg";
+import brandedVan from "../assets/images/hero-branded-van.jpg";
 
 export interface HomeImage {
   src: ImageMetadata;
@@ -43,157 +53,153 @@ export interface HomeImage {
 /* 1. Hero                                                             */
 /* ------------------------------------------------------------------ */
 export const hero = {
-  /** Keyword line — rendered inside the <h1> as a small first line. */
-  kicker: "Waste removal service in Windsor, Berkshire",
-  /** Each entry is one masked line of the headline. */
-  headline: ["Clear space.", "Less stress."],
-  lead: "Licensed, fully insured rubbish clearance for homes and businesses across Windsor, Berkshire and the surrounding area. We do the lifting, the loading and the responsible disposal — you get the space back.",
+  /** Keyword line above the headline. */
+  eyebrow: "Waste removal service in Windsor, Berkshire",
+  headline: "Rubbish Clearance Made Easy.",
+  /** Lime tagline under the headline. */
+  tagline: "Fast. Reliable. Responsible.",
+  lead: "Professional, licensed rubbish clearance and waste removal for homes and businesses across Windsor, Berkshire and the surrounding areas. Free quotes, open seven days a week.",
+  secondaryCta: { label: "Our Services", href: "/services" },
+  /** AI supporting image — background only, no caption. */
   image: {
     src: heroTeamVehicle,
     alt: "Two clearance workers loading household items into an AM Rubbish Clearance vehicle outside a British home.",
   } satisfies HomeImage,
-  /** Optional label shown bottom-left of the image. Leave empty for AI supporting imagery. */
-  imageCaption: "",
-  /** Trust markers under the CTAs. `detail` values that are NAP come from business.ts in the component. */
-  trust: [
-    { label: "Licensed waste carrier", detailKey: "wasteCarrierRegistration" },
-    { label: "Fully insured", detail: "Domestic & commercial" },
-    { label: "Open seven days", detailKey: "hours" },
-  ] as const,
 };
 
 /* ------------------------------------------------------------------ */
-/* 2. Brand statement                                                  */
+/* 2. Trust strip (green band under the hero)                           */
 /* ------------------------------------------------------------------ */
-export const brandStatement = {
-  eyebrow: "No skip. No permit. No hassle.",
-  lines: ["Rubbish gone.", "Property clear.", "Job done properly."],
-  body: "No skip sitting on the drive, no permit to arrange and no week of waiting. A licensed team turns up, loads everything by hand and leaves the space clear — whether that is a single room or an entire property.",
-  meta: ["Licensed waste carrier", "Fully insured", "Windsor and around 30 miles"],
-};
-
-/* ------------------------------------------------------------------ */
-/* 3. Services showcase                                                */
-/* ------------------------------------------------------------------ */
-export interface ShowcaseService {
-  slug: string;
-  /** Display title (may differ from the service page title). */
+export interface TrustItem {
+  icon: IconName;
   title: string;
-  blurb: string;
-  image: HomeImage;
-  /** Landscape panels crop the portrait photo; used to vary the rhythm. */
-  aspect: "portrait" | "landscape";
-  /** Optional related service link shown under the main link. */
-  also?: { label: string; slug: string };
+  /** Plain text, or a key the component resolves from business.ts. */
+  body?: string;
+  bodyKey?: "wasteCarrier" | "hours";
 }
 
-export const servicesShowcase = {
-  eyebrow: "What we clear",
-  heading: "Every kind of clearance, handled properly.",
-  intro: "From a single room to a full house, office or site. These are the jobs we are asked for most — and there is a page for each of the others too.",
-  items: [
+export const trustStrip: TrustItem[] = [
+  { icon: "shield-check", title: "Licensed & Insured", bodyKey: "wasteCarrier" },
+  { icon: "clock", title: "Open 7 Days a Week", bodyKey: "hours" },
+  { icon: "leaf", title: "ULEZ-Compliant Fleet", body: "Euro 6 vehicles on every job" },
+  { icon: "clipboard-check", title: "Free Quotations", body: "No-obligation quotes, no hidden costs" },
+];
+
+/* ------------------------------------------------------------------ */
+/* 3. Services                                                         */
+/* ------------------------------------------------------------------ */
+export interface ServiceCard {
+  /** Service slug — the card links to getService(slug).path. */
+  slug: string;
+  title: string;
+  blurb: string;
+  icon: IconName;
+  image: HomeImage;
+}
+
+export const servicesSection = {
+  eyebrow: "Our Services",
+  heading: "Complete Clearance Solutions",
+  intro: "From single items to full property clearances, we handle it all. Our team does the heavy lifting, the loading and the responsible disposal, so you don't have to.",
+  cta: { label: "View All Services", href: "/services" },
+  cards: [
     {
       slug: "house-clearance",
       title: "House Clearance",
-      blurb: "Full and part house clearances for homeowners, families and executors — including sensitive probate and bereavement clearances, handled at your pace. Furniture, appliances, contents and everything in between.",
+      blurb: "Full or part house clearances, including sensitive probate and bereavement clearances handled at your pace.",
+      icon: "house",
       image: {
         src: serviceHouse,
-        alt: "Room filled with books and shelving before a household clearance.",
+        alt: "Sofa and household furniture in a lounge ahead of a house clearance.",
       },
-      aspect: "portrait",
     },
     {
       slug: "garden-clearance",
       title: "Garden Clearance",
-      blurb: "Green waste, old fencing and timber, broken sheds and the debris left behind by garden projects. Cleared from wherever it sits and taken away, with the garden left usable again.",
+      blurb: "Green waste, old fencing, sheds, soil and general outdoor clutter cleared and taken away.",
+      icon: "shovel",
       image: {
         src: serviceGarden,
         alt: "Cleared rear garden area beside a brick residential property.",
       },
-      aspect: "landscape",
     },
     {
       slug: "office-clearance",
-      title: "Office & Commercial Clearance",
-      blurb: "Desks, chairs, storage and fit-out waste cleared from offices, shops and commercial units — seven days a week, from 6am, so the work fits around the business.",
+      title: "Office Clearance",
+      blurb: "Desks, chairs, storage and fit-out waste cleared from offices and workplaces, seven days a week.",
+      icon: "briefcase",
       image: {
         src: serviceOffice,
-        alt: "Bagged and mixed waste collected outside a commercial property for clearance.",
+        alt: "Clearance workers removing office furniture and boxed equipment from a UK office.",
       },
-      aspect: "landscape",
-      also: { label: "Commercial clearance", slug: "commercial-clearance" },
+    },
+    {
+      slug: "commercial-clearance",
+      title: "Commercial Clearance",
+      blurb: "Retail, industrial and commercial waste clearance for businesses and premises of all sizes.",
+      icon: "building-2",
+      image: {
+        src: serviceCommercial,
+        alt: "Bulk bags of commercial waste collected for clearance.",
+      },
     },
     {
       slug: "wait-and-load",
       title: "Wait & Load",
-      blurb: "The skip-hire alternative. We arrive, you point, we load — no permit to apply for, no skip blocking the drive, and nothing left on the road when we go.",
+      blurb: "The skip-hire alternative: we arrive, you point, we load. No permit, no skip on the drive.",
+      icon: "truck",
       image: {
         src: serviceWaitLoad,
         alt: "Clearance vehicle loaded with cardboard and bulky waste for removal.",
       },
-      aspect: "portrait",
     },
-  ] satisfies ShowcaseService[],
-  /** The remaining services, listed as text links under the showcase. */
-  more: ["end-of-tenancy-clearance", "property-clearance", "flat-clearance", "commercial-clearance"]
-    .map((slug) => getService(slug))
-    .filter((s): s is NonNullable<typeof s> => Boolean(s)),
+    {
+      slug: "end-of-tenancy-clearance",
+      title: "End of Tenancy Clearance",
+      blurb: "For tenants, landlords and letting agents: properties cleared and ready for the next let.",
+      icon: "key",
+      image: {
+        src: serviceEndOfTenancy,
+        alt: "Empty, cleared room in a rental property after an end-of-tenancy clearance.",
+      },
+    },
+    {
+      slug: "property-clearance",
+      title: "Property Clearance",
+      blurb: "Whole properties, garages, outbuildings and probate clearances, cleared completely.",
+      icon: "building",
+      image: {
+        src: serviceProperty,
+        alt: "Room full of furniture and boxes before a property clearance.",
+      },
+    },
+    {
+      slug: "flat-clearance",
+      title: "Flat Clearance",
+      blurb: "Flats and apartments cleared with care, including upper floors, stairs and shared access.",
+      icon: "door-open",
+      image: {
+        src: serviceFlat,
+        alt: "Room filled with books and shelving before a flat clearance.",
+      },
+    },
+  ] satisfies ServiceCard[],
 };
 
 /* ------------------------------------------------------------------ */
-/* 4. Trust / credibility                                              */
-/* ------------------------------------------------------------------ */
-export interface ProofPoint {
-  title: string;
-  /** Plain text, or a key that the component resolves from business.ts. */
-  body?: string;
-  bodyKey?: "wasteCarrier" | "hours" | "companyNumber";
-}
-
-export const trust = {
-  eyebrow: "Why AM Rubbish Clearance",
-  heading: "Built on doing it properly.",
-  body: "Clearance work means letting people into your home or premises. We keep that simple: a registered company, the right licence, the right insurance and a clear price before we start.",
-  link: { label: "About the company", href: "/about" },
-  points: [
-    { title: "Licensed waste carrier", bodyKey: "wasteCarrier" },
-    { title: "Fully insured", body: "Insured for clearance work in homes and on commercial premises." },
-    { title: "Domestic and commercial", body: "Houses, flats, gardens, offices, shops and units — one team for all of it." },
-    { title: "Open seven days", bodyKey: "hours" },
-    { title: "Free quotations", body: "A clear, no-obligation quote before any work starts." },
-    { title: "Responsible disposal", body: "Waste goes through licensed facilities, recycled or reused wherever possible." },
-    { title: "ULEZ-compliant vehicles", body: "Euro 6, ULEZ-compliant vehicles on every job." },
-    { title: "Registered limited company", bodyKey: "companyNumber" },
-  ] satisfies ProofPoint[],
-};
-
-/* ------------------------------------------------------------------ */
-/* 5. Feature image                                                    */
-/* ------------------------------------------------------------------ */
-export const feature = {
-  eyebrow: "On site",
-  heading: "Loaded by hand. Gone in one visit.",
-  caption: "A full load from one of our own clearances.",
-  image: {
-    src: featureLoadedVehicle,
-    alt: "Clearance vehicle fully loaded with bulky household waste ready for removal.",
-  } satisfies HomeImage,
-};
-
-/* ------------------------------------------------------------------ */
-/* 6. Before & after                                                   */
+/* 4. Before & after                                                   */
 /* ------------------------------------------------------------------ */
 export interface BeforeAfterPair {
   title: string;
-  caption: string;
   before: HomeImage;
   after: HomeImage;
 }
 
 export const beforeAfter = {
-  eyebrow: "See the difference",
-  heading: "From packed to clear.",
-  intro: "Real photographs from our own clearances — not stock imagery. More pairs will be added as customers agree to share them.",
+  eyebrow: "Before & After",
+  heading: "See the Difference",
+  intro: "Real photographs from our own clearances, not stock imagery. More pairs will be added as customers agree to share them.",
+  cta: { label: "Get a Free Quote", href: "/contact" },
   /**
    * Both photographs show the same white-painted brick outbuilding (matching pier,
    * roof joists and plinth). CONFIRM WITH CLIENT that they are from the same job
@@ -202,7 +208,6 @@ export const beforeAfter = {
   pairs: [
     {
       title: "Garage clearance",
-      caption: "A packed outbuilding emptied and cleared, ready to use again.",
       before: {
         src: beforeGarage,
         alt: "Garage or outbuilding filled with stored items before a clearance.",
@@ -216,101 +221,71 @@ export const beforeAfter = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 7. How it works                                                     */
+/* 5. Why choose us (dark band)                                        */
 /* ------------------------------------------------------------------ */
-export const process = {
-  eyebrow: "How it works",
-  heading: "Four steps. No skip, no permit, no fuss.",
-  steps: [
-    {
-      title: "Tell us about the job",
-      body: "Call or send a few details and photos — what needs clearing, where it is and when suits you.",
-    },
-    {
-      title: "Receive your quote",
-      body: "A free, no-obligation quote based on what you have told us, before any work starts.",
-    },
-    {
-      title: "We arrive and clear it",
-      body: "Our team arrives as arranged, loads everything by hand and leaves the space clear.",
-    },
-    {
-      title: "Waste is responsibly handled",
-      body: "Everything goes through licensed facilities, recycled or reused wherever possible.",
-    },
-  ],
-};
-
-/* ------------------------------------------------------------------ */
-/* 8. Customer types                                                   */
-/* ------------------------------------------------------------------ */
-export interface CustomerType {
+export interface WhyPoint {
+  icon: IconName;
   title: string;
   body: string;
-  /** Service slug the row links to. */
-  slug: string;
 }
 
-export const customers = {
-  eyebrow: "Who we help",
-  heading: "One team for every kind of clearance job.",
-  items: [
+export const whyChoose = {
+  headingStart: "Why Choose",
+  /** Rendered in lime on the dark band. */
+  headingBrand: "AM Rubbish Clearance",
+  headingEnd: "?",
+  points: [
     {
-      title: "Homeowners",
-      body: "Decluttering, downsizing, garage and loft clear-outs, renovation waste.",
-      slug: "house-clearance",
+      icon: "users",
+      title: "Experienced Team",
+      body: "Friendly, hard-working staff who load everything by hand and leave the space clear.",
     },
     {
-      title: "Landlords & letting agents",
-      body: "End-of-tenancy clearances that get a property ready to let again.",
-      slug: "end-of-tenancy-clearance",
+      icon: "package",
+      title: "All Types of Waste",
+      body: "Furniture, appliances, garden waste, office fit-out and general non-hazardous rubbish.",
     },
     {
-      title: "Executors & families",
-      body: "Probate and bereavement clearances, handled with care and at your pace.",
-      slug: "property-clearance",
+      icon: "building-2",
+      title: "Domestic & Commercial",
+      body: "Homes, flats, gardens, offices, shops and units, all handled by one licensed team.",
     },
     {
-      title: "Builders & trades",
-      body: "Rubble, off-cuts and site waste loaded while you wait.",
-      slug: "wait-and-load",
+      icon: "map-pin",
+      title: "Local & Reliable",
+      body: "Based in Datchet and covering Windsor, Berkshire and around 30 miles in every direction.",
     },
-    {
-      title: "Office managers",
-      body: "Desks, chairs and fit-out waste cleared around the working day.",
-      slug: "office-clearance",
-    },
-    {
-      title: "Local businesses",
-      body: "Shops, units and commercial premises cleared seven days a week.",
-      slug: "commercial-clearance",
-    },
-  ] satisfies CustomerType[],
+  ] satisfies WhyPoint[],
+  /** AI supporting image — no caption. */
+  image: {
+    src: whyChooseWorkers,
+    alt: "Two clearance workers loading bulky household items directly into an AM Rubbish Clearance vehicle.",
+  } satisfies HomeImage,
 };
 
 /* ------------------------------------------------------------------ */
-/* 9. Areas                                                            */
+/* 6. Reviews                                                          */
 /* ------------------------------------------------------------------ */
-export const areasSection = {
-  eyebrow: "Areas we cover",
-  heading: "Windsor, Berkshire and around 30 miles in every direction.",
-  intro: "Based in Datchet, minutes from Windsor, we cover towns and villages across Berkshire, Buckinghamshire and Surrey. Every area below has its own page with local detail.",
-  link: { label: "View all areas", href: "/service-areas" },
+export const reviewsSection = {
+  eyebrow: "Reviews",
+  heading: "What Our Customers Say",
+  /** Shown until src/data/reviews.ts has real entries. */
+  placeholderTitle: "Verified customer reviews will be published here.",
+  placeholderBody:
+    "We only publish reviews written by our customers, quoted as given and with their source shown.",
 };
 
-const countyOrder: County[] = ["Berkshire", "Buckinghamshire", "Surrey"];
-
-/** Areas grouped by county in a fixed order, alphabetical within each county. */
-export const areasByCounty: { county: County; areas: Area[] }[] = countyOrder.map((county) => ({
-  county,
-  areas: areas.filter((a) => a.county === county).sort((a, b) => a.name.localeCompare(b.name)),
-}));
-
 /* ------------------------------------------------------------------ */
-/* 10. Final CTA                                                       */
+/* 7. Final CTA                                                        */
 /* ------------------------------------------------------------------ */
 export const finalCta = {
-  heading: "Ready to get it cleared?",
-  body: "Tell us what needs to go and where it is, and we will come back with a free, no-obligation quote. If you would rather talk it through, call us — we are open seven days a week.",
-  points: ["Free quotes", "Open seven days", "Licensed and insured"],
+  heading: "Need Rubbish Cleared?",
+  /** Lime second line. */
+  subheading: "Get Your Free Quote Today",
+  body: "Call us or send a few details about the job and we will come back with a free, no-obligation quote. Open seven days a week.",
+  /** Real photograph of the branded van (cropped — see image rules above). */
+  image: {
+    src: brandedVan,
+    alt: "AM Rubbish Clearance branded van parked on a residential street.",
+  } satisfies HomeImage,
 };

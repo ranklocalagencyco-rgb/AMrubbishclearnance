@@ -1,138 +1,96 @@
 ---
 /**
- * ReviewsSection — renders verified reviews from src/data/reviews.ts.
+ * ReviewsSection — card grid of VERIFIED customer reviews (Homepage.png layout).
  *
- * With no reviews (the current state) it shows a quiet, honest placeholder panel.
- * With one review it shows a single large pull quote. With several it becomes a
- * minimal previous/next carousel (all quotes are in the DOM; JS only toggles `hidden`).
- * No star graphics, counts or aggregate ratings are shown unless present in the data.
+ * Data: src/data/reviews.ts. That array is empty by design until the client supplies
+ * real, attributable reviews; until then a single honest placeholder card is shown.
+ * There is deliberately NO aggregate rating badge ("Rated Excellent", "5.0") — the
+ * mockup's one would be an invented claim. Stars are drawn only when a review
+ * carries a rating from its source, and always with text for screen readers.
+ * Never hard-code a review here.
  */
 import Section from "../Section.astro";
+import Icon from "../Icon.astro";
 import { reviews, reviewsUrl } from "../../data/reviews";
+import { reviewsSection } from "../../data/homepage";
 
 const hasReviews = reviews.length > 0;
-const multiple = reviews.length > 1;
-const arrow = "M3 8h10M9 4l4 4-4 4";
+const shown = reviews.slice(0, 6);
 ---
 
-<Section bg="white" width="wide" aria-labelledby="reviews-heading">
-  <div class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-10 xl:gap-x-16">
-    <div class="lg:col-span-4">
-      <p class="text-eyebrow text-green-deep mb-5" data-animate="fade-up">Customer reviews</p>
-      <h2 id="reviews-heading" class="text-display-lg max-w-[10ch]" data-animate="heading">
-        What our customers say.
+<Section bg="off-white" width="wide" aria-labelledby="reviews-heading">
+  <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+    <div>
+      <p class="text-eyebrow text-green-deep mb-4" data-animate="fade-up">{reviewsSection.eyebrow}</p>
+      <h2 id="reviews-heading" class="text-h2 max-w-[14ch]" data-animate="heading">
+        {reviewsSection.heading}
       </h2>
-      {
-        reviewsUrl && (
-          <a
-            href={reviewsUrl}
-            rel="noopener"
-            target="_blank"
-            class="group mt-7 inline-flex items-center gap-2 min-h-[44px] font-semibold text-green-deep hover:text-green-mid underline-offset-[0.2em] decoration-[1.5px] hover:underline"
-            data-animate="fade-up"
-          >
-            Read all our reviews
-            <svg class="size-4 transition-transform duration-200 group-hover:translate-x-[3px]" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d={arrow} />
-            </svg>
-          </a>
-        )
-      }
     </div>
-
-    <div class="lg:col-span-8">
-      {
-        hasReviews ? (
-          <div class="border-t border-border pt-8 lg:pt-10" data-reviews data-animate="fade-up">
-            <ul class="list-none m-0 p-0" aria-live="polite">
-              {reviews.map((review, i) => (
-                <li hidden={i !== 0} data-review>
-                  <figure>
-                    <blockquote class="font-display font-medium text-[1.5rem] md:text-[1.85rem] lg:text-[2.15rem] leading-[1.2] tracking-tight text-ink max-w-[30ch]">
-                      “{review.quote}”
-                    </blockquote>
-                    <figcaption class="mt-8 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-small">
-                      <span class="font-semibold text-ink">{review.author}</span>
-                      {review.location && <span class="text-slate">{review.location}</span>}
-                      {review.service && (
-                        <span class="text-slate">
-                          <span aria-hidden="true">· </span>
-                          {review.service}
-                        </span>
-                      )}
-                      <span class="text-slate">
-                        <span aria-hidden="true">· </span>
-                        via {review.source}
-                      </span>
-                      {review.rating && (
-                        <span class="text-slate tnum">
-                          <span aria-hidden="true">· </span>
-                          {review.rating}/5
-                        </span>
-                      )}
-                    </figcaption>
-                  </figure>
-                </li>
-              ))}
-            </ul>
-
-            {multiple && (
-              <div class="mt-10 flex items-center gap-4">
-                <button
-                  type="button"
-                  class="inline-flex size-11 items-center justify-center rounded-pill border border-border text-ink hover:bg-off-white transition-colors"
-                  data-review-prev
-                  aria-label="Previous review"
-                >
-                  <svg class="size-4 rotate-180" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d={arrow} />
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  class="inline-flex size-11 items-center justify-center rounded-pill border border-border text-ink hover:bg-off-white transition-colors"
-                  data-review-next
-                  aria-label="Next review"
-                >
-                  <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d={arrow} />
-                  </svg>
-                </button>
-                <span class="text-small text-slate tnum" data-review-count>
-                  1 / {reviews.length}
-                </span>
-              </div>
-            )}
-          </div>
-        ) : (
-          <div class="border-t border-b border-border py-10 lg:py-14" data-animate="fade-up">
-            <p class="font-display font-medium text-[1.5rem] md:text-[1.85rem] leading-[1.2] tracking-tight text-ink/55 max-w-[24ch]">
-              Verified customer reviews will be published here.
-            </p>
-            <p class="mt-5 text-small text-slate font-normal max-w-[52ch]">
-              We only publish reviews written by our customers, quoted as given and with
-              their source shown.
-            </p>
-          </div>
-        )
-      }
-    </div>
+    {
+      reviewsUrl && (
+        <a
+          href={reviewsUrl}
+          rel="noopener"
+          target="_blank"
+          class="group inline-flex items-center gap-2 min-h-[44px] font-semibold text-green-deep hover:text-green-mid underline-offset-[0.2em] decoration-[1.5px] hover:underline rounded-sm self-start md:self-auto"
+          data-animate="fade-up"
+        >
+          Read all our reviews
+          <Icon name="arrow-right" class="size-4 transition-transform duration-200 group-hover:translate-x-[3px]" />
+        </a>
+      )
+    }
   </div>
-</Section>
 
-<script>
-  // Minimal previous/next toggle; only active when more than one review is rendered.
-  document.querySelectorAll<HTMLElement>("[data-reviews]").forEach((root) => {
-    const items = Array.from(root.querySelectorAll<HTMLElement>("[data-review]"));
-    const count = root.querySelector<HTMLElement>("[data-review-count]");
-    if (items.length < 2) return;
-    let index = 0;
-    const show = (next: number) => {
-      index = (next + items.length) % items.length;
-      items.forEach((el, i) => (el.hidden = i !== index));
-      if (count) count.textContent = `${index + 1} / ${items.length}`;
-    };
-    root.querySelector("[data-review-prev]")?.addEventListener("click", () => show(index - 1));
-    root.querySelector("[data-review-next]")?.addEventListener("click", () => show(index + 1));
-  });
-</script>
+  {
+    hasReviews ? (
+      <ul class="mt-10 lg:mt-12 grid gap-5 lg:gap-6 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
+        {shown.map((review) => (
+          <li class="h-full">
+            <figure class="flex h-full flex-col rounded-md border border-border bg-white p-6 lg:p-7">
+              {review.rating && (
+                <p class="flex items-center gap-0.5 text-green-fresh">
+                  <span class="sr-only">Rated {review.rating} out of 5</span>
+                  {Array.from({ length: 5 }, (_, i) => (
+                    <Icon
+                      name="star"
+                      class:list={["size-[18px]", i < review.rating! ? "fill-current" : "text-border"]}
+                    />
+                  ))}
+                </p>
+              )}
+              <blockquote class="mt-4 flex-1 text-[1rem] leading-relaxed text-ink">
+                <p>"{review.quote}"</p>
+              </blockquote>
+              <figcaption class="mt-5 text-small text-slate">
+                <span class="block font-semibold text-ink">- {review.author}</span>
+                <span>
+                  {[review.location, review.service].filter(Boolean).join(" · ")}
+                  {(review.location || review.service) && " · "}
+                  via {review.source}
+                </span>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <div class="mt-10 lg:mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6" data-animate="fade-up">
+        <div class="sm:col-span-2 lg:col-span-3 rounded-md border border-dashed border-border bg-white px-6 py-10 md:px-10 md:py-12 flex flex-col md:flex-row md:items-center gap-5 md:gap-8">
+          <span
+            class="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-surface-muted text-green-deep"
+            aria-hidden="true"
+          >
+            <Icon name="message-square" class="size-6" />
+          </span>
+          <div>
+            <p class="font-display font-semibold text-[1.15rem] text-ink">{reviewsSection.placeholderTitle}</p>
+            <p class="mt-1.5 text-[0.95rem] leading-relaxed text-slate max-w-[60ch]">
+              {reviewsSection.placeholderBody}
+            </p>
+          </div>
+        </div>
+      </div>
+    )
+  }
+</Section>

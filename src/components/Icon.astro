@@ -1,0 +1,36 @@
+---
+/**
+ * Icon — renders one icon from the shared outline set (src/components/icons.ts).
+ *
+ *   <Icon name="shield-check" class="size-6" />
+ *
+ * Decorative by default (aria-hidden). Pass `label` to expose it to assistive tech
+ * when the icon is the only content of a control — but prefer visible text.
+ */
+import { iconPaths, type IconName } from "./icons";
+
+export interface Props {
+  name: IconName;
+  class?: string;
+  strokeWidth?: number;
+  label?: string;
+}
+
+const { name, class: className = "size-6", strokeWidth = 1.8, label } = Astro.props;
+const paths = iconPaths[name];
+---
+
+<svg
+  class={className}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={strokeWidth}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden={label ? undefined : "true"}
+  role={label ? "img" : undefined}
+  aria-label={label}
+  focusable="false"
+  set:html={paths}
+/>

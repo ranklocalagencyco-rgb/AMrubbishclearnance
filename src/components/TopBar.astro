@@ -1,0 +1,51 @@
+---
+/**
+ * TopBar — slim charcoal utility bar above the header (Homepage.png mockup).
+ *
+ * Left: waste carrier registration. Right: opening hours + both phone numbers.
+ * Everything here is read from business.ts. It scrolls away with the page; the
+ * sticky header below handles persistent actions.
+ */
+import { business } from "../data/business";
+import Icon from "./Icon.astro";
+---
+
+<div class="bg-ink text-white/85 text-[0.8125rem] font-medium" data-bg="charcoal">
+  <div class="container-wide flex items-center justify-between gap-4 min-h-[40px] py-1.5">
+    <p class="inline-flex items-center gap-2 whitespace-nowrap">
+      <Icon name="shield-check" class="size-4 text-green-lime shrink-0" />
+      <span>
+        <span class="hidden sm:inline">Licensed Waste Carrier: </span>
+        <span class="sm:hidden">Waste carrier </span>
+        <span class="text-white tnum">{business.wasteCarrierRegistration}</span>
+      </span>
+    </p>
+
+    <ul class="flex items-center gap-x-5 lg:gap-x-7">
+      <li class="hidden md:inline-flex items-center gap-2 whitespace-nowrap">
+        <Icon name="clock" class="size-4 text-green-lime shrink-0" />
+        <span>{business.openingHoursDisplay}</span>
+      </li>
+      <li>
+        <a
+          href={business.phoneTel}
+          class="inline-flex items-center gap-2 min-h-[32px] whitespace-nowrap text-white tnum hover:text-green-lime transition-colors duration-200 rounded-sm"
+          aria-label={`Call ${business.phone}`}
+        >
+          <Icon name="phone" class="size-4 text-green-lime shrink-0" />
+          {business.phone}
+        </a>
+      </li>
+      <li class="hidden lg:block">
+        <a
+          href={business.phoneSecondaryTel}
+          class="inline-flex items-center gap-2 min-h-[32px] whitespace-nowrap text-white tnum hover:text-green-lime transition-colors duration-200 rounded-sm"
+          aria-label={`Call ${business.phoneSecondary}`}
+        >
+          <Icon name="phone" class="size-4 text-green-lime shrink-0" />
+          {business.phoneSecondary}
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>

@@ -8,6 +8,7 @@
  *  phone      tel: link styled as secondary with a phone icon
  *  accent     Lime Green bg, Charcoal text — high-emphasis CTA on dark sections only.
  *             Never white text on lime (style guide accessibility rule).
+ *  outline    Transparent, white border + text - secondary CTA on dark sections only.
  *
  * Min height 50px desktop / 52px mobile. Radius 6px. Public Sans 600 1rem.
  * No glow, no heavy shadow. Hover = colour shift; arrow moves ≤3px.
@@ -15,7 +16,7 @@
 import { business } from "../data/business";
 
 export interface Props {
-  variant?: "primary" | "secondary" | "tertiary" | "phone" | "accent";
+  variant?: "primary" | "secondary" | "tertiary" | "phone" | "accent" | "outline";
   href?: string;
   size?: "default" | "large";
   class?: string;
@@ -23,6 +24,8 @@ export interface Props {
   ariaLabel?: string;
   /** Hide the trailing arrow on primary/secondary. */
   noArrow?: boolean;
+  /** Leading icon. "phone" replaces the trailing arrow (use for tel: links on any variant). */
+  icon?: "phone";
 }
 
 const {
@@ -32,9 +35,10 @@ const {
   class: className = "",
   ariaLabel,
   noArrow = false,
+  icon,
 } = Astro.props;
 
-const isPhone = variant === "phone";
+const isPhone = variant === "phone" || icon === "phone";
 const isTertiary = variant === "tertiary";
 
 const base =
@@ -50,6 +54,7 @@ const variants: Record<NonNullable<Props["variant"]>, string> = {
   primary: `${filled} bg-green-deep text-white hover:bg-green-mid active:bg-green-deep`,
   secondary: `${filled} bg-ink text-white hover:bg-[#2a2e2c] active:bg-ink`,
   accent: `${filled} bg-green-lime text-ink hover:bg-[#86c63f] active:bg-green-lime focus-visible:outline-white`,
+  outline: `${filled} border border-white/60 text-white hover:border-white hover:bg-white/10 active:bg-white/15 focus-visible:outline-white`,
   phone: `${filled} bg-ink text-white hover:bg-[#2a2e2c] active:bg-ink tnum`,
   tertiary:
     "min-h-[44px] px-0 text-green-deep underline-offset-[0.2em] decoration-[1.5px] " +

@@ -5,20 +5,20 @@
  *
  * Schema: full LocalBusiness (the ONLY page that emits it) + WebSite + WebPage.
  *
+ * Layout follows the approved Homepage.png mockup:
+ *   Hero → Trust strip → Services → Before & after → Why choose → Reviews → Final CTA
+ * (areas are linked from the footer and the header dropdown).
+ *
  * All copy and imagery live in src/data/homepage.ts (and src/data/reviews.ts);
  * the components under src/components/home/ are presentation only.
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/home/Hero.astro";
-import BrandStatement from "../components/home/BrandStatement.astro";
-import ServicesShowcase from "../components/home/ServicesShowcase.astro";
-import TrustSection from "../components/home/TrustSection.astro";
-import FeatureImage from "../components/home/FeatureImage.astro";
+import TrustStrip from "../components/home/TrustStrip.astro";
+import ServicesGrid from "../components/home/ServicesGrid.astro";
 import BeforeAfter from "../components/home/BeforeAfter.astro";
-import HowItWorks from "../components/home/HowItWorks.astro";
+import WhyChoose from "../components/home/WhyChoose.astro";
 import ReviewsSection from "../components/home/ReviewsSection.astro";
-import CustomerTypes from "../components/home/CustomerTypes.astro";
-import AreasWeCover from "../components/home/AreasWeCover.astro";
 import FinalCta from "../components/home/FinalCta.astro";
 import { business, absoluteUrl } from "../data/business";
 import { homepageSchema } from "../utils/schema";
@@ -32,14 +32,10 @@ const schema = homepageSchema(title, description);
 
 <BaseLayout title={title} description={description} canonical={canonical} schema={schema}>
   <Hero />
-  <BrandStatement />
-  <ServicesShowcase />
-  <TrustSection />
-  <FeatureImage />
+  <TrustStrip />
+  <ServicesGrid />
   <BeforeAfter />
-  <HowItWorks />
+  <WhyChoose />
   <ReviewsSection />
-  <CustomerTypes />
-  <AreasWeCover />
   <FinalCta />
 </BaseLayout>

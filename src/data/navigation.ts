@@ -13,17 +13,18 @@ export interface NavItem {
 
 /** Primary header navigation. */
 export const mainNav: NavItem[] = [
+  { label: "Home", href: "/" },
   {
     label: "Services",
     href: "/services",
     children: services.map((s) => ({ label: s.title, href: s.path })),
   },
   {
-    label: "Areas",
+    label: "Areas We Cover",
     href: "/service-areas",
     children: areas.map((a) => ({ label: a.name, href: a.path })),
   },
-  { label: "About", href: "/about" },
+  { label: "About Us", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -35,10 +36,12 @@ export const footerNav: {
   allAreas: NavItem[];
   legal: NavItem[];
 } = {
+  /** "Quick links" column in the footer. */
   company: [
+    { label: "Home", href: "/" },
     { label: "Services", href: "/services" },
-    { label: "Areas we cover", href: "/service-areas" },
-    { label: "About", href: "/about" },
+    { label: "Areas We Cover", href: "/service-areas" },
+    { label: "About Us", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],
   services: services.map((s) => ({ label: s.title, href: s.path })),

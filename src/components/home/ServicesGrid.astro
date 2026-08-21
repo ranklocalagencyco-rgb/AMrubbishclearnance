@@ -1,0 +1,82 @@
+---
+/**
+ * ServicesGrid — intro cell + one card per service (Homepage.png).
+ *
+ * 9 cells (intro + 8 services) → a clean 3×3 at lg, 2-up at sm, single column on mobile.
+ * Each card: photo (4:3), round Deep Green icon badge overlapping the photo edge,
+ * title, blurb, "Learn more". The title link is stretched over the whole card so
+ * there is ONE link per card (no duplicate tab stops); focus ring is drawn on the card.
+ * Copy and images: src/data/homepage.ts → servicesSection.
+ */
+import { Image } from "astro:assets";
+import Section from "../Section.astro";
+import Button from "../Button.astro";
+import Icon from "../Icon.astro";
+import { servicesSection } from "../../data/homepage";
+import { getService } from "../../data/services";
+
+const cards = servicesSection.cards
+  .map((card) => ({ ...card, service: getService(card.slug) }))
+  .filter((c): c is typeof c & { service: NonNullable<typeof c.service> } => Boolean(c.service));
+---
+
+<Section bg="white" width="wide" aria-labelledby="services-heading">
+  <div class="grid gap-6 lg:gap-7 sm:grid-cols-2 lg:grid-cols-3" data-stagger data-stagger-gap="0.06">
+    <!-- Intro cell -->
+    <div class="sm:col-span-2 lg:col-span-1 flex flex-col justify-center lg:pr-6 pb-4 lg:pb-0">
+      <p class="text-eyebrow text-green-deep mb-4">{servicesSection.eyebrow}</p>
+      <h2 id="services-heading" class="text-h2 max-w-[12ch]">{servicesSection.heading}</h2>
+      <p class="mt-5 text-[1.0625rem] leading-relaxed text-slate max-w-[40ch]">{servicesSection.intro}</p>
+      <div class="mt-7">
+        <Button variant="primary" href={servicesSection.cta.href}>{servicesSection.cta.label}</Button>
+      </div>
+    </div>
+
+    {
+      cards.map((card) => (
+        <article class="group relative flex flex-col rounded-md border border-border bg-off-white overflow-hidden transition-[box-shadow,border-color] duration-200 hover:border-green-mid/50 hover:shadow-card focus-within:border-green-deep focus-within:ring-2 focus-within:ring-green-deep focus-within:ring-offset-2">
+          <div class="relative aspect-[4/3] overflow-hidden bg-sage">
+            <Image
+              src={card.image.src}
+              alt={card.image.alt}
+              widths={[400, 640, 900, 1200]}
+              sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            />
+          </div>
+
+          <span
+            class="relative z-10 -mt-7 mx-auto inline-flex size-14 items-center justify-center rounded-full bg-green-deep text-white ring-4 ring-off-white"
+            aria-hidden="true"
+          >
+            <Icon name={card.icon} class="size-6" />
+          </span>
+
+          <div class="flex flex-1 flex-col px-6 pb-6 pt-4">
+            <h3 class="text-center font-display font-semibold text-[1.2rem] leading-snug text-ink">
+              <a
+                href={card.service.path}
+                class="outline-none after:absolute after:inset-0 after:content-[''] group-hover:text-green-deep transition-colors duration-200"
+              >
+                {card.title}
+              </a>
+            </h3>
+            <p class="mt-3 text-[0.95rem] leading-relaxed text-slate">{card.blurb}</p>
+            <span
+              class="mt-auto pt-5 inline-flex items-center gap-1.5 text-small font-semibold text-green-deep"
+              aria-hidden="true"
+            >
+              Learn more
+              <Icon
+                name="arrow-right"
+                class="size-4 transition-transform duration-200 group-hover:translate-x-[3px] motion-reduce:transition-none"
+              />
+            </span>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</Section>

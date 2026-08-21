@@ -2,7 +2,8 @@
 /**
  * Header — sticky, white, 1px bottom border, no shadow. Style guide §9.
  *
- * Desktop ≥1024px: logo | nav (Services ▾, Areas ▾, About, Contact) | phone | primary CTA
+ * Sits under TopBar.astro (utility bar). Desktop ≥1024px: logo | nav (Home, Services ▾,
+ * Areas We Cover ▾, About Us, Contact) | phone | charcoal CTA
  * Mobile <1024px:  logo | tap-to-call icon | hamburger → full-screen panel with nav, call, CTA
  *
  * Compact state (.is-compact) after 100px of scroll: height 88px → 72px, 300ms.
@@ -55,7 +56,7 @@ const phoneIcon =
                 <a
                   href={item.href}
                   class:list={[
-                    "inline-flex items-center gap-1 min-h-[44px] px-3.5 rounded-sm font-body font-medium text-[0.95rem] text-ink",
+                    "inline-flex items-center gap-1 min-h-[44px] px-3 xl:px-3.5 rounded-sm font-body font-medium text-[0.95rem] text-ink whitespace-nowrap",
                     "hover:text-green-deep transition-colors duration-200",
                     isActive(item.href) && "text-green-deep",
                   ]}
@@ -111,10 +112,10 @@ const phoneIcon =
       </nav>
 
       <!-- Desktop phone + CTA -->
-      <div class="hidden lg:flex items-center gap-5 shrink-0">
+      <div class="hidden lg:flex items-center gap-4 xl:gap-5 shrink-0">
         <a
           href={business.phoneTel}
-          class="inline-flex items-center gap-2 min-h-[44px] font-display font-semibold text-[1.05rem] text-ink tnum hover:text-green-deep transition-colors duration-200 rounded-sm"
+          class="hidden xl:inline-flex items-center gap-2 min-h-[44px] font-display font-semibold text-[1.05rem] text-ink tnum hover:text-green-deep transition-colors duration-200 rounded-sm"
           aria-label={`Call ${business.phone}`}
         >
           <svg
@@ -131,7 +132,7 @@ const phoneIcon =
           </svg>
           {business.phone}
         </a>
-        <Button variant="primary" href={primaryCta.href} noArrow>{primaryCta.label}</Button>
+        <Button variant="secondary" href={primaryCta.href} noArrow>{primaryCta.label}</Button>
       </div>
 
       <!-- Mobile controls -->
@@ -193,6 +194,7 @@ const phoneIcon =
   <div
     id="mobile-menu"
     class="lg:hidden fixed inset-x-0 top-[70px] bottom-0 z-40 bg-white overflow-y-auto hidden"
+    style="top: 70px"
     hidden
   >
     <nav class="container-standard py-6 flex flex-col min-h-full" aria-label="Mobile">
@@ -223,7 +225,7 @@ const phoneIcon =
                         href={item.href}
                         class="flex items-center min-h-[44px] font-medium text-green-deep"
                       >
-                        All {item.label.toLowerCase()}
+                        All {item.label === "Services" ? "services" : "areas"}
                       </a>
                     </li>
                     {item.children.map((child) => (
@@ -256,7 +258,7 @@ const phoneIcon =
         <Button variant="phone" class="w-full" ariaLabel={`Call ${business.phone}`}>
           Call {business.phone}
         </Button>
-        <Button variant="primary" href={primaryCta.href} class="w-full">{primaryCta.label}</Button>
+        <Button variant="secondary" href={primaryCta.href} class="w-full">{primaryCta.label}</Button>
         <p class="text-small text-slate text-center pt-2">{business.openingHoursDisplay}</p>
       </div>
     </nav>
@@ -293,6 +295,9 @@ const phoneIcon =
   /* Mobile menu */
   if (toggle && menu) {
     const setOpen = (open: boolean) => {
+      // The utility bar above the header scrolls away, so the header's bottom edge
+      // is not always 70px from the top of the viewport. Measure it when opening.
+      if (open && header) menu.style.top = `${Math.round(header.getBoundingClientRect().bottom)}px`;
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       menu.classList.toggle("hidden", !open);

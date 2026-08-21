@@ -1,0 +1,62 @@
+---
+/**
+ * WhyChoose — charcoal band, four reasons left, photograph bleeding in from the right
+ * (Homepage.png). The photo is an AI SUPPORTING image: atmosphere only, no caption.
+ *
+ * Contrast: lime on charcoal 6.96:1 (heading accent), white/80 on charcoal ≥ 9:1.
+ * On mobile the photo stacks above the copy at 16:10 so nothing is hidden.
+ */
+import { Image } from "astro:assets";
+import Icon from "../Icon.astro";
+import { whyChoose } from "../../data/homepage";
+---
+
+<section class="relative isolate bg-ink text-white overflow-hidden" aria-labelledby="why-heading" data-bg="charcoal">
+  <!-- Photo: stacked on small screens, absolute right panel on lg+ -->
+  <div class="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[44%] xl:w-[46%]" data-animate="image">
+    <div class="relative aspect-[16/10] lg:aspect-auto lg:h-full overflow-hidden">
+      <Image
+        src={whyChoose.image.src}
+        alt={whyChoose.image.alt}
+        widths={[640, 960, 1280, 1600]}
+        sizes="(min-width: 1024px) 46vw, 100vw"
+        loading="lazy"
+        decoding="async"
+        class="absolute inset-0 h-full w-full object-cover object-center"
+      />
+      <div
+        class="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent lg:bg-gradient-to-r lg:from-ink lg:via-ink/20 lg:to-transparent"
+        aria-hidden="true"
+      >
+      </div>
+    </div>
+  </div>
+
+  <div class="container-wide relative">
+    <div class="py-14 md:py-20 lg:py-28 lg:max-w-[56%] xl:max-w-[54%] lg:pr-10">
+      <h2 id="why-heading" class="text-h2 max-w-[14ch]" data-animate="heading">
+        {whyChoose.headingStart}
+        <span class="block text-green-lime">{whyChoose.headingBrand}{whyChoose.headingEnd}</span>
+      </h2>
+
+      <ul class="mt-10 lg:mt-12 grid gap-x-8 gap-y-8 sm:grid-cols-2" data-stagger>
+        {
+          whyChoose.points.map((point) => (
+            <li class="flex items-start gap-4">
+              <span
+                class="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-green-deep text-white"
+                aria-hidden="true"
+              >
+                <Icon name={point.icon} class="size-[22px]" />
+              </span>
+              <div>
+                <h3 class="font-display font-semibold text-[1.1rem] leading-snug text-white">{point.title}</h3>
+                <p class="mt-1.5 text-[0.95rem] leading-relaxed text-white/80">{point.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

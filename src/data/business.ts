@@ -21,6 +21,11 @@ export const business = {
   phoneSecondary: "07857 647238",
   phoneTel: "tel:+441753978604",
   phoneSecondaryTel: "tel:+447857647238",
+  /**
+   * Email address as printed on the van livery (real photograph). The brief lists
+   * the email as TBC - confirm with the client before launch.
+   */
+  email: "info@amrubbishclearance.co.uk",
   address: {
     street: "145 Horton Road",
     locality: "Datchet",

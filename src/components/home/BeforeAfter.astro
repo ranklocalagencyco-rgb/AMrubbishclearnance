@@ -1,68 +1,141 @@
 ---
 /**
- * BeforeAfter — paired real photographs with plain labels and a factual caption.
+ * BeforeAfter — paired real photographs with "Before" / "After" labels (Homepage.png).
+ *
  * Pairs: src/data/homepage.ts → beforeAfter.pairs (add/remove/swap there).
  * Never place AI imagery in this section — it is presented as job proof.
+ *
+ * With more than one pair the section becomes a simple slider: prev/next buttons
+ * (≥44px, labelled) sit between the two photos and the pair title updates. With a
+ * single pair the controls are not rendered at all, so nothing looks broken.
  */
 import { Image } from "astro:assets";
 import Section from "../Section.astro";
 import Button from "../Button.astro";
+import Icon from "../Icon.astro";
 import { beforeAfter } from "../../data/homepage";
-import { primaryCta } from "../../data/navigation";
 
-const labelBase = "absolute top-3 left-3 md:top-4 md:left-4 text-white text-eyebrow px-3 py-2";
+const pairs = beforeAfter.pairs;
+const hasSlider = pairs.length > 1;
 ---
 
-<Section bg="off-white" width="wide" aria-labelledby="before-after-heading">
-  <div class="grid gap-y-12 lg:grid-cols-12 lg:gap-x-10 xl:gap-x-16">
+<Section bg="sage" width="wide" aria-labelledby="before-after-heading">
+  <div class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-10 xl:gap-x-14 lg:items-center">
     <div class="lg:col-span-4">
-      <div class="lg:sticky lg:top-32">
-        <p class="text-eyebrow text-green-deep mb-5" data-animate="fade-up">{beforeAfter.eyebrow}</p>
-        <h2 id="before-after-heading" class="text-display-lg max-w-[10ch]" data-animate="heading">
-          {beforeAfter.heading}
-        </h2>
-        <p class="mt-7 text-[1.0625rem] leading-relaxed text-slate max-w-[38ch]" data-animate="fade-up">
-          {beforeAfter.intro}
-        </p>
-        <div class="mt-8" data-animate="fade-up">
-          <Button variant="tertiary" href={primaryCta.href}>Get a quote for your clearance</Button>
-        </div>
+      <p class="text-eyebrow text-green-deep mb-4" data-animate="fade-up">{beforeAfter.eyebrow}</p>
+      <h2 id="before-after-heading" class="text-h2 max-w-[12ch]" data-animate="heading">
+        {beforeAfter.heading}
+      </h2>
+      <p class="mt-5 text-[1.0625rem] leading-relaxed text-slate max-w-[38ch]" data-animate="fade-up">
+        {beforeAfter.intro}
+      </p>
+      <div class="mt-7" data-animate="fade-up">
+        <Button variant="primary" href={beforeAfter.cta.href}>{beforeAfter.cta.label}</Button>
       </div>
     </div>
 
-    <div class="lg:col-span-8 flex flex-col gap-16">
-      {
-        beforeAfter.pairs.map((pair) => (
-          <figure>
-            <div class="grid grid-cols-2 gap-3 md:gap-5">
-              {
-                (["before", "after"] as const).map((side, i) => (
-                  <div class="relative" data-animate="image" data-delay={String(i * 0.15)}>
-                    <div class="relative aspect-[4/5] overflow-hidden bg-sage">
+    <div class="lg:col-span-8" data-before-after>
+      <div class="relative">
+        {
+          pairs.map((pair, index) => (
+            <figure
+              class:list={["relative", index > 0 && "hidden"]}
+              data-ba-slide
+              aria-hidden={index > 0 ? "true" : undefined}
+            >
+              <div class="grid grid-cols-2 gap-3 md:gap-4">
+                {(["before", "after"] as const).map((side, i) => (
+                  <div
+                    class="relative overflow-hidden rounded-md bg-surface-muted shadow-card"
+                    data-animate={index === 0 ? "image" : undefined}
+                    data-delay={String(i * 0.12)}
+                  >
+                    <div class="relative aspect-[4/5] sm:aspect-[4/3]">
                       <Image
                         src={pair[side].src}
                         alt={pair[side].alt}
-                        widths={[480, 768, 1024]}
+                        widths={[480, 768, 1024, 1280]}
                         sizes="(min-width: 1024px) 32vw, 50vw"
                         loading="lazy"
                         decoding="async"
                         class="absolute inset-0 h-full w-full object-cover"
                       />
                     </div>
-                    <span class:list={[labelBase, side === "before" ? "bg-ink" : "bg-green-deep"]}>
+                    <span
+                      class:list={[
+                        "absolute top-3 md:top-4 rounded-sm bg-ink/85 px-3 py-1.5 text-[0.8125rem] font-semibold text-white",
+                        side === "before" ? "left-3 md:left-4" : "right-3 md:right-4",
+                      ]}
+                    >
                       {side === "before" ? "Before" : "After"}
                     </span>
                   </div>
-                ))
-              }
+                ))}
+              </div>
+              <figcaption class="mt-4 text-small text-slate">
+                <span class="font-semibold text-ink">{pair.title}</span>
+                <span aria-hidden="true"> · </span>
+                Real photographs from one of our own clearances.
+              </figcaption>
+            </figure>
+          ))
+        }
+
+        {
+          hasSlider && (
+            <div
+              class="absolute left-1/2 top-[calc(50%-1.5rem)] -translate-x-1/2 -translate-y-1/2 flex items-center gap-1 rounded-full bg-ink/90 p-1 text-white shadow-card"
+              role="group"
+              aria-label="Before and after examples"
+            >
+              <button
+                type="button"
+                class="inline-flex size-11 items-center justify-center rounded-full hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-colors duration-200"
+                data-ba-prev
+                aria-label="Previous example"
+              >
+                <Icon name="chevron-left" class="size-5" />
+              </button>
+              <span class="sr-only" aria-live="polite" data-ba-status>
+                Example 1 of {pairs.length}
+              </span>
+              <button
+                type="button"
+                class="inline-flex size-11 items-center justify-center rounded-full hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-colors duration-200"
+                data-ba-next
+                aria-label="Next example"
+              >
+                <Icon name="chevron-right" class="size-5" />
+              </button>
             </div>
-            <figcaption class="mt-5 pt-4 border-t border-border flex flex-col sm:flex-row sm:items-baseline gap-x-6 gap-y-1">
-              <span class="font-display font-semibold text-[1.1rem] tracking-tight shrink-0">{pair.title}</span>
-              <span class="text-[0.975rem] text-slate">{pair.caption}</span>
-            </figcaption>
-          </figure>
-        ))
-      }
+          )
+        }
+      </div>
     </div>
   </div>
 </Section>
+
+<script>
+  // No-op when there is a single pair (no controls rendered).
+  document.querySelectorAll<HTMLElement>("[data-before-after]").forEach((root) => {
+    const slides = Array.from(root.querySelectorAll<HTMLElement>("[data-ba-slide]"));
+    const status = root.querySelector<HTMLElement>("[data-ba-status]");
+    const prev = root.querySelector("[data-ba-prev]");
+    const next = root.querySelector("[data-ba-next]");
+    if (!prev || !next || slides.length < 2) return;
+    let current = 0;
+
+    const show = (index: number) => {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const active = i === current;
+        slide.classList.toggle("hidden", !active);
+        slide.setAttribute("aria-hidden", active ? "false" : "true");
+      });
+      if (status) status.textContent = `Example ${current + 1} of ${slides.length}`;
+    };
+
+    prev.addEventListener("click", () => show(current - 1));
+    next.addEventListener("click", () => show(current + 1));
+  });
+</script>
