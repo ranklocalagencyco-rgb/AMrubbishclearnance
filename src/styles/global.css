@@ -110,6 +110,13 @@
     height: auto;
   }
 
+  /* Tailwind v4 preflight leaves buttons with cursor: default — restore the pointer */
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
   /* Focus ring — visible on every interactive control */
   :focus-visible {
     outline: 2px solid var(--color-green-deep);
