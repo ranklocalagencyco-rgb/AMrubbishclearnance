@@ -1,26 +1,13 @@
 ---
 /**
- * Terms and Conditions — /terms  (noindex placeholder; client supplies the content)
- * Minimal UtilityPage: no hero, no schema, no sticky bar.
+ * /terms — Terms and Conditions.
+ *
+ * Noindex utility page. Copy lives in `src/data/legalPages/terms.ts`, which also carries the
+ * open items still needing the client's confirmation (the definitive list of items we cannot
+ * take, deposits, whether card payment is available). VAT is deliberately never mentioned.
  */
-import UtilityPage from "../components/UtilityPage.astro";
-import { business } from "../data/business";
+import LegalPage from "../components/LegalPage.astro";
+import { termsPage } from "../data/legalPages/terms";
 ---
 
-<UtilityPage
-  path="/terms"
-  heading="Terms and Conditions"
-  description={`Terms and conditions for ${business.name} rubbish clearance and waste removal services.`}
->
-  <!-- Client to provide terms content -->
-  <p class="text-slate">
-    Terms and conditions for {business.name} will be published here. For any questions in the
-    meantime, email{" "}
-    <a
-      href={`mailto:${business.email}`}
-      class="inline-flex min-h-[44px] items-center text-green-deep underline-offset-[0.2em] decoration-[1.5px] hover:underline hover:text-green-mid rounded-sm break-all"
-    >
-      {business.email}
-    </a>.
-  </p>
-</UtilityPage>
+<LegalPage data={termsPage} />

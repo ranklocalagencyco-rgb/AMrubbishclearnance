@@ -1,0 +1,50 @@
+# https://amrubbishclearance.co.uk
+#
+# Utility pages (/404, /thank-you, /terms, /privacy, /cookies) carry noindex in the page head
+# and are filtered out of the sitemap, so they need no Disallow rule here. Nothing on this site
+# is private: every page is public marketing copy.
+#
+# AI and answer-engine crawlers are DELIBERATELY allowed by the rule below. For a local trade
+# business, being quotable when someone asks an assistant "who clears rubbish in Windsor" is
+# worth more than withholding 33 pages of public copy. /llms.txt gives those crawlers a clean
+# summary — prices, licence number, hours and the full page list — so they cite us accurately.
+#
+# Do NOT add named user-agent groups just to allow a bot. In robots.txt the most specific
+# matching group wins outright, so "User-agent: GPTBot / Allow: /" would REPLACE the "*" group
+# for GPTBot, and any Disallow added to "*" later would silently stop applying to it.
+
+User-agent: *
+Allow: /
+Disallow:
+
+Sitemap: https://amrubbishclearance.co.uk/sitemap-index.xml
+
+# Machine-readable site summary: https://amrubbishclearance.co.uk/llms.txt
+
+# ---------------------------------------------------------------------------------------------
+# To opt out of AI crawlers, uncomment the relevant block below.
+#
+# Note the split: GPTBot / ClaudeBot / Google-Extended / CCBot are the TRAINING crawlers.
+# OAI-SearchBot, ChatGPT-User, Claude-User and PerplexityBot fetch pages to answer a live
+# question and to cite the source — blocking those removes the business from AI search results,
+# which is almost certainly not what you want.
+#
+# Training crawlers:
+# User-agent: GPTBot
+# Disallow: /
+#
+# User-agent: ClaudeBot
+# Disallow: /
+#
+# User-agent: Google-Extended
+# Disallow: /
+#
+# User-agent: CCBot
+# Disallow: /
+#
+# Answer/citation crawlers — blocking these costs visibility:
+# User-agent: OAI-SearchBot
+# Disallow: /
+#
+# User-agent: PerplexityBot
+# Disallow: /

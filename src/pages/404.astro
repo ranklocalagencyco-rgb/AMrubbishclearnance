@@ -1,0 +1,68 @@
+---
+/**
+ * Not found — /404  (noindex)
+ *
+ * Cloudflare Pages requires a top-level 404.html: without one it treats the deploy as a
+ * single-page app and serves the homepage with HTTP 200 for every unknown path. This page
+ * makes the build emit dist/404.html so unknown URLs return a real 404 instead.
+ *
+ * Minimal UtilityPage: no hero, no schema, no sticky bar. Links out to the main routes so a
+ * mistyped or dead URL still recovers the visit.
+ */
+import UtilityPage from "../components/UtilityPage.astro";
+import Icon from "../components/Icon.astro";
+import { business } from "../data/business";
+
+const destinations = [
+  { href: "/services", label: "Our clearance services", note: "House, garden, office, commercial and more" },
+  { href: "/service-areas", label: "Areas we cover", note: "Windsor, Maidenhead, Ascot, Staines and 9 more towns" },
+  { href: "/services/house-clearance", label: "House clearance", note: "Full or part clearances, licensed disposal" },
+  { href: "/contact", label: "Get a free quote", note: "Send photos and we will price it up" },
+];
+---
+
+<UtilityPage
+  path="/404"
+  heading="We could not find that page"
+  title="Page not found"
+  description={`That page does not exist on the ${business.name} website. Use the links here to find the clearance service or area you were looking for.`}
+  lead="The link may be out of date, or the address may have been mistyped. Everything below is a good place to pick up from."
+>
+  <h2 class="text-h3 pt-2">Where to go next</h2>
+  <ul class="space-y-3">
+    {
+      destinations.map((d) => (
+        <li>
+          <a
+            href={d.href}
+            class="group flex min-h-[44px] items-start gap-3 rounded-sm underline-offset-[0.2em] decoration-[1.5px]"
+          >
+            <Icon name="chevron-right" class="mt-1 size-4 shrink-0 text-green-deep" />
+            <span>
+              <span class="font-semibold text-green-deep group-hover:underline group-hover:text-green-mid">
+                {d.label}
+              </span>
+              <span class="block text-slate">{d.note}</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p>
+    If you would rather just talk to someone, call us on{" "}
+    <a
+      href={business.phoneTel}
+      class="inline-flex min-h-[44px] items-center font-semibold tnum text-green-deep underline-offset-[0.2em] decoration-[1.5px] hover:underline hover:text-green-mid rounded-sm"
+      aria-label={`Call ${business.phone}`}
+    >
+      {business.phone}
+    </a>.
+  </p>
+
+  <p class="flex items-center gap-2 text-slate">
+    <Icon name="clock" class="size-4 shrink-0 text-green-deep" />
+    <span>{business.openingHoursShort} · {business.sameDayLine}</span>
+  </p>
+</UtilityPage>

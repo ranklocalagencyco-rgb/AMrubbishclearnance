@@ -1,26 +1,16 @@
 ---
 /**
- * Cookie Policy — /cookies  (noindex placeholder; client supplies the content)
- * Minimal UtilityPage: no hero, no schema, no sticky bar.
+ * /cookies — Cookie Policy.
+ *
+ * Noindex utility page. Copy lives in `src/data/legalPages/cookies.ts`.
+ *
+ * The page states that this site sets no cookies. That was verified against the built output.
+ * Adding analytics, an embedded map, a chat widget or any other third-party script makes this
+ * page inaccurate the moment it ships, and makes a consent banner legally necessary — update the
+ * data file in the same commit.
  */
-import UtilityPage from "../components/UtilityPage.astro";
-import { business } from "../data/business";
+import LegalPage from "../components/LegalPage.astro";
+import { cookiesPage } from "../data/legalPages/cookies";
 ---
 
-<UtilityPage
-  path="/cookies"
-  heading="Cookie Policy"
-  description={`Cookie policy for the ${business.name} website.`}
->
-  <!-- Client to provide cookie policy content -->
-  <p class="text-slate">
-    The cookie policy for the {business.name} website will be published here. For any questions,
-    email{" "}
-    <a
-      href={`mailto:${business.email}`}
-      class="inline-flex min-h-[44px] items-center text-green-deep underline-offset-[0.2em] decoration-[1.5px] hover:underline hover:text-green-mid rounded-sm break-all"
-    >
-      {business.email}
-    </a>.
-  </p>
-</UtilityPage>
+<LegalPage data={cookiesPage} />

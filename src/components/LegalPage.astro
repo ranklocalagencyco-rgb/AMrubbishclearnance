@@ -1,0 +1,144 @@
+---
+/**
+ * LegalPage — renderer for /privacy, /terms and /cookies.
+ *
+ * Wraps `UtilityPage` (noindex, no schema, no hero, no sticky bar) and adds the one thing a
+ * legal document needs that the utility shell does not: numbered, linkable sections plus a
+ * "last updated" stamp and a contents list.
+ *
+ * Section numbering is not decoration here — legal text is cited by clause number, and each
+ * section carries a stable `id` so a specific clause can be linked to.
+ *
+ * Copy lives in `src/data/legalPages/{slug}.ts`. Never type policy text into this file.
+ */
+import UtilityPage from "./UtilityPage.astro";
+import type { LegalPageData } from "../data/legalPages/types";
+
+export interface Props {
+  data: LegalPageData;
+}
+const { data } = Astro.props;
+
+const th = "px-3 md:px-4 py-3 text-left text-eyebrow text-slate font-bold";
+const td = "px-3 md:px-4 py-3.5 align-top";
+---
+
+<UtilityPage
+  path={data.path}
+  heading={data.heading}
+  title={data.title}
+  description={data.description}
+  lead={data.lead}
+>
+  <p class="text-small text-slate">
+    Last updated <time datetime={data.updatedISO}>{data.updatedDisplay}</time>
+  </p>
+
+  <nav aria-labelledby="legal-contents" class="rounded-md border border-border bg-off-white px-5 py-5">
+    <h2 id="legal-contents" class="text-eyebrow text-green-deep">Contents</h2>
+    <ol class="mt-3 space-y-1.5 text-[1rem]">
+      {
+        data.sections.map((section, i) => (
+          <li class="flex gap-2.5">
+            <span class="tnum text-slate shrink-0">{i + 1}.</span>
+            <a
+              href={`#${section.id}`}
+              class="text-green-deep underline-offset-[0.2em] decoration-[1.5px] hover:underline hover:text-green-mid rounded-sm"
+            >
+              {section.heading}
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+
+  {
+    data.sections.map((section, i) => (
+      <section aria-labelledby={section.id} class="scroll-mt-28 pt-4">
+        <h2 id={section.id} class="text-h3">
+          <span class="tnum text-slate font-normal">{i + 1}.</span> {section.heading}
+        </h2>
+        <div class="mt-4 space-y-5">
+          {section.blocks.map((block) => {
+            if (block.type === "p") return <p set:html={block.text} />;
+
+            if (block.type === "callout")
+              return (
+                <p
+                  class="rounded-md border-l-4 border-green-deep bg-off-white px-5 py-4 text-ink"
+                  set:html={block.text}
+                />
+              );
+
+            if (block.type === "ul")
+              return (
+                <ul class="space-y-2.5 pl-5 list-disc marker:text-green-deep">
+                  {block.items.map((item) => (
+                    <li set:html={item} />
+                  ))}
+                </ul>
+              );
+
+            if (block.type === "ol")
+              return (
+                <ol class="space-y-2.5 pl-5 list-decimal marker:text-slate marker:tnum">
+                  {block.items.map((item) => (
+                    <li set:html={item} />
+                  ))}
+                </ol>
+              );
+
+            if (block.type === "dl")
+              return (
+                <dl class="space-y-4">
+                  {block.items.map((item) => (
+                    <div>
+                      <dt class="font-display font-semibold text-ink" set:html={item.term} />
+                      <dd class="mt-1 text-slate" set:html={item.detail} />
+                    </div>
+                  ))}
+                </dl>
+              );
+
+            return (
+              <div class="overflow-hidden rounded-md border border-border bg-white">
+                <div class="overflow-x-auto">
+                  <table class="w-full min-w-[440px] text-[0.95rem]">
+                    <caption class="sr-only">{block.caption}</caption>
+                    <thead class="bg-surface-muted border-b border-border">
+                      <tr>
+                        {block.head.map((h) => (
+                          <th scope="col" class={th}>
+                            {h}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-border">
+                      {block.rows.map((row) => (
+                        <tr>
+                          {row.map((cell, ci) =>
+                            ci === 0 ? (
+                              <th
+                                scope="row"
+                                class:list={[td, "text-left font-display font-semibold text-ink"]}
+                                set:html={cell}
+                              />
+                            ) : (
+                              <td class:list={[td, "text-slate"]} set:html={cell} />
+                            ),
+                          )}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    ))
+  }
+</UtilityPage>

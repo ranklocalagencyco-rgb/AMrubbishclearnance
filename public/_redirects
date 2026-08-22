@@ -1,0 +1,6 @@
+# Cloudflare Pages redirects. Replaces the rules that used to live in vercel.json.
+#
+# @astrojs/sitemap emits sitemap-index.xml + sitemap-0.xml, but /sitemap.xml is the path most
+# crawlers and tools try first. Point it at the index, not sitemap-0.xml, so the redirect keeps
+# working if the sitemap ever splits across multiple files.
+/sitemap.xml  /sitemap-index.xml  301
