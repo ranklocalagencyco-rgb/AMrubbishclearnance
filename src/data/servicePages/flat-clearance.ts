@@ -15,7 +15,7 @@ export const flatClearance: ServicePageData = {
     heading: "Flat Clearance Windsor",
     lead: "Flats, apartments and maisonettes cleared across Windsor, Berkshire and around 30 miles beyond by a licensed, insured local team who are used to stairs, lifts, shared entrances and tight parking. Carrying and loading are included in every load price, with any extra labour charged only at the published rate.",
     priceAnchor: `Clearance from ${fromPriceText}`,
-    image: img.booksRoom,
+    image: img.mixedHouseholdPile,
   },
   need: {
     heading: "When do you need a flat clearance?",
@@ -26,7 +26,7 @@ export const flatClearance: ServicePageData = {
       "The planning is about access. We ask which floor the flat is on, whether there is a lift and how big it is, where the vehicle can stop and for how long, and whether the building manager or concierge needs notice. With those answers the day runs smoothly and the communal areas are left as we found them.",
       "If the flat belonged to someone who has died, or it is being cleared by an executor or agent who lives elsewhere, we work from keys and send photos when it is empty.",
     ],
-    image: img.mattressBoxes,
+    image: img.flatInterior,
   },
   pricing: {
     heading: "How much does flat clearance cost?",

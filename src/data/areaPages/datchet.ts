@@ -31,7 +31,7 @@ import type { AreaPageData } from "./types";
 export const datchet: AreaPageData = {
   slug: "datchet",
   meta: {
-    title: `Rubbish Removal Datchet | Clearance from ${fromPriceText}`,
+    title: `Rubbish Removal Datchet from ${fromPriceText}`,
     description: `Licensed rubbish removal in Datchet from ${fromPriceText} a load — house, garden and strip-out clearance across Datchet, Horton and Wraysbury. Our home village.`,
   },
   hero: {
@@ -176,7 +176,7 @@ export const datchet: AreaPageData = {
     points: areaProofPoints(
       `Datchet is our own village. ${business.name} works from here, so Datchet, Horton and Wraysbury are home ground rather than the edge of a coverage map.`,
     ),
-    image: img.cardboardItems,
+    image: img.fullGarageBefore,
   },
   serviceLinks: {
     intro:

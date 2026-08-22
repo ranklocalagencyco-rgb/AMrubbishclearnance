@@ -34,7 +34,7 @@ export interface Props {
   primary: CtaButton;
   /** White outline button. */
   secondary?: CtaButton;
-  image?: { src: ImageMetadata; alt: string; position?: string };
+  image?: { src: ImageMetadata; alt: string; title?: string; position?: string };
   /** Show the hours · email line (default true). */
   contactLine?: boolean;
   class?: string;
@@ -48,7 +48,12 @@ const {
   note,
   primary,
   secondary,
-  image = { src: brandedVan, alt: "AM Rubbish Clearance branded van parked on a residential street.", position: "60% center" },
+  image = {
+    src: brandedVan,
+    alt: "AM Rubbish Clearance branded van parked on a residential street.",
+    title: "AM Rubbish Clearance branded van",
+    position: "60% center",
+  },
   contactLine = true,
   class: className = "",
 } = Astro.props;
@@ -61,8 +66,10 @@ const {
       <Image
         src={image.src}
         alt={image.alt}
-        widths={[640, 960, 1280, 1600, 2048]}
-        sizes="(min-width: 1024px) 48vw, 100vw"
+        title={image.title}
+        widths={[560, 720, 900, 1120, 1440, 1920]}
+        quality={72}
+        sizes="(min-width: 1024px) 48vw, calc(100vw - 40px)"
         loading="lazy"
         decoding="async"
         class="absolute inset-0 h-full w-full object-cover"

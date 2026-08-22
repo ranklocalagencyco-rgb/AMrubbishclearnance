@@ -30,12 +30,12 @@ import type { AreaPageData } from "./types";
 export const egham: AreaPageData = {
   slug: "egham",
   meta: {
-    title: `Rubbish Removal Egham | Clearance from ${fromPriceText}`,
+    title: `Rubbish Removal Egham from ${fromPriceText}`,
     description: `End of tenancy, flat and landlord clearance in Egham and Englefield Green from ${fromPriceText} a load. Licensed waste carrier, booked to your check-out date.`,
   },
   hero: {
     lead: `Rubbish removal and clearance across Egham — properties emptied to a fixed check-out date, flats near the station, landlord strip-outs between lettings, and units at Thorpe. Priced by the load from photographs, with loading and licensed disposal included.`,
-    image: img.afterGarage, // <!-- REAL IMAGE PREFERRED -->
+    image: img.bathroomStripOutBefore, // <!-- REAL IMAGE PREFERRED -->
   },
   context: {
     heading: "Why does clearance in Egham run to a date?",

@@ -23,6 +23,12 @@
  */
 export const business = {
   name: "AM Rubbish Clearance Ltd",
+  /**
+   * Brand name for the <title> suffix only — 4 chars shorter than `name`.
+   * Titles have a ~60-char budget and " | AM Rubbish Clearance Ltd" ate 27 of it.
+   * Use `name` everywhere else (schema, og:site_name, body copy, legal pages).
+   */
+  titleSuffix: "AM Rubbish Clearance",
   /** Business name exactly as it appears on Google Business Profile (2026-08-21). */
   gbpName: "A M Rubbish Clearance Ltd",
   legalName: "AMRUBBISHCLEARANCE LTD",
@@ -90,9 +96,14 @@ export const business = {
   primaryRegion: "Berkshire",
   description:
     "Professional licensed rubbish clearance and waste-removal company serving domestic and commercial customers across Windsor, Berkshire and surrounding areas.",
-  /** Absolute URL of the logo in the production build (public/images/logo.jpg). */
-  logoUrl: "https://amrubbishclearance.co.uk/images/logo.jpg",
-  /** Default Open Graph image (public/images/og-default.jpg, 1200x630). */
+  /** Absolute URL of the logo in the production build (public/images/logo.webp). */
+  logoUrl: "https://amrubbishclearance.co.uk/images/logo.webp",
+  /**
+   * Default Open Graph image (public/images/og-default.jpg, 1200x630). Deliberately JPEG:
+   * several link-preview crawlers (LinkedIn, WhatsApp, older Slack) still do not render WebP,
+   * and this file is fetched by those crawlers rather than by a browser, so the format costs
+   * nothing on the page. Same reason the per-page og:image is rendered as JPEG.
+   */
   defaultOgImage: "https://amrubbishclearance.co.uk/images/og-default.jpg",
   napVerified: true,
   napVerifiedOn: "2026-08-21",

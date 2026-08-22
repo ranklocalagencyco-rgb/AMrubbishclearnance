@@ -25,7 +25,7 @@ import { img } from "../../data/servicePages/images";
 import { hubSchema } from "../../utils/schema";
 
 const path = "/service-areas";
-const title = `${hubMeta.title} | ${business.name}`;
+const title = `${hubMeta.title} | ${business.titleSuffix}`;
 const description = hubMeta.description;
 const canonical = absoluteUrl(path);
 const crumbs = [
@@ -52,7 +52,7 @@ const counties = [...new Set(areas.map((a) => a.county))];
     heading={hubMeta.heading}
     tagline={`${counties.join(", ")}.`}
     lead={hubMeta.intro}
-    image={{ src: img.brandedVan.src, alt: img.brandedVan.alt, position: "70% center" }}
+    image={img.brandedVan}
     primaryCta={primaryCta}
   >
     <Fragment slot="after">

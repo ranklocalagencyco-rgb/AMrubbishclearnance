@@ -1,5 +1,6 @@
 import type { ServicePageData } from "./types";
 import { img } from "./images";
+import { pairs } from "../gallery";
 import { areaLinks, standardProofPoints, notAcceptedStandard, reg } from "./shared";
 import { business } from "../business";
 import { fromPriceText, fullPriceText, fromWeightText, fullWeightText, mattressPrice, fridgePrice, sofaPrice } from "../pricing";
@@ -7,7 +8,7 @@ import { fromPriceText, fullPriceText, fromWeightText, fullWeightText, mattressP
 export const endOfTenancyClearance: ServicePageData = {
   slug: "end-of-tenancy-clearance",
   meta: {
-    title: `End of Tenancy Clearance Windsor from ${fromPriceText}`,
+    title: "End of Tenancy Clearance Windsor",
     description: `End of tenancy clearance in Windsor and Berkshire from ${fromPriceText} a load. Furniture, white goods and anything left behind, cleared by a licensed carrier.`,
   },
   hero: {
@@ -69,8 +70,9 @@ export const endOfTenancyClearance: ServicePageData = {
   },
   beforeAfter: {
     heading: "Before and after",
-    intro: "Real photographs from our own end of tenancy clearances will be shown here as landlords and agents agree to share them. We never use stock or AI imagery in this section.",
-    pair: null,
+    intro:
+      "Real photographs from one of our own clearances — the same room before and after dismantled units, flooring and refurbishment waste were removed, ready for the next tenant. We never use stock or AI imagery in this section.",
+    pair: pairs.strippedRoom,
   },
   why: {
     heading: "Why choose AM Rubbish Clearance",

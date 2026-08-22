@@ -21,7 +21,7 @@ import type { AreaPageData } from "./types";
 export const langley: AreaPageData = {
   slug: "langley",
   meta: {
-    title: `Rubbish Removal Langley | Clearance from ${fromPriceText}`,
+    title: `Rubbish Removal Langley from ${fromPriceText}`,
     description: `Licensed rubbish removal in Langley from ${fromPriceText} a load — flats, end-of-tenancy, houses and business units across Foxborough, Kedermister and St Mary's.`,
   },
   hero: {
@@ -166,7 +166,7 @@ export const langley: AreaPageData = {
     points: areaProofPoints(
       `Langley is on our side of Slough — ${business.baseArea} sits just south of the town, so Langley, Colnbrook and Poyle are part of our everyday working area.`,
     ),
-    image: img.householdItems,
+    image: img.timberGardenWaste,
   },
   serviceLinks: {
     intro:

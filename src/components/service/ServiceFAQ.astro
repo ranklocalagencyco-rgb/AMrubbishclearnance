@@ -4,8 +4,9 @@
  * Every question and answer is rendered in the HTML, so FAQPage schema is permitted for this
  * page (the schema is built from the same `faq.items` array in ServicePage.astro).
  *
- * Items flagged `confirm: true` emit a `<!-- CONFIRM WITH CLIENT -->` comment next to the
- * answer so the build stays honest until the client signs the wording off.
+ * `faq.items[].confirm` marks wording the client has not signed off yet. It is tracked in the
+ * data only and deliberately renders NOTHING - the marker used to ship in the production HTML.
+ * Open items live in the header comment of each src/data/servicePages/*.ts file.
  *
  * A quiet quote banner follows the list: photos → price is the primary path on every page.
  */
@@ -53,7 +54,6 @@ const { faq, id = "faq-heading" } = Astro.props;
                 </span>
               </summary>
               <div class="pb-6 pr-2 md:pr-16 text-[1rem] leading-relaxed text-slate max-w-[68ch]">
-                {item.confirm && <Fragment set:html="<!-- CONFIRM WITH CLIENT -->" />}
                 <p>{item.answer}</p>
               </div>
             </details>

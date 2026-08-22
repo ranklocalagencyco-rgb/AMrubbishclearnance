@@ -7,7 +7,7 @@
  *  - description  meta description and og:description
  *  - canonical    absolute canonical URL (no trailing slash except root)
  *  - ogImage?     absolute OG image URL (defaults to business.defaultOgImage)
- *  - noindex?     adds <meta name="robots" content="noindex, nofollow"> (default false)
+ *  - noindex?     adds <meta name="robots" content="noindex"> (default false)
  *  - schema?      JSON-LD object (normally a @graph from src/utils/schema.ts)
  *  - actionBar?   show the mobile sticky Call / Quote bar (default true; off on noindex pages)
  *  - actionBarQuoteHref?  destination of the bar's quote column (/contact passes "#quote-form")
@@ -63,7 +63,7 @@ const jsonLd = schema ? JSON.stringify(schema).replace(/</g, "\u003c") : null;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {noindex && <meta name="robots" content="noindex" />}
 
     <!-- Fonts: self-hosted variable woff2, preloaded -->
     <link

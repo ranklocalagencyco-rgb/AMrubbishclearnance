@@ -26,7 +26,7 @@ export interface ServiceCardData {
   title: string;
   blurb: string;
   icon: IconName;
-  image: { src: ImageMetadata; alt: string; position?: string };
+  image: { src: ImageMetadata; alt: string; title?: string; position?: string };
 }
 
 export const serviceCards: ServiceCardData[] = [
@@ -38,6 +38,7 @@ export const serviceCards: ServiceCardData[] = [
     image: {
       src: serviceHouse,
       alt: "Sofa and household furniture in a lounge ahead of a house clearance.",
+      title: "Lounge furniture before a house clearance",
     },
   },
   {
@@ -48,6 +49,7 @@ export const serviceCards: ServiceCardData[] = [
     image: {
       src: serviceGarden,
       alt: "Cleared rear garden area beside a brick residential property.",
+      title: "Cleared rear garden after a garden clearance",
     },
   },
   {
@@ -58,6 +60,7 @@ export const serviceCards: ServiceCardData[] = [
     image: {
       src: serviceOffice,
       alt: "Clearance workers removing office furniture and boxed equipment from a UK office.",
+      title: "Office clearance (illustration)",
     },
   },
   {
@@ -68,6 +71,7 @@ export const serviceCards: ServiceCardData[] = [
     image: {
       src: serviceCommercial,
       alt: "Bulk bags of commercial waste collected for clearance.",
+      title: "Bulk bags of commercial waste",
     },
   },
   {
@@ -78,6 +82,7 @@ export const serviceCards: ServiceCardData[] = [
     image: {
       src: serviceWaitLoad,
       alt: "Clearance vehicle loaded with cardboard and bulky waste for removal.",
+      title: "Vehicle loaded with cardboard and bulky waste",
     },
   },
   {
@@ -88,6 +93,7 @@ export const serviceCards: ServiceCardData[] = [
     image: {
       src: serviceEndOfTenancy,
       alt: "Empty, cleared room in a rental property after an end-of-tenancy clearance.",
+      title: "Cleared rental room after an end-of-tenancy clearance",
     },
   },
   {
@@ -98,6 +104,7 @@ export const serviceCards: ServiceCardData[] = [
     image: {
       src: serviceProperty,
       alt: "Room full of furniture and boxes before a property clearance.",
+      title: "Furniture and boxes before a property clearance",
     },
   },
   {
@@ -108,6 +115,7 @@ export const serviceCards: ServiceCardData[] = [
     image: {
       src: serviceFlat,
       alt: "Room filled with books and shelving before a flat clearance.",
+      title: "Books and shelving before a flat clearance",
     },
   },
 ];

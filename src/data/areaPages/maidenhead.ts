@@ -18,7 +18,7 @@ import type { AreaPageData } from "./types";
 export const maidenhead: AreaPageData = {
   slug: "maidenhead",
   meta: {
-    title: `Rubbish Removal Maidenhead | Clearance from ${fromPriceText}`,
+    title: `Rubbish Removal Maidenhead from ${fromPriceText}`,
     description: `Licensed rubbish removal in Maidenhead from ${fromPriceText} a load — flats, house clearances, offices and units, from town-centre permit streets to Cox Green.`,
   },
   hero: {
@@ -162,7 +162,7 @@ export const maidenhead: AreaPageData = {
     points: areaProofPoints(
       `Maidenhead sits along the A308 and M4 corridor from our ${business.baseArea} base, so it is a regular part of our round for both domestic and commercial work.`,
     ),
-    image: img.parkingAccess,
+    image: img.clearedSidePassage,
   },
   serviceLinks: {
     intro: "All eight services run in Maidenhead at the published load prices. House clearance has a dedicated Maidenhead page; the rest link through to the main service pages.",

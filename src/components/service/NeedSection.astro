@@ -39,8 +39,10 @@ const position = need.image.position ?? "center";
         <Image
           src={need.image.src}
           alt={need.image.alt}
-          widths={[480, 768, 1024, 1280]}
-          sizes="(min-width: 1024px) 40vw, 100vw"
+          title={need.image.title}
+          widths={[420, 540, 660, 820, 1040, 1280]}
+          sizes="(min-width: 1024px) 40vw, calc(100vw - 40px)"
+          quality={72}
           loading="lazy"
           decoding="async"
           class="absolute inset-0 h-full w-full object-cover"

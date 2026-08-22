@@ -17,5 +17,5 @@ import { finalCta } from "../../data/homepage";
   body={finalCta.body}
   primary={{ label: `Call ${business.phone}`, href: business.phoneTel, icon: "phone", ariaLabel: `Call ${business.phone}` }}
   secondary={{ label: primaryCta.label, href: primaryCta.href }}
-  image={{ src: finalCta.image.src, alt: finalCta.image.alt, position: "60% center" }}
+  image={{ ...finalCta.image, position: "60% center" }}
 />

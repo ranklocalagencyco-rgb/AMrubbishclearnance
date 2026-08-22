@@ -41,8 +41,10 @@ const position = context.image.position ?? "center";
         <Image
           src={context.image.src}
           alt={context.image.alt}
-          widths={[480, 768, 1024, 1280]}
-          sizes="(min-width: 1024px) 40vw, 100vw"
+          title={context.image.title}
+          widths={[420, 540, 660, 820, 1040, 1280]}
+          sizes="(min-width: 1024px) 40vw, calc(100vw - 40px)"
+          quality={72}
           loading="lazy"
           decoding="async"
           class="absolute inset-0 h-full w-full object-cover"

@@ -1,5 +1,6 @@
 import type { ServicePageData } from "./types";
 import { img } from "./images";
+import { pairs } from "../gallery";
 import { areaLinks, standardProofPoints, notAcceptedStandard, reg } from "./shared";
 import { business } from "../business";
 import { fromPriceText, fullPriceText, fromWeightText, fullWeightText, hardcoreRate, soilRate } from "../pricing";
@@ -8,7 +9,7 @@ export const gardenClearance: ServicePageData = {
   slug: "garden-clearance",
   meta: {
     title: `Garden Clearance Windsor from ${fromPriceText}`,
-    description: `Garden clearance in Windsor and Berkshire from ${fromPriceText} a quarter load. Green waste, sheds, fencing, soil and rubble loaded and removed by a licensed carrier.`,
+    description: `Garden clearance in Windsor and Berkshire from ${fromPriceText} a quarter load. Green waste, sheds, fencing, soil and rubble cleared by a licensed carrier.`,
   },
   hero: {
     eyebrow: "Garden clearance · Windsor and Berkshire",
@@ -69,8 +70,9 @@ export const gardenClearance: ServicePageData = {
   },
   beforeAfter: {
     heading: "Before and after",
-    intro: "Real photographs from our own garden clearances will be shown here as customers agree to share them. We never use stock or AI imagery in this section.",
-    pair: null,
+    intro:
+      "Real photographs from one of our own garden clearances — the same stretch of fence before and after a long pile of cut branches and green waste was taken away. We never use stock or AI imagery in this section.",
+    pair: pairs.greenWaste,
   },
   why: {
     heading: "Why choose AM Rubbish Clearance",

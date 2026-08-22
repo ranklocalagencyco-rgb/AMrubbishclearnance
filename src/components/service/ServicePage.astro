@@ -43,7 +43,7 @@ const { data } = Astro.props;
 const service = getService(data.slug);
 if (!service) throw new Error(`ServicePage: no entry in services.ts for slug "${data.slug}"`);
 
-const title = `${data.meta.title} | ${business.name}`;
+const title = `${data.meta.title} | ${business.titleSuffix}`;
 const canonical = absoluteUrl(service.path);
 
 const crumbs: Crumb[] = [

@@ -1,5 +1,6 @@
 import type { ServicePageData } from "./types";
 import { img } from "./images";
+import { pairs } from "../gallery";
 import { areaLinks, standardProofPoints, notAcceptedStandard, reg } from "./shared";
 import { business } from "../business";
 import { fromPriceText, fullPriceText, fromWeightText, fullWeightText, hardcoreRate, soilRate } from "../pricing";
@@ -7,7 +8,7 @@ import { fromPriceText, fullPriceText, fromWeightText, fullWeightText, hardcoreR
 export const commercialClearance: ServicePageData = {
   slug: "commercial-clearance",
   meta: {
-    title: `Commercial Clearance Windsor from ${fromPriceText}`,
+    title: "Commercial Clearance Windsor",
     description: `Commercial clearance in Windsor and Berkshire from ${fromPriceText} a load. Shops, warehouses and units cleared by a licensed carrier with waste transfer notes.`,
   },
   hero: {
@@ -70,8 +71,9 @@ export const commercialClearance: ServicePageData = {
   },
   beforeAfter: {
     heading: "Before and after",
-    intro: "Real photographs from our own commercial clearances will be shown here as clients agree to share them. We never use stock or AI imagery in this section.",
-    pair: null,
+    intro:
+      "Real photographs from one of our own commercial clearances — the same parking bay before and after stored furniture, equipment and containers were removed. We never use stock or AI imagery in this section.",
+    pair: pairs.parkingBay,
   },
   why: {
     heading: "Why choose AM Rubbish Clearance",

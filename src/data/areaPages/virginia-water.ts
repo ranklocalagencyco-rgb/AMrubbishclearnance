@@ -31,12 +31,12 @@ import type { AreaPageData } from "./types";
 export const virginiaWater: AreaPageData = {
   slug: "virginia-water",
   meta: {
-    title: `Rubbish Removal Virginia Water | Clearance from ${fromPriceText}`,
+    title: "Rubbish Removal Virginia Water",
     description: `Licensed rubbish removal in Virginia Water from ${fromPriceText} a load — large houses, grounds, basements and gated developments across GU25, by timed visit.`,
   },
   hero: {
     lead: `Rubbish removal and clearance across Virginia Water — very large detached houses on private estate roads, grounds measured in acres, gated developments with their own rules, and flats above the parades by the station. Priced by the load from photographs, with loading and licensed disposal included.`,
-    image: img.booksRoom, // <!-- REAL IMAGE PREFERRED -->
+    image: img.gardenBuildersWasteBefore, // <!-- REAL IMAGE PREFERRED -->
   },
   context: {
     heading: "Why does a Virginia Water clearance need planning first?",

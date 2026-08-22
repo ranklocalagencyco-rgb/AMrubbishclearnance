@@ -35,7 +35,7 @@ export const beaconsfieldHouseClearance: HouseClearancePageData = {
   },
   hero: {
     lead: "Beaconsfield house clearances are usually about what is being settled rather than what is being thrown away: an estate, a sale, or a family home that has been lived in for decades. We clear Old Town period houses, New Town family homes and Holtspur properties as a licensed waste carrier, working to whatever timetable the family or the solicitor has set.",
-    image: img.clutteredRoom,
+    image: img.kitchenClearanceBefore,
   },
   need: {
     heading: "When do you need a house clearance in Beaconsfield?",
@@ -188,7 +188,7 @@ export const beaconsfieldHouseClearance: HouseClearancePageData = {
         "We cover the Old Town, the New Town and Holtspur from our base in Datchet, so a Beaconsfield clearance is ordinary local work rather than a job we travel out for.",
       ),
     ),
-    image: img.cardboardItems,
+    image: img.clearedGarage,
   },
   faq: {
     heading: "House clearance in Beaconsfield — frequently asked questions",

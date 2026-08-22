@@ -22,11 +22,12 @@ import WhyChoose from "../components/home/WhyChoose.astro";
 import ReviewsSection from "../components/home/ReviewsSection.astro";
 import FinalCta from "../components/home/FinalCta.astro";
 import { business, absoluteUrl } from "../data/business";
+import { fromPriceText } from "../data/pricing";
 import { homepageSchema } from "../utils/schema";
 
-const title = `Waste Removal Service in Windsor, Berkshire | ${business.name}`;
+const title = `Rubbish Removal Windsor from ${fromPriceText} | ${business.titleSuffix}`;
 const description =
-  "Licensed, insured rubbish clearance and waste removal across Windsor and Berkshire. House, garden, office and commercial clearance. Free quotes, 7 days.";
+  "Licensed, insured rubbish clearance across Windsor and Berkshire. House, garden, office and commercial waste removed. Free quotes, open 7 days a week.";
 const canonical = absoluteUrl("/");
 const schema = homepageSchema(title, description);
 ---

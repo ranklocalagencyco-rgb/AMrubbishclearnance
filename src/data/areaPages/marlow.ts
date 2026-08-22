@@ -26,7 +26,7 @@ import type { AreaPageData } from "./types";
 export const marlow: AreaPageData = {
   slug: "marlow",
   meta: {
-    title: `Rubbish Removal Marlow | Clearance from ${fromPriceText}`,
+    title: `Rubbish Removal Marlow from ${fromPriceText}`,
     description: `Licensed rubbish removal in Marlow from ${fromPriceText} a load — house and garden clearance, sheds, refits and business units across Marlow and Marlow Bottom.`,
   },
   hero: {

@@ -28,8 +28,8 @@ import type { AreaPageData } from "./types";
 export const gerrardsCross: AreaPageData = {
   slug: "gerrards-cross",
   meta: {
-    title: `Rubbish Removal Gerrards Cross | Clearance from ${fromPriceText}`,
-    description: `House, probate, renovation and flat clearance across Gerrards Cross SL9 from ${fromPriceText} a load. Licensed carrier, with a booked slot on commuter-parked streets.`,
+    title: "Rubbish Removal Gerrards Cross",
+    description: `House, probate, renovation and flat clearance in Gerrards Cross SL9 from ${fromPriceText} a load. Licensed carrier, with a booked slot on busy streets.`,
   },
   hero: {
     lead: `Rubbish removal and clearance across Gerrards Cross — large family houses with full lofts and garages, renovation strip-outs, and flats near the station where a vehicle cannot sit for long. Priced by the load from photographs, with loading and licensed disposal included.`,
@@ -173,7 +173,7 @@ export const gerrardsCross: AreaPageData = {
     points: areaProofPoints(
       `Gerrards Cross, Fulmer and the Chalfont St Peter edge are part of our regular round from ${business.baseArea}, so a large house can be planned as more than one visit if that is what it needs.`,
     ),
-    image: img.loadedCardboardVehicle,
+    image: img.bricksRenovation,
   },
   serviceLinks: {
     intro:

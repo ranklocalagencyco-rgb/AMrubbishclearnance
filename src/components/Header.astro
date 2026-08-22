@@ -11,6 +11,8 @@
 import { business } from "../data/business";
 import { mainNav, primaryCta } from "../data/navigation";
 import Button from "./Button.astro";
+import { Image } from "astro:assets";
+import logo from "../assets/images/logo.jpg";
 
 const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const isActive = (href: string) =>
@@ -34,17 +36,16 @@ const phoneIcon =
         class="flex items-center gap-3 shrink-0 rounded-sm"
         aria-label={`${business.name} — home`}
       >
-        <picture>
-          <source srcset="/images/logo-400.webp" type="image/webp" />
-          <img
-            src="/images/logo.jpg"
-            alt={business.name}
-            width="504"
-            height="596"
-            class="h-[46px] lg:h-[60px] w-auto transition-[height] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] [.is-compact_&]:lg:h-[50px]"
-            decoding="async"
-          />
-        </picture>
+        <Image
+          src={logo}
+          alt={business.name}
+          widths={[39, 51, 78, 102, 153]}
+          quality={90}
+          sizes="(min-width: 1024px) 51px, 39px"
+          loading="eager"
+          class="h-[46px] lg:h-[60px] w-auto transition-[height] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] [.is-compact_&]:lg:h-[50px]"
+          decoding="async"
+        />
       </a>
 
       <!-- Desktop nav -->

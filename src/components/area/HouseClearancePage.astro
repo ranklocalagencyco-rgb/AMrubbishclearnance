@@ -61,7 +61,7 @@ if (data.included.rows.length < 8) {
 }
 
 const path = hcPath(area);
-const title = `${data.meta.title} | ${business.name}`;
+const title = `${data.meta.title} | ${business.titleSuffix}`;
 const canonical = absoluteUrl(path);
 
 const crumbs: Crumb[] = [

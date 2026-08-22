@@ -17,7 +17,18 @@ import type { IconName } from "../../components/icons";
 export interface ServiceImage {
   src: ImageMetadata;
   alt: string;
-  /** CSS object-position for tall photos in landscape frames, e.g. "center 35%". */
+  /**
+   * HTML `title` for the rendered <img> — a short name for the photograph, shown as the
+   * browser tooltip. It is NOT a substitute for `alt`: alt describes the picture for people
+   * who cannot see it, title names it. Keep them different, keep both factual, and mark AI
+   * images "(illustration)" so a tooltip can never imply a real job.
+   */
+  title?: string;
+  /**
+   * CSS object-position for tall photos in landscape frames, e.g. "center 35%".
+   * In the PageHero band (roughly 2.3:1) the crop is VERTICAL for every source narrower than
+   * that, which is all of them — so a horizontal value like "70% center" is silently ignored.
+   */
   position?: string;
   /** Real client photograph or AI atmosphere image (never captioned as a job). */
   kind: "real" | "ai";

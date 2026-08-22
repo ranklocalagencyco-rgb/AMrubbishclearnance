@@ -1,5 +1,6 @@
 import type { ServicePageData } from "./types";
 import { img } from "./images";
+import { pairs } from "../gallery";
 import { areaLinks, standardProofPoints, notAcceptedStandard, reg } from "./shared";
 import { business } from "../business";
 import { fromPriceText, fromWeightText, fullWeightText, priceRangeText, loadPrices } from "../pricing";
@@ -12,7 +13,7 @@ const full = loadPrices[loadPrices.length - 1];
 export const waitAndLoad: ServicePageData = {
   slug: "wait-and-load",
   meta: {
-    title: `Wait and Load Rubbish Removal Windsor from ${fromPriceText}`,
+    title: "Wait and Load Rubbish Removal Windsor",
     description: `Wait and load rubbish removal in Windsor from ${fromPriceText}: the skip-hire alternative with no permit, no loading and nothing left outside. Licensed carrier.`,
   },
   hero: {
@@ -31,7 +32,7 @@ export const waitAndLoad: ServicePageData = {
       "The practical difference is time. A skip is delivered, sits for days or weeks while you fill it, then is collected. Wait and load is one visit of between fifteen minutes and an hour, depending on the load size, after which the waste is already on its way to a licensed facility.",
       "Pricing is by load size rather than by skip size. If your waste only fills a quarter of the vehicle, you pay the quarter-load price, which is where most skips fall down: you pay for the whole skip whether it is full or not.",
     ],
-    image: img.loadingWorkersAi,
+    image: img.loadedTipperMixed,
   },
   pricing: {
     heading: "How much does wait and load cost?",
@@ -86,8 +87,9 @@ export const waitAndLoad: ServicePageData = {
   },
   beforeAfter: {
     heading: "Before and after",
-    intro: "Real photographs from our own wait and load collections will be shown here as customers agree to share them. We never use stock or AI imagery in this section.",
-    pair: null,
+    intro:
+      "Real photographs from one of our own collections — the same garden corner before and after pallets, bags and mixed bulky waste were loaded and taken away. We never use stock or AI imagery in this section.",
+    pair: pairs.gardenBulky,
   },
   why: {
     heading: "Why choose AM Rubbish Clearance",

@@ -58,7 +58,8 @@ export interface AreaPageData {
   hero: {
     /** At most two sentences: what + where, licensed operator. */
     lead: string;
-    /** 16:9 slot. <!-- REAL IMAGE PREFERRED --> */
+    /** Full-bleed PageHero band, roughly 2.3:1 — a 3:4 photograph shows about a third of its
+     *  height here, so pick a frame that survives the crop. <!-- REAL IMAGE PREFERRED --> */
     image: ServiceImage;
   };
   context: {

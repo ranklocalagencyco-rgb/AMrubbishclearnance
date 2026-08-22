@@ -28,7 +28,7 @@ export interface Props {
   accent?: string;
   intro?: string;
   points: ProofPanelPoint[];
-  image: { src: ImageMetadata; alt: string; position?: string };
+  image: { src: ImageMetadata; alt: string; title?: string; position?: string };
   class?: string;
 }
 
@@ -42,8 +42,10 @@ const { id = "why-heading", eyebrow, heading, accent, intro, points, image, clas
       <Image
         src={image.src}
         alt={image.alt}
-        widths={[640, 960, 1280, 1600]}
-        sizes="(min-width: 1024px) 46vw, 100vw"
+        title={image.title}
+        widths={[560, 720, 900, 1120, 1440]}
+        quality={72}
+        sizes="(min-width: 1024px) 46vw, calc(100vw - 40px)"
         loading="lazy"
         decoding="async"
         class="absolute inset-0 h-full w-full object-cover"

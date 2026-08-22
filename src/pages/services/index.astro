@@ -26,7 +26,7 @@ import { img } from "../../data/servicePages/images";
 import { hubSchema } from "../../utils/schema";
 
 const path = "/services";
-const title = `${hubMeta.title} | ${business.name}`;
+const title = `${hubMeta.title} | ${business.titleSuffix}`;
 const description = hubMeta.description;
 const canonical = absoluteUrl(path);
 const crumbs = [
@@ -72,7 +72,7 @@ const trust: TrustBandItem[] = [
     heading={hubMeta.heading}
     tagline={`Every service from ${fromPriceText} a load.`}
     lead={hubMeta.intro}
-    image={{ src: img.loadingWorkersAi.src, alt: img.loadingWorkersAi.alt, position: "65% center" }}
+    image={img.rubbleBuildersWasteBefore}
     primaryCta={{ label: "Send photos, get a price", href: primaryCta.href }}
     secondaryCta={{ label: `Call ${business.phone}`, href: business.phoneTel, icon: "phone", ariaLabel: `Call ${business.phone}` }}
   >
@@ -96,7 +96,7 @@ const trust: TrustBandItem[] = [
               icon={card.icon}
               image={card.image}
               label={card.anchor}
-              sizes="(min-width: 1280px) 22vw, (min-width: 640px) 50vw, 100vw"
+              sizes="(min-width: 1280px) 22vw, (min-width: 640px) calc(50vw - 46px), calc(100vw - 40px)"
               loading={i < 2 ? "eager" : "lazy"}
               class="w-full"
             />

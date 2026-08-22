@@ -25,12 +25,12 @@ import { fromPriceText, fullPriceText, fromWeightText, fullWeightText } from "..
 export const ascotHouseClearance: HouseClearancePageData = {
   slug: "ascot",
   meta: {
-    title: "House Clearance Ascot",
+    title: `House Clearance Ascot from ${fromPriceText}`,
     description: `House clearance in Ascot from ${fromPriceText} a load. Licensed waste carrier for detached houses, lofts, garages and outbuildings, probate and pre-sale.`,
   },
   hero: {
     lead: "House clearances in Ascot are usually large ones: detached houses on generous plots, with lofts, garages and outbuildings that have been filling up for decades. We clear the whole property or one room at a time, as a licensed waste carrier working across Ascot, North Ascot, South Ascot and Sunninghill.",
-    image: img.garageStorage,
+    image: img.fullGarageBefore,
   },
   need: {
     heading: "When do you need a house clearance in Ascot?",
@@ -42,7 +42,7 @@ export const ascotHouseClearance: HouseClearancePageData = {
       "Probate and inheritance clearances are the other constant. They are almost always organised by someone who does not live in the property — an executor, a son or daughter, or a solicitor's office instructing on the family's behalf — and Ascot has an unusually high number of households holding a second address (10.7%), so an empty house waiting on an estate is a normal situation here rather than an unusual one. That part of the job is set out in full further down this page.",
       "The last group is pre-sale. Houses get emptied before they go on the market, between exchange and completion, or after a sale to a buyer who intends to remodel. We work to the timetable the agent or solicitor has set and leave the property empty and brushed through, whether the next step is photographs, a valuation or handing over the keys.",
     ],
-    image: img.householdItems,
+    image: img.flatPackFurniture,
   },
   pricing: {
     heading: "How much does house clearance cost in Ascot?",

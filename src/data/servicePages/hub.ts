@@ -19,7 +19,7 @@ export interface HubCard {
 }
 
 export const hubMeta = {
-  title: "Our Clearance Services | Rubbish Removal Windsor",
+  title: "Rubbish Clearance Services Windsor",
   description: `Eight clearance services across Windsor and Berkshire from ${fromPriceText} a load: house, garden, office, commercial, property, tenancy, flat and wait and load.`,
   heading: "Our Clearance Services",
   intro:

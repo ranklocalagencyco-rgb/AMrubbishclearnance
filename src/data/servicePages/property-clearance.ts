@@ -1,5 +1,6 @@
 import type { ServicePageData } from "./types";
-import { img, garagePair } from "./images";
+import { img } from "./images";
+import { pairs } from "../gallery";
 import { areaLinks, standardProofPoints, notAcceptedStandard, reg } from "./shared";
 import { business } from "../business";
 import { fromPriceText, fullPriceText, fromWeightText, fullWeightText } from "../pricing";
@@ -69,8 +70,9 @@ export const propertyClearance: ServicePageData = {
   },
   beforeAfter: {
     heading: "Before and after",
-    intro: "Real photographs from our own clearances. We never use stock or AI imagery here, so this section grows only as customers agree to share their photos.",
-    pair: garagePair,
+    intro:
+      "Real photographs from one of our own clearances — the same garage before and after the bicycle, tyres, old electronics and stored items were removed. We never use stock or AI imagery in this section.",
+    pair: pairs.garage,
   },
   sensitive: {
     heading: "Clearing a property for an estate",

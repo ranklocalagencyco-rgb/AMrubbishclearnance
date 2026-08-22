@@ -50,7 +50,8 @@ export interface HouseClearancePageData {
   hero: {
     /** Exactly two sentences, leading with this town's dominant house-clearance driver. */
     lead: string;
-    /** 16:9 slot. <!-- REAL IMAGE PREFERRED --> */
+    /** Full-bleed PageHero band, roughly 2.3:1 — a 3:4 photograph shows about a third of its
+     *  height here, so pick a frame that survives the crop. <!-- REAL IMAGE PREFERRED --> */
     image: ServiceImage;
   };
   need: {

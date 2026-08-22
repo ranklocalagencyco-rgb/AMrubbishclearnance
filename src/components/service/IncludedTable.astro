@@ -2,6 +2,9 @@
 /**
  * IncludedTable — "What is included" as a two-column table (item + details, 6–10 rows)
  * followed by a clearly separated "What we cannot take" note.
+ *
+ * OPEN ITEM: `included.notAccepted` wording is still awaiting the client's definitive list of
+ * items we cannot take. Tracked here only - nothing about it is rendered into the HTML.
  */
 import Section from "../Section.astro";
 import Icon from "../Icon.astro";
@@ -57,7 +60,6 @@ const { included, id = "included-heading" } = Astro.props;
         <div>
           <h3 class="font-display font-semibold text-ink text-[1.0625rem]">What we cannot take</h3>
           <p class="mt-1 text-[0.95rem] leading-relaxed text-slate">{included.notAccepted}</p>
-          <!-- CONFIRM WITH CLIENT: exclusion list wording -->
         </div>
       </div>
     </div>

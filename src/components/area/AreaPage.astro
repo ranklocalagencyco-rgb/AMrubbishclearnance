@@ -51,7 +51,7 @@ const area = getArea(data.slug);
 if (!area) throw new Error(`AreaPage: no entry in areas.ts for slug "${data.slug}"`);
 if (data.faq.items.length < 8) throw new Error(`AreaPage/${data.slug}: FAQ needs at least 8 questions`);
 
-const title = `${data.meta.title} | ${business.name}`;
+const title = `${data.meta.title} | ${business.titleSuffix}`;
 const canonical = absoluteUrl(area.path);
 
 const crumbs: Crumb[] = [

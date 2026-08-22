@@ -27,12 +27,12 @@ import type { AreaPageData } from "./types";
 export const sunningdale: AreaPageData = {
   slug: "sunningdale",
   meta: {
-    title: `Rubbish Removal Sunningdale | Clearance from ${fromPriceText}`,
+    title: `Rubbish Removal Sunningdale from ${fromPriceText}`,
     description: `Licensed rubbish removal in Sunningdale from ${fromPriceText} a load — house, flat, garden and probate clearance across SL5, booked as a timed visit.`,
   },
   hero: {
     lead: `Rubbish removal and clearance across Sunningdale — long-held houses with full lofts and garages, flats near the station, and timed visits on an A30 that stops every time the barriers come down. Priced by the load from photographs, with loading and licensed disposal included.`,
-    image: img.clutteredRoom, // <!-- REAL IMAGE PREFERRED -->
+    image: img.loadedVehicleFeature, // <!-- REAL IMAGE PREFERRED -->
   },
   context: {
     heading: "Why can't you take Sunningdale waste to the nearest tip?",
@@ -172,7 +172,7 @@ export const sunningdale: AreaPageData = {
     points: areaProofPoints(
       `Sunningdale sits on our regular round from ${business.baseArea}, between the Royal Borough villages and the Surrey side of the A30 — so we plan the approach and the standing position before the day, not on your driveway.`,
     ),
-    image: img.houseSofa,
+    image: img.baggedWasteSideAccess,
   },
   serviceLinks: {
     intro:

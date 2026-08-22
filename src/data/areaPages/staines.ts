@@ -19,7 +19,7 @@ import type { AreaPageData } from "./types";
 export const staines: AreaPageData = {
   slug: "staines",
   meta: {
-    title: `Rubbish Removal Staines-upon-Thames | Clearance from ${fromPriceText}`,
+    title: "Rubbish Removal Staines-upon-Thames",
     description: `Licensed rubbish removal in Staines-upon-Thames from ${fromPriceText} a load — flats, end-of-tenancy, offices and house clearance across the town and Laleham.`,
   },
   hero: {

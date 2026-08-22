@@ -18,12 +18,12 @@ import type { AreaPageData } from "./types";
 export const beaconsfield: AreaPageData = {
   slug: "beaconsfield",
   meta: {
-    title: `Rubbish Removal Beaconsfield | House and Property Clearance`,
-    description: `Rubbish removal in Beaconsfield Old Town, New Town and Holtspur from ${fromPriceText} a load. Licensed house and probate clearance, carried from inside, not kerbside.`,
+    title: "Rubbish Removal Beaconsfield",
+    description: `Rubbish removal in Beaconsfield Old Town, New Town and Holtspur from ${fromPriceText} a load. Licensed house and probate clearance, carried out from inside.`,
   },
   hero: {
     lead: `Licensed rubbish removal for Beaconsfield's Old Town, New Town, Holtspur and Wilton Park — whole-house and probate clearances, renovation strip-outs and garden waste, priced by the load with loading and disposal included. Based in ${business.baseArea}, just off the M4 side of the M25.`,
-    image: img.booksRoom, // <!-- REAL IMAGE PREFERRED -->
+    image: img.concreteMasonryRubble, // <!-- REAL IMAGE PREFERRED -->
   },
   context: {
     heading: "Why is house clearance the main job in Beaconsfield?",
@@ -162,7 +162,7 @@ export const beaconsfield: AreaPageData = {
     points: areaProofPoints(
       `Beaconsfield is well inside our working area from ${business.baseArea}, reached via the M25 and Junction 2 of the M40, so it is part of our regular round rather than an occasional trip.`,
     ),
-    image: img.loadedBulky,
+    image: img.rubbleSideAccess,
   },
   serviceLinks: {
     intro: "Every service runs in Beaconsfield at the same published prices. House clearance has its own Beaconsfield page; the others link to the main service pages.",

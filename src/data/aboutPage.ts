@@ -20,6 +20,12 @@ import loadedVehicle from "../assets/images/feature-loaded-vehicle.jpg";
 export interface AboutImage {
   src: ImageMetadata;
   alt: string;
+  /**
+   * Short name for the photograph, rendered as the <img> title attribute (the browser
+   * tooltip). It never replaces `alt`, and AI images say "(illustration)" so a tooltip
+   * cannot imply a real job.
+   */
+  title?: string;
   position?: string;
 }
 
@@ -49,7 +55,9 @@ export const aboutHero = {
   image: {
     src: brandedVan,
     alt: "AM Rubbish Clearance branded van parked on a residential street.",
-    position: "62% center",
+    title: "AM Rubbish Clearance branded van",
+    /* Vertical — see the brandedVan note in servicePages/images.ts. */
+    position: "center 16%",
   } satisfies AboutImage,
 };
 
@@ -179,6 +187,7 @@ export const aboutProcess = {
   image: {
     src: loadedVehicle,
     alt: "Clearance vehicle loaded with household items, packaging and bagged waste ready for disposal.",
+    title: "Clearance vehicle loaded and ready for disposal",
     position: "center",
   } satisfies AboutImage,
 };

@@ -1,5 +1,6 @@
 import type { ServicePageData } from "./types";
-import { img, garagePair } from "./images";
+import { img } from "./images";
+import { pairs } from "../gallery";
 import { areaLinks, standardProcess, standardProofPoints, notAcceptedStandard, reg } from "./shared";
 import { business } from "../business";
 import { fromPriceText, fullPriceText, fromWeightText, fullWeightText } from "../pricing";
@@ -15,7 +16,7 @@ export const houseClearance: ServicePageData = {
     heading: "House Clearance Windsor",
     lead: "Full and part house clearances across Windsor, Berkshire and around 30 miles beyond, carried out by a licensed, insured local team. We do the lifting, the loading and the responsible disposal, whether you are clearing one room or a whole home.",
     priceAnchor: `Clearance from ${fromPriceText}`,
-    image: img.houseSofa,
+    image: img.residentialRefurbBefore,
   },
   need: {
     heading: "When do you need a house clearance?",
@@ -56,8 +57,9 @@ export const houseClearance: ServicePageData = {
   },
   beforeAfter: {
     heading: "Before and after",
-    intro: "Real photographs from our own clearances. We never use stock or AI imagery here, so this section grows only as customers agree to share their photos.",
-    pair: garagePair,
+    intro:
+      "Real photographs from one of our own house clearances — the same kitchen before we started and after the loose contents and rubbish were removed. We never use stock or AI imagery in this section.",
+    pair: pairs.kitchen,
   },
   sensitive: {
     heading: "House clearance after a bereavement",

@@ -11,6 +11,8 @@
 import { business } from "../data/business";
 import { footerNav } from "../data/navigation";
 import Icon from "./Icon.astro";
+import { Image } from "astro:assets";
+import logoWhite from "../assets/images/logo-white.png";
 
 const year = new Date().getFullYear();
 const linkClass =
@@ -34,11 +36,12 @@ const pipeClass = "hidden sm:inline text-white/30";
       <!-- Brand -->
       <div class="sm:col-span-2 lg:col-span-4 xl:col-span-1 max-w-sm">
         <a href="/" class="inline-block rounded-sm" aria-label={`${business.name} - home`}>
-          <img
-            src="/images/logo-white.png"
+          <Image
+            src={logoWhite}
             alt={business.name}
-            width="456"
-            height="548"
+            widths={[60, 90, 120, 180]}
+            quality={90}
+            sizes="60px"
             class="h-[72px] w-auto"
             loading="lazy"
             decoding="async"

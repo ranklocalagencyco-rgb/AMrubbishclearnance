@@ -15,7 +15,7 @@ export const officeClearance: ServicePageData = {
     heading: "Office Clearance Windsor",
     lead: "Office furniture, IT equipment and fit-out waste cleared from workplaces across Windsor, Berkshire and around 30 miles beyond by a licensed, insured commercial waste carrier. We work to your lease dates and outside your working hours, so the business keeps running while the space is emptied.",
     priceAnchor: `Office clearance from ${fromPriceText}`,
-    image: img.officeWorkersAi,
+    image: img.officeBulkBags,
   },
   need: {
     heading: "When do you need an office clearance?",

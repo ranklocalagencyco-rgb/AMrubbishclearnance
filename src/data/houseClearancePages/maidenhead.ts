@@ -33,11 +33,11 @@ export const maidenheadHouseClearance: HouseClearancePageData = {
   slug: "maidenhead",
   meta: {
     title: "House Clearance Maidenhead",
-    description: `House clearance in Maidenhead from ${fromPriceText} a load. Licensed waste carrier for town-centre flats, suburban houses and riverside homes, probate and pre-sale.`,
+    description: `House clearance in Maidenhead from ${fromPriceText} a load. Licensed waste carrier for town-centre flats, suburban houses and riverside homes.`,
   },
   hero: {
     lead: "Maidenhead asks for two different house clearances: a one-bedroom flat behind a communal door and a three or four-bedroom family house with a loft, a garage and forty years in it. We do both as a licensed waste carrier, across the town centre, the suburban roads and the riverside.",
-    image: img.booksRoom,
+    image: img.garageClearanceBefore,
   },
   need: {
     heading: "When do you need a house clearance in Maidenhead?",

@@ -31,15 +31,25 @@ import type { ImageMetadata } from "astro";
 import type { IconName } from "../components/icons";
 import { serviceCards, type ServiceCardData } from "./serviceCards";
 
-import heroTeamVehicle from "../assets/images/hero-team-vehicle-ai.jpg";
-import beforeGarage from "../assets/images/before-garage-clearance.jpg";
-import afterGarage from "../assets/images/after-garage-clearance.jpg";
+import loadedBulky from "../assets/images/am-rubbish-clearance-loaded-vehicle-bulky-waste-01.jpg";
 import whyChooseWorkers from "../assets/images/why-choose-workers.jpg";
 import brandedVan from "../assets/images/hero-branded-van.jpg";
+import { pairs as galleryPairs } from "./gallery";
 
 export interface HomeImage {
   src: ImageMetadata;
   alt: string;
+  /**
+   * Short name for the photograph, rendered as the <img> title attribute (the browser
+   * tooltip). It never replaces `alt`, and AI images say "(illustration)" so a tooltip
+   * cannot imply a real job.
+   */
+  title?: string;
+  /**
+   * CSS object-position. The hero band only ever crops top-and-bottom, so this must be a
+   * vertical value like "center 16%" — a horizontal one is silently ignored.
+   */
+  position?: string;
 }
 
 /* ------------------------------------------------------------------ */
@@ -58,10 +68,15 @@ export const hero = {
    */
   priceNote: "Loading, transport and licensed disposal included.",
   secondaryCta: { label: "Our Services", href: "/services" },
-  /** AI supporting image — background only, no caption. */
+  /**
+   * REAL photograph — the approved cropped van. Vertical crop, see the brandedVan note in
+   * servicePages/images.ts. <!-- REAL IMAGE PREFERRED -->
+   */
   image: {
-    src: heroTeamVehicle,
-    alt: "Two clearance workers loading household items into an AM Rubbish Clearance vehicle outside a British home.",
+    src: brandedVan,
+    alt: "AM Rubbish Clearance branded van parked on a residential street.",
+    title: "AM Rubbish Clearance branded van",
+    position: "center 16%",
   } satisfies HomeImage,
 };
 
@@ -126,21 +141,30 @@ export interface BeforeAfterPair {
 export const beforeAfter = {
   eyebrow: "Before & After",
   heading: "See the Difference",
-  intro: "Real photographs from our own clearances, not stock imagery. More pairs will be added as customers agree to share them.",
+  intro:
+    "Real photographs from our own clearances, not stock or AI imagery. Drag across a photograph to reveal the finished job, or use the arrows for more examples.",
   cta: { label: "Get a Free Quote", href: "/contact" },
-  /** Client confirmed on 2026-08-21 that both photographs are from the same job. */
+  /**
+   * Every pair is two frames of the SAME job, checked against each other before being
+   * published. Source and the pairs deliberately held back: src/data/gallery.ts.
+   *
+   * Order matters now that the two frames are stacked behind a wipe rather than shown
+   * side by side. A wipe only reads as one place changing if the two frames REGISTER --
+   * if the wall, fence or worktop the seam crosses continues into the other photograph.
+   * So the pairs where the camera held still lead, and the ones where it moved between
+   * frames (the parking bay, the bathroom strip-out) sit further back in the run.
+   */
   pairs: [
-    {
-      title: "Garage clearance",
-      before: {
-        src: beforeGarage,
-        alt: "Garage or outbuilding filled with stored items before a clearance.",
-      },
-      after: {
-        src: afterGarage,
-        alt: "The same garage or outbuilding cleared, with the floor and storage space visible.",
-      },
-    },
+    galleryPairs.kitchen /* the window, worktop and units run straight through the seam */,
+    galleryPairs.garage,
+    galleryPairs.courtyardRefurb,
+    galleryPairs.brickPile,
+    galleryPairs.outbuildingWaste,
+    galleryPairs.greenWaste,
+    galleryPairs.soilTurf,
+    galleryPairs.frontGardenPackaging,
+    galleryPairs.parkingBay,
+    galleryPairs.bathroomStripOut,
   ] satisfies BeforeAfterPair[],
 };
 
@@ -184,6 +208,7 @@ export const whyChoose = {
   image: {
     src: whyChooseWorkers,
     alt: "Two clearance workers loading bulky household items directly into an AM Rubbish Clearance vehicle.",
+    title: "Loading a clearance vehicle (illustration)",
   } satisfies HomeImage,
 };
 
@@ -209,9 +234,10 @@ export const finalCta = {
   /** Lime second line. */
   subheading: "Get Your Free Quote Today",
   body: "Call us or send a few details about the job and we will come back with a free, no-obligation quote. Open seven days a week.",
-  /** Real photograph of the branded van (cropped — see image rules above). */
+  /** REAL photograph — a loaded vehicle, so the page closes on the work rather than the hero. */
   image: {
-    src: brandedVan,
-    alt: "AM Rubbish Clearance branded van parked on a residential street.",
+    src: loadedBulky,
+    alt: "Clearance vehicle loaded with bulky household waste, bagged items and a bicycle frame.",
+    title: "Vehicle loaded with bulky household waste",
   } satisfies HomeImage,
 };

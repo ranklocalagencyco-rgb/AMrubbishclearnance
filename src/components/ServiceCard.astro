@@ -20,7 +20,7 @@ export interface Props {
   href: string;
   blurb: string;
   icon: IconName;
-  image: { src: ImageMetadata; alt: string; position?: string };
+  image: { src: ImageMetadata; alt: string; title?: string; position?: string };
   /** Bottom label. Defaults to "Learn more". */
   label?: string;
   /** Responsive sizes hint — set to match the grid the card sits in. */
@@ -36,7 +36,7 @@ const {
   icon,
   image,
   label = "Learn more",
-  sizes = "(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw",
+  sizes = "(min-width: 1024px) 30vw, (min-width: 640px) calc(50vw - 46px), calc(100vw - 40px)",
   loading = "lazy",
   class: className = "",
 } = Astro.props;
@@ -52,7 +52,9 @@ const {
     <Image
       src={image.src}
       alt={image.alt}
-      widths={[400, 640, 900, 1200]}
+      title={image.title}
+      widths={[420, 540, 660, 820, 1040]}
+      quality={72}
       sizes={sizes}
       loading={loading}
       decoding="async"
