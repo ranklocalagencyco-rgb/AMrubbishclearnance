@@ -1,13 +1,19 @@
 ---
 /**
- * BeforeAfterProof — REAL photographs only. When `pair` is null, labelled dashed placeholders
- * are rendered so the section keeps its place until genuine photos arrive.
+ * BeforeAfterProof — REAL photographs only, merged into one frame with a draggable
+ * curtain (BeforeAfterCompare). When `pair` is null, labelled dashed placeholders are
+ * rendered so the section keeps its place until genuine photos arrive.
  *
- * <!-- REAL IMAGE PREFERRED --> (required, in fact: AI imagery must never appear here.)
+ * The frame is capped at 900px and centred: full-bleed at this aspect would make the
+ * section taller than the copy above it, and the pair reads better at a size the eye
+ * can take in at once.
+ *
+ * <!-- REAL IMAGE PREFERRED --> (required, in fact: AI imagery must never appear here —
+ * BeforeAfterCompare throws at build time if a frame is not `kind: "real"`.)
  */
-import { Image } from "astro:assets";
 import Section from "../Section.astro";
 import Icon from "../Icon.astro";
+import BeforeAfterCompare from "../BeforeAfterCompare.astro";
 import type { ServicePageData } from "../../data/servicePages/types";
 
 export interface Props {
@@ -16,10 +22,8 @@ export interface Props {
 }
 const { beforeAfter, id = "before-after-heading" } = Astro.props;
 const pair = beforeAfter.pair;
-if (pair && (pair.before.kind !== "real" || pair.after.kind !== "real")) {
-  throw new Error("BeforeAfterProof: only real photographs may be used in the before/after section.");
-}
 const sides = ["before", "after"] as const;
+const SIZES = "(min-width: 940px) 900px, calc(100vw - 40px)";
 ---
 
 <Section bg="sage" width="wide" aria-labelledby={id}>
@@ -33,33 +37,15 @@ const sides = ["before", "after"] as const;
     </p>
   </div>
 
-  <!-- Replace with genuine before/after when available -->
-  <figure class="mt-10 lg:mt-12">
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
-      {
-        sides.map((side, i) =>
-          pair ? (
-            <div
-              class="relative overflow-hidden rounded-md bg-surface-muted shadow-card"
-              data-animate="image"
-              data-delay={String(i * 0.12)}
-            >
-              <div class="relative aspect-[4/3]">
-                <Image
-                  src={pair[side].src}
-                  alt={pair[side].alt}
-                  widths={[480, 768, 1024, 1280]}
-                  sizes="(min-width: 640px) 50vw, 100vw"
-                  loading="lazy"
-                  decoding="async"
-                  class="absolute inset-0 h-full w-full object-cover"
-                />
-              </div>
-              <span class="absolute top-4 left-4 rounded-sm bg-ink/85 px-3 py-1.5 text-[0.8125rem] font-semibold text-white">
-                {side === "before" ? "Before" : "After"}
-              </span>
-            </div>
-          ) : (
+  <figure class="mt-10 lg:mt-12 mx-auto max-w-[900px]">
+    {
+      pair ? (
+        <div data-animate="fade-up">
+          <BeforeAfterCompare pair={pair} sizes={SIZES} />
+        </div>
+      ) : (
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+          {sides.map((side) => (
             <div
               class="relative flex aspect-[4/3] flex-col items-center justify-center rounded-md border-2 border-dashed border-green-deep/30 bg-white/60 text-slate"
               role="img"
@@ -69,10 +55,10 @@ const sides = ["before", "after"] as const;
               <p class="mt-3 font-display font-semibold text-ink">{side === "before" ? "Before" : "After"}</p>
               <p class="mt-1 text-small">Genuine photo to follow</p>
             </div>
-          ),
-        )
-      }
-    </div>
+          ))}
+        </div>
+      )
+    }
     <figcaption class="mt-4 text-small text-slate">
       {
         pair ? (
@@ -80,6 +66,7 @@ const sides = ["before", "after"] as const;
             <span class="font-semibold text-ink">{pair.title}</span>
             <span aria-hidden="true"> · </span>
             Real photographs from one of our own clearances.
+            <span class="ba-hint">&#32;Drag across the photo to reveal the finished job.</span>
           </>
         ) : (
           <>Only genuine photographs from our own jobs are shown here.</>

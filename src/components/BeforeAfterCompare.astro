@@ -1,0 +1,217 @@
+---
+/**
+ * BeforeAfterCompare — one job, two photographs, stacked behind a draggable curtain.
+ *
+ * The "after" frame is the base layer; the "before" frame sits on top of it, clipped to
+ * `--reveal` of the frame width. Dragging moves the clip, so the finished job wipes in
+ * from the right. On first scroll into view the curtain opens itself once, 100% → 50%,
+ * so the effect is discoverable without anyone touching it.
+ *
+ * Every pair in the library is two frames of the same job at the same aspect ratio, which
+ * is what makes the wipe legible — the seam lands on the same fence, wall or doorway in
+ * both. Pairs where the camera moved between frames are held back in src/data/gallery.ts.
+ *
+ * REAL photographs only. This section is presented as proof of work, so an AI frame here
+ * would be a lie; the guard below throws at build time rather than shipping one.
+ *
+ * No JS: the range and the handle only exist under `html.js`, so the frame falls back to
+ * an honest half-and-half split with both labels visible and nothing that invites a drag.
+ *
+ * Styles live with the other bespoke classes at the end of src/styles/global.css.
+ * Behaviour is the module script below, which also answers a `ba:replay` event so a
+ * carousel can re-run the sweep on the slide it has just shown.
+ */
+import { Image } from "astro:assets";
+import Icon from "./Icon.astro";
+import type { BeforeAfterPair } from "../data/servicePages/types";
+
+export interface Props {
+  pair: BeforeAfterPair;
+  /** `sizes` for both frames — they are the same box, so they share one value. */
+  sizes: string;
+  /** Aspect utilities for the frame, e.g. "aspect-[4/5] sm:aspect-[4/3]". */
+  frame?: string;
+  /** Extra classes on the outer element (data-animate, margins). */
+  class?: string;
+  loading?: "eager" | "lazy";
+}
+
+const {
+  pair,
+  sizes,
+  frame = "aspect-[4/5] sm:aspect-[4/3]",
+  class: className,
+  loading = "lazy",
+} = Astro.props;
+
+if (pair.before.kind !== "real" || pair.after.kind !== "real") {
+  throw new Error(
+    `BeforeAfterCompare: only real photographs may be used as job proof (pair: ${pair.title}).`,
+  );
+}
+
+/* No frame is ever left unnamed: fall back to "<pair title> — before/after". */
+const frameTitle = (side: "before" | "after") => pair[side].title ?? `${pair.title} — ${side}`;
+
+const WIDTHS = [480, 640, 820, 1040, 1280, 1536];
+const LABEL =
+  "absolute top-3 md:top-4 rounded-sm bg-ink/85 px-3 py-1.5 text-[0.8125rem] font-semibold text-white";
+---
+
+<div class:list={["ba", className]} data-ba-compare>
+  <div class:list={["ba__frame relative overflow-hidden rounded-md bg-surface-muted shadow-card", frame]}>
+    {/* Base layer — the finished job, revealed as the curtain pulls back. */}
+    <Image
+      src={pair.after.src}
+      alt={pair.after.alt}
+      title={frameTitle("after")}
+      widths={WIDTHS}
+      sizes={sizes}
+      quality={72}
+      loading={loading}
+      decoding="async"
+      class="absolute inset-0 h-full w-full object-cover"
+    />
+    <span class:list={[LABEL, "right-3 md:right-4"]}>After</span>
+
+    {/* Curtain — the "before" frame, clipped from the left edge to --reveal. Its label is
+        inside the clip, so it leaves with the photograph it belongs to. */}
+    <div class="ba__curtain">
+      <Image
+        src={pair.before.src}
+        alt={pair.before.alt}
+        title={frameTitle("before")}
+        widths={WIDTHS}
+        sizes={sizes}
+        quality={72}
+        loading={loading}
+        decoding="async"
+        class="absolute inset-0 h-full w-full object-cover"
+      />
+      <span class:list={[LABEL, "left-3 md:left-4"]}>Before</span>
+    </div>
+
+    {/* The real control: a native range, invisible and stretched over the whole frame, so
+        pointer, touch and keyboard all work without reimplementing any of them. It sits
+        before the handle in the DOM so `~` can put a focus ring on the grip. */}
+    <input
+      class="ba__range"
+      type="range"
+      min="0"
+      max="100"
+      step="0.1"
+      value="50"
+      data-ba-range
+      aria-label={`Reveal the after photograph: ${pair.title}`}
+      aria-valuetext="Half before, half after"
+    />
+
+    <div class="ba__handle" aria-hidden="true">
+      <span class="ba__seam"></span>
+      <span class="ba__grip">
+        <Icon name="chevron-left" class="size-4" strokeWidth={2.4} />
+        <Icon name="chevron-right" class="size-4" strokeWidth={2.4} />
+      </span>
+    </div>
+  </div>
+</div>
+
+<script>
+  /**
+   * One curtain per [data-ba-compare]. The range is the source of truth; everything
+   * visual reads the --reveal custom property off the wrapper.
+   */
+  const SWEEP_FROM = 100; /* fully closed — you see the "before" and nothing else */
+  const SWEEP_TO = 50; /* resting split */
+  const SWEEP_DELAY = 280; /* let the section's fade-up land first */
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /*
+   * Keyboard steps. The range uses step="0.1" so a drag is smooth, but 0.1% a press is
+   * useless to anyone arrowing through it, so the arrows are handled here instead.
+   */
+  const KEY_STEP: Record<string, number> = {
+    ArrowLeft: -5,
+    ArrowDown: -5,
+    ArrowRight: 5,
+    ArrowUp: 5,
+    PageDown: -20,
+    PageUp: 20,
+  };
+
+  function setReveal(root: HTMLElement, range: HTMLInputElement, value: number) {
+    root.style.setProperty("--reveal", `${value}%`);
+    range.value = String(value);
+    const pct = Math.round(value);
+    range.setAttribute(
+      "aria-valuetext",
+      pct === 0 ? "After only" : pct === 100 ? "Before only" : `${pct}% before, ${100 - pct}% after`,
+    );
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-ba-compare]").forEach((root) => {
+    const range = root.querySelector<HTMLInputElement>("[data-ba-range]");
+    if (!range) return;
+
+    let swept = false;
+
+    const stopSweep = () => root.classList.remove("ba--sweep");
+
+    /** Snap shut, then open to the resting split. Once per element unless replayed. */
+    const sweep = () => {
+      if (reduced.matches) return;
+      stopSweep();
+      setReveal(root, range, SWEEP_FROM);
+      void root.offsetWidth; /* commit the closed state before transitioning away from it */
+      root.classList.add("ba--sweep");
+      requestAnimationFrame(() => setReveal(root, range, SWEEP_TO));
+    };
+
+    /* Dragging always wins: kill the transition so the curtain tracks the pointer. */
+    range.addEventListener("pointerdown", stopSweep);
+    range.addEventListener("input", () => {
+      stopSweep();
+      setReveal(root, range, Number(range.value));
+    });
+    range.addEventListener("keydown", (event) => {
+      stopSweep();
+      const step = KEY_STEP[event.key];
+      const next =
+        step !== undefined
+          ? Number(range.value) + step
+          : event.key === "Home"
+            ? 0
+            : event.key === "End"
+              ? 100
+              : null;
+      if (next === null) return;
+      event.preventDefault();
+      setReveal(root, range, Math.min(100, Math.max(0, next)));
+    });
+    root.addEventListener("transitionend", (event) => {
+      if (event.propertyName === "clip-path") stopSweep();
+    });
+
+    /* Replayed by the homepage carousel when it shows a slide. */
+    root.addEventListener("ba:replay", () => {
+      swept = true;
+      window.setTimeout(sweep, 60);
+    });
+
+    if (reduced.matches) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting || swept) continue;
+          swept = true;
+          observer.disconnect();
+          window.setTimeout(sweep, SWEEP_DELAY);
+        }
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(root);
+  });
+</script>

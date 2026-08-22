@@ -342,3 +342,141 @@ html.lenis body {
 .lenis.lenis-stopped {
   overflow: hidden;
 }
+
+/* ------------------------------------------------------------------ */
+/* Before/after curtain — src/components/BeforeAfterCompare.astro      */
+/*                                                                     */
+/* The "after" photograph is the base layer; the "before" sits on top,  */
+/* clipped from the left edge to --reveal. Moving that one value moves  */
+/* the clip, the seam and the grip together, so they never drift apart. */
+/* ------------------------------------------------------------------ */
+.ba {
+  --reveal: 50%;
+}
+.ba__curtain {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--reveal)) 0 0);
+}
+
+/*
+ * Only present while the curtain opens itself on first view. Dragging removes it so the
+ * clip tracks the pointer with no lag. Reduced motion zeroes the duration globally, and
+ * the sweep is skipped in JS as well, so the frame simply rests at its half-and-half split.
+ */
+.ba--sweep .ba__curtain {
+  transition: clip-path 0.95s var(--ease-standard);
+}
+.ba--sweep .ba__seam,
+.ba--sweep .ba__grip {
+  transition: left 0.95s var(--ease-standard);
+}
+
+/*
+ * A native range does the work: pointer, touch, keyboard and screen-reader support for
+ * free. It is invisible and stretched half a thumb past each edge, so the thumb's centre
+ * travels the full width of the frame rather than stopping 22px short at both ends.
+ */
+.ba__range {
+  position: absolute;
+  z-index: 3;
+  inset: 0 -22px;
+  width: auto;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y; /* horizontal drags move the curtain, vertical still scrolls the page */
+}
+.ba__range:focus {
+  outline: none;
+}
+.ba__range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+}
+.ba__range::-moz-range-thumb {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+}
+.ba__range::-moz-range-track {
+  background: transparent;
+  border: 0;
+}
+
+.ba__handle {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.ba__seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--reveal);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--color-white);
+  box-shadow: 0 0 0 1px rgba(28, 31, 30, 0.22);
+}
+.ba__grip {
+  position: absolute;
+  top: 50%;
+  left: var(--reveal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--color-ink);
+  box-shadow:
+    var(--shadow-card),
+    0 0 0 1px rgba(28, 31, 30, 0.08);
+}
+.ba__frame:hover .ba__grip {
+  transform: scale(1.06);
+}
+.ba__grip {
+  transition: transform var(--duration-ui) var(--ease-standard);
+}
+.ba__range:focus-visible ~ .ba__handle .ba__grip {
+  outline: 2px solid var(--color-green-deep);
+  outline-offset: 3px;
+}
+
+/*
+ * Without JS the range cannot move anything, so neither it nor the grip is rendered: the
+ * frame falls back to an honest 50/50 split with both labels visible and nothing that
+ * invites a drag. `.js` is set inline in <head> by BaseLayout.
+ */
+.ba__range,
+.ba__handle,
+.ba-hint,
+.ba-controls {
+  display: none;
+}
+html.js .ba__range,
+html.js .ba__handle {
+  display: block;
+}
+html.js .ba-hint {
+  display: inline;
+}
+/* The carousel arrows are driven by the same script; dead buttons are worse than none. */
+html.js .ba-controls {
+  display: flex;
+}

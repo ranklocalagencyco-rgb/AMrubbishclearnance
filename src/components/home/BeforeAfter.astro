@@ -1,22 +1,28 @@
 ---
 /**
- * BeforeAfter — paired real photographs with "Before" / "After" labels (Homepage.png).
+ * BeforeAfter — paired real photographs, merged into a single frame with a draggable
+ * curtain (Homepage.png). The two photos used to sit side by side; stacking them means
+ * each is shown at roughly twice the size and the change reads as one movement.
  *
  * Pairs: src/data/homepage.ts → beforeAfter.pairs (add/remove/swap there).
- * Never place AI imagery in this section — it is presented as job proof.
+ * Never place AI imagery in this section — it is presented as job proof, and
+ * BeforeAfterCompare throws at build time if a frame is not `kind: "real"`.
  *
- * With more than one pair the section becomes a simple slider: prev/next buttons
- * (≥44px, labelled) sit between the two photos and the pair title updates. With a
- * single pair the controls are not rendered at all, so nothing looks broken.
+ * With more than one pair the section becomes a simple slider. The controls now sit
+ * under the frame rather than over it, because the middle of the image belongs to the
+ * curtain grip. Each time a slide is shown its curtain replays, so stepping through the
+ * examples shows each job clearing itself. With a single pair no controls are rendered.
  */
-import { Image } from "astro:assets";
 import Section from "../Section.astro";
 import Button from "../Button.astro";
 import Icon from "../Icon.astro";
+import BeforeAfterCompare from "../BeforeAfterCompare.astro";
 import { beforeAfter } from "../../data/homepage";
 
 const pairs = beforeAfter.pairs;
 const hasSlider = pairs.length > 1;
+/* One frame, the full width of the eight-column media block. */
+const SIZES = "(min-width: 1440px) 856px, (min-width: 1024px) 58vw, calc(100vw - 40px)";
 ---
 
 <Section bg="sage" width="wide" aria-labelledby="before-after-heading">
@@ -35,59 +41,38 @@ const hasSlider = pairs.length > 1;
     </div>
 
     <div class="lg:col-span-8" data-before-after>
-      <div class="relative">
-        {
-          pairs.map((pair, index) => (
-            <figure
-              class:list={["relative", index > 0 && "hidden"]}
-              data-ba-slide
-              aria-hidden={index > 0 ? "true" : undefined}
-            >
-              <div class="grid grid-cols-2 gap-3 md:gap-4">
-                {(["before", "after"] as const).map((side, i) => (
-                  <div
-                    class="relative overflow-hidden rounded-md bg-surface-muted shadow-card"
-                    data-animate={index === 0 ? "image" : undefined}
-                    data-delay={String(i * 0.12)}
-                  >
-                    <div class="relative aspect-[4/5] sm:aspect-[4/3]">
-                      <Image
-                        src={pair[side].src}
-                        alt={pair[side].alt}
-                        widths={[480, 768, 1024, 1280]}
-                        sizes="(min-width: 1024px) 32vw, 50vw"
-                        loading="lazy"
-                        decoding="async"
-                        class="absolute inset-0 h-full w-full object-cover"
-                      />
-                    </div>
-                    <span
-                      class:list={[
-                        "absolute top-3 md:top-4 rounded-sm bg-ink/85 px-3 py-1.5 text-[0.8125rem] font-semibold text-white",
-                        side === "before" ? "left-3 md:left-4" : "right-3 md:right-4",
-                      ]}
-                    >
-                      {side === "before" ? "Before" : "After"}
-                    </span>
-                  </div>
-                ))}
-              </div>
-              <figcaption class="mt-4 text-small text-slate">
-                <span class="font-semibold text-ink">{pair.title}</span>
-                <span aria-hidden="true"> · </span>
-                Real photographs from one of our own clearances.
-              </figcaption>
-            </figure>
-          ))
-        }
+      {
+        pairs.map((pair, index) => (
+          <figure
+            class:list={[index > 0 && "hidden"]}
+            data-ba-slide
+            aria-hidden={index > 0 ? "true" : undefined}
+          >
+            {/* Only the first slide animates in — the rest are display:none on load. */}
+            <div data-animate={index === 0 ? "fade-up" : undefined}>
+              <BeforeAfterCompare pair={pair} sizes={SIZES} />
+            </div>
+            <figcaption class="mt-4 text-small text-slate">
+              <span class="font-semibold text-ink">{pair.title}</span>
+              <span aria-hidden="true"> · </span>
+              Real photographs from one of our own clearances.
+              <span class="ba-hint">&#32;Drag across the photo to reveal the finished job.</span>
+            </figcaption>
+          </figure>
+        ))
+      }
 
-        {
-          hasSlider && (
-            <div
-              class="absolute left-1/2 top-[calc(50%-1.5rem)] -translate-x-1/2 -translate-y-1/2 flex items-center gap-1 rounded-full bg-ink/90 p-1 text-white shadow-card"
-              role="group"
-              aria-label="Before and after examples"
-            >
+      {
+        hasSlider && (
+          <div
+            class="ba-controls mt-5 items-center justify-end gap-3"
+            role="group"
+            aria-label="Before and after examples"
+          >
+            <span class="text-small text-slate tnum" aria-live="polite" data-ba-status>
+              1 of {pairs.length}
+            </span>
+            <div class="flex items-center gap-1 rounded-full bg-ink/90 p-1 text-white shadow-card">
               <button
                 type="button"
                 class="inline-flex size-11 items-center justify-center rounded-full hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-colors duration-200"
@@ -96,9 +81,6 @@ const hasSlider = pairs.length > 1;
               >
                 <Icon name="chevron-left" class="size-5" />
               </button>
-              <span class="sr-only" aria-live="polite" data-ba-status>
-                Example 1 of {pairs.length}
-              </span>
               <button
                 type="button"
                 class="inline-flex size-11 items-center justify-center rounded-full hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-colors duration-200"
@@ -108,9 +90,9 @@ const hasSlider = pairs.length > 1;
                 <Icon name="chevron-right" class="size-5" />
               </button>
             </div>
-          )
-        }
-      </div>
+          </div>
+        )
+      }
     </div>
   </div>
 </Section>
@@ -132,7 +114,12 @@ const hasSlider = pairs.length > 1;
         slide.classList.toggle("hidden", !active);
         slide.setAttribute("aria-hidden", active ? "false" : "true");
       });
-      if (status) status.textContent = `Example ${current + 1} of ${slides.length}`;
+      if (status) status.textContent = `${current + 1} of ${slides.length}`;
+      // Replay the curtain on the slide we have just revealed: its own IntersectionObserver
+      // never fires, because it was display:none when the page was scrolled past.
+      slides[current]
+        ?.querySelector("[data-ba-compare]")
+        ?.dispatchEvent(new CustomEvent("ba:replay"));
     };
 
     prev.addEventListener("click", () => show(current - 1));
