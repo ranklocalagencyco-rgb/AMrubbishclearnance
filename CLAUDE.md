@@ -30,12 +30,14 @@ construction. Do not design a new section style for a new page; bind the data to
 | `AreaGrid` | The 12-area link list + "View all areas" | Used on /about and /contact; names from `areas.ts`. |
 | `UtilityPage` | The noindex pages (/thank-you, /terms, /privacy, /cookies) | Breadcrumbs → H1 → slot → back link. `noindex`, no schema, no hero, no ClosingCta, no sticky bar. |
 | `area/AreaPage` | Every `/service-areas/{slug}` page | One-line page files: `<AreaPage data={slug} />`. Data in `src/data/areaPages/{slug}.ts` (model in `types.ts`, helpers in `shared.ts`); every local claim traces to `research/{slug}.md`. Renders AreaHero → FactsStrip → LocalContext → PricingTable → ServicePriority → ProcessSteps → AccessLogistics → PropertyContext → WhyChooseService → AreaServiceLinks → ServiceFAQ → NearbyAreas → ServiceCTA. |
-| `area/AreaHero`, `LocalContext`, `ServicePriority`, `AccessLogistics`, `PropertyContext`, `AreaServiceLinks`, `NearbyAreas` | Area-page sections | Thin bindings of the kit (PageHero, Section, ServiceCard, icon-badge lists). `ServicePriority` throws unless all eight services appear once. |
+| `area/AreaHero`, `LocalContext`, `ServicePriority`, `AccessLogistics`, `PropertyContext`, `AreaServiceLinks`, `NearbyAreas` | Area-page sections | Thin bindings of the kit (PageHero, Section, ServiceCard, icon-badge lists). `ServicePriority` throws unless all eight services appear once. `AreaHero` takes optional `eyebrow` / `heading` / `tagline` overrides so the local house-clearance pages can lead with the service instead of the county. |
 | `area/AreaCard` | Area cards on `/service-areas` | ServiceCard family without the photo: county, H3 town, one research-derived sentence (`areaPages/hub.ts`), "View [Town]". |
+| `area/HouseClearancePage` | Every `/service-areas/{slug}/house-clearance` page | One-line page files: `<HouseClearancePage data={ascotHouseClearance} />`. Data in `src/data/houseClearancePages/{slug}.ts` (model in `types.ts`, helpers in `shared.ts`); gated on `hasHouseClearancePage` in `areas.ts` and on `research/{slug}.md`. Renders AreaHero (service eyebrow) → FactsStrip → NeedSection → PricingTable → IncludedTable → SensitiveClearance → ProcessSteps → AccessLogistics → BeforeAfterProof → WhyChooseService → ServiceFAQ → RelatedLocalLinks → ServiceCTA. Throws on fewer than 8 FAQs or 8 included rows. Schema is a four-level breadcrumb (Home > Areas We Cover > [Area] > House Clearance) plus Service + WebPage + FAQPage — never a second LocalBusiness. |
+| `area/RelatedLocalLinks` | "Related services and areas" on a local house-clearance page | `NearbyAreas` card idiom, mixing the parent area page, service pages and the sibling local pages. Links built in `houseClearancePages/shared.ts` from `areas.ts` / `services.ts` — never typed in the component. |
 
-Service-page sections in `src/components/service/` are reused by area pages: `PricingTable`
-takes an optional `ctaText` line above its buttons and `ProcessSteps` an optional local `note`
-rendered under the three steps.
+Service-page sections in `src/components/service/` are reused by area pages and by the local
+house-clearance pages: `PricingTable` takes an optional `ctaText` line above its buttons and
+`ProcessSteps` an optional local `note` rendered under the three steps.
 
 Homepage components in `src/components/home/` are thin bindings of the kit (`Hero` → `PageHero`,
 `TrustStrip` → `TrustBand`, `WhyChoose` → `ProofPanel`, `FinalCta` → `ClosingCta`). If a kit

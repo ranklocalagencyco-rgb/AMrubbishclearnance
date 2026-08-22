@@ -23,17 +23,21 @@ export interface Props {
   area: Area;
   hero: AreaPageData["hero"];
   crumbs: Crumb[];
+  /** Overrides for the local house-clearance pages (eyebrow is the service, not the county). */
+  eyebrow?: string;
+  heading?: string;
+  tagline?: string;
 }
-const { area, hero, crumbs } = Astro.props;
+const { area, hero, crumbs, eyebrow, heading, tagline } = Astro.props;
 ---
 
 <PageHero
   id="area-hero-heading"
   size="h1"
   crumbs={crumbs}
-  eyebrow={`${area.county} · Rubbish clearance`}
-  heading={area.pageTitle}
-  tagline={`${priceAnchor}.`}
+  eyebrow={eyebrow ?? `${area.county} · Rubbish clearance`}
+  heading={heading ?? area.pageTitle}
+  tagline={tagline ?? `${priceAnchor}.`}
   lead={hero.lead}
   image={{ src: hero.image.src, alt: hero.image.alt, position: hero.image.position ?? "center" }}
   primaryCta={{ label: primaryCta.label, href: primaryCta.href }}

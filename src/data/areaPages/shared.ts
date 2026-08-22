@@ -41,7 +41,7 @@ export function nearbyAreas(slug: string): Area[] {
  * schema.org areaServed type — "City" for the larger towns, "Place" for villages and
  * smaller settlements (area build prompt, schema rules).
  */
-export const cityAreas = new Set(["maidenhead", "staines", "egham", "chertsey"]);
+export const cityAreas = new Set(["maidenhead", "beaconsfield", "staines", "egham", "chertsey"]);
 export function areaServedType(slug: string): "City" | "Place" {
   return cityAreas.has(slug) ? "City" : "Place";
 }

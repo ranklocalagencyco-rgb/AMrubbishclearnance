@@ -1,0 +1,126 @@
+---
+/**
+ * HouseClearancePage — the single renderer for every /service-areas/{area}/house-clearance
+ * page. Page files are one line: <HouseClearancePage data={ascotHouseClearance} />.
+ *
+ * Section order is fixed by the local house-clearance build prompt:
+ *
+ *   1 Hero → Facts strip (the answer block) → 2 Local need → 2b Pricing → 3 What is included
+ *   (the citation target) → 4 Probate and bereavement → 5 How it works (+ local note and the
+ *   walkthrough offer) → 6 Access and property → 7 Before and after → 8 Why AM (charcoal) →
+ *   9 FAQ → 10 Related services and areas → 11 Final CTA (charcoal).
+ *
+ * Everything binds to the shared page kit, so a local house-clearance page reads as the same
+ * site as the homepage by construction. The dual-path funnel is structural: the standard path
+ * carries the price anchor, the photo-quote microcopy and the WhatsApp link (hero, pricing
+ * table, final CTA); the probate path is the muted SensitiveClearance block, which has no
+ * price, no WhatsApp and no urgency language.
+ *
+ * Schema (@graph): Service (#service, "House Clearance in [Area]", serviceType "House
+ * Clearance", provider → #business, areaServed City|Place "[Area], [County]") + WebPage
+ * (#webpage, isPartOf #website, about #business) + a four-level BreadcrumbList (Home > Areas
+ * We Cover > [Area] > House Clearance) + FAQPage, which is always rendered. Never a second
+ * LocalBusiness, never ProfessionalService, never a trailing slash.
+ */
+import { getImage } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AreaHero from "./AreaHero.astro";
+import FactsStrip from "../service/FactsStrip.astro";
+import NeedSection from "../service/NeedSection.astro";
+import PricingTable from "../service/PricingTable.astro";
+import IncludedTable from "../service/IncludedTable.astro";
+import SensitiveClearance from "../service/SensitiveClearance.astro";
+import ProcessSteps from "../service/ProcessSteps.astro";
+import AccessLogistics from "./AccessLogistics.astro";
+import BeforeAfterProof from "../service/BeforeAfterProof.astro";
+import WhyChooseService from "../service/WhyChooseService.astro";
+import ServiceFAQ from "../service/ServiceFAQ.astro";
+import RelatedLocalLinks from "./RelatedLocalLinks.astro";
+import ServiceCTA from "../service/ServiceCTA.astro";
+import { business, absoluteUrl } from "../../data/business";
+import { getArea } from "../../data/areas";
+import { areaServedType } from "../../data/areaPages/shared";
+import { hcPath, hcProcess, hcServiceName, hcServiceType } from "../../data/houseClearancePages/shared";
+import { servicePageSchema } from "../../utils/schema";
+import type { HouseClearancePageData, FaqItem } from "../../data/houseClearancePages/types";
+import type { Crumb } from "../service/Breadcrumbs.astro";
+
+export interface Props {
+  data: HouseClearancePageData;
+}
+const { data } = Astro.props;
+
+const area = getArea(data.slug);
+if (!area) throw new Error(`HouseClearancePage: no entry in areas.ts for slug "${data.slug}"`);
+if (!area.hasHouseClearancePage) {
+  throw new Error(`HouseClearancePage/${data.slug}: areas.ts does not mark this area as having a house-clearance page`);
+}
+if (data.faq.items.length < 8) throw new Error(`HouseClearancePage/${data.slug}: FAQ needs at least 8 questions`);
+if (data.included.rows.length < 8) {
+  throw new Error(`HouseClearancePage/${data.slug}: the included table needs at least 8 rows`);
+}
+
+const path = hcPath(area);
+const title = `${data.meta.title} | ${business.name}`;
+const canonical = absoluteUrl(path);
+
+const crumbs: Crumb[] = [
+  { name: "Home", url: "/" },
+  { name: "Areas We Cover", url: "/service-areas" },
+  { name: area.name, url: area.path },
+  { name: "House Clearance", url: path },
+];
+
+const heroImage = await getImage({ src: data.hero.image.src, width: 1200, format: "jpg" });
+const primaryImage = absoluteUrl(heroImage.src);
+
+const schema = servicePageSchema({
+  url: path,
+  pageName: data.meta.title,
+  description: data.meta.description,
+  serviceName: hcServiceName(area),
+  serviceType: hcServiceType,
+  areaServed: { type: areaServedType(area.slug), name: area.placeName },
+  crumbs,
+  faqs: data.faq.items.map((f: FaqItem) => ({ question: f.question, answer: f.answer })),
+  primaryImage,
+});
+
+/* Section bindings — the shared service sections take their own shapes. */
+const need = { ...data.need, image: data.need.image };
+const pricing = { ...data.pricing, variant: "standard" as const };
+const process = { heading: data.process.heading, intro: data.process.intro, steps: hcProcess };
+const sensitive = {
+  heading: data.probate.heading,
+  paragraphs: [data.probate.capsule, ...data.probate.paragraphs],
+  points: data.probate.points,
+  cta: data.probate.cta,
+};
+const beforeAfter = { ...data.beforeAfter, pair: null };
+const why = { ...data.why, dutyOfCare: true };
+---
+
+<BaseLayout title={title} description={data.meta.description} canonical={canonical} ogImage={primaryImage} schema={schema}>
+  <AreaHero
+    area={area}
+    hero={data.hero}
+    crumbs={crumbs}
+    eyebrow="House clearance"
+    heading={data.meta.title}
+  />
+  <FactsStrip />
+  <NeedSection need={need} />
+  <PricingTable
+    pricing={pricing}
+    ctaText={`Send us photos of the rooms and we will price your ${area.name} clearance exactly.`}
+  />
+  <IncludedTable included={data.included} />
+  <SensitiveClearance sensitive={sensitive} />
+  <ProcessSteps process={process} note={data.process.accessNote} />
+  <AccessLogistics access={data.access} />
+  <BeforeAfterProof beforeAfter={beforeAfter} />
+  <WhyChooseService why={why} />
+  <ServiceFAQ faq={data.faq} />
+  <RelatedLocalLinks related={data.related} />
+  <ServiceCTA cta={data.cta} />
+</BaseLayout>
