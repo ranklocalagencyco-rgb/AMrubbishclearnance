@@ -5,7 +5,15 @@
  * The photo is an AI SUPPORTING image: atmosphere only, no caption.
  */
 import ProofPanel from "../ProofPanel.astro";
+import Icon from "../Icon.astro";
 import { whyChoose } from "../../data/homepage";
+import { business } from "../../data/business";
+
+/* Same verification row as every service and area page: the licence number is only worth
+   publishing if we also tell people where to check it. Reviews are linked from the reviews
+   section directly below, so they are not repeated here. */
+const linkClass =
+  "inline-flex min-h-[44px] items-center gap-2 font-semibold text-white underline underline-offset-[0.2em] decoration-white/40 hover:decoration-green-lime rounded-sm";
 ---
 
 <ProofPanel
@@ -14,4 +22,17 @@ import { whyChoose } from "../../data/homepage";
   accent={`${whyChoose.headingBrand}${whyChoose.headingEnd}`}
   points={whyChoose.points}
   image={whyChoose.image}
-/>
+>
+  <ul class="mt-10 flex flex-col sm:flex-row sm:flex-wrap gap-x-8 gap-y-2 text-[0.95rem] text-white/80" data-animate="fade-up">
+    <li>
+      <a href={business.eaRegisterUrl} rel="noopener" target="_blank" class={linkClass}>
+        <Icon name="external-link" class="size-4 text-green-lime" />
+        Check {business.wasteCarrierRegistration} on the EA register<span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </li>
+    <li class="inline-flex min-h-[44px] items-center gap-2 tnum">
+      <Icon name="file-text" class="size-4 text-green-lime" />
+      Companies House {business.companyNumber}
+    </li>
+  </ul>
+</ProofPanel>

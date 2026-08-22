@@ -228,8 +228,16 @@ export const gerrardsCross: AreaPageData = {
         answer: "Yes — small premises, storerooms and office suites, cleared around opening hours rather than through them. There is no industrial estate here, so most commercial work is a van-sized job rather than a site clearance.",
       },
       {
+        question: "Is Buckinghamshire Council's bulky collection the better option?",
+        answer: "It depends entirely on what you have. The council will collect a booked list of bulky items left where the crew can reach them, and for three or four things at the front of a garage that may be all you need — ring them for the current price and the next available date, because we will not quote figures for a service that is not ours. What it will not do is empty a loft, take a dismantled kitchen or a shed, or work to a completion date. Taking it yourself is the third route, though a van or trailer needs a recycling centre permit booked before the visit.",
+      },
+      {
         question: "How do I check your waste carrier registration?",
         answer: `Look up ${reg} on the Environment Agency's public register, and ${business.name} on Companies House under number ${business.companyNumber}. Buckinghamshire Council's own advice is to check any clearance company is an authorised carrier before you let them load.`,
+      },
+      {
+        question: "Where does everything go once it leaves the drive?",
+        answer: "Straight to a licensed transfer station, booked in under our carrier registration and sorted there: timber, metal, cardboard and green waste separated for recycling, furniture in usable condition passed on rather than crushed. Electricals, fridges and mattresses are kept apart on the vehicle because they cannot go through the same stream. Responsibility for waste stays with whoever produced it until it reaches a licensed site, which is the whole reason the destination is worth asking about.",
       },
     ],
   },

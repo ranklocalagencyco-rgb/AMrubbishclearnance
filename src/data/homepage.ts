@@ -3,7 +3,7 @@
  * homepage sections. Components under src/components/home/ are presentation only.
  *
  * Section order (matches the approved Homepage.png mockup):
- *   Hero → Trust strip → Services → Before & after → Why choose → Reviews → Final CTA
+ *   Hero → Trust strip → Services → Published prices → Before & after → Why choose → Reviews → Final CTA
  *
  * CONTENT RULES (from the brief):
  *  - Only verified business facts are used: licensed waste carrier (CBDU435706), fully
@@ -52,6 +52,11 @@ export const hero = {
   /** Lime tagline under the headline. */
   tagline: "Fast. Reliable. Responsible.",
   lead: "Professional, licensed rubbish clearance and waste removal for homes and businesses across Windsor, Berkshire and the surrounding areas. Free quotes, open seven days a week.",
+  /**
+   * Price anchor shown as the hero chip. The figure itself is never typed here — Hero.astro
+   * reads it from pricing.ts, so the anchor can never drift from the published table below.
+   */
+  priceNote: "Loading, transport and licensed disposal included.",
   secondaryCta: { label: "Our Services", href: "/services" },
   /** AI supporting image — background only, no caption. */
   image: {
@@ -90,6 +95,23 @@ export const servicesSection = {
   intro: "From single items to full property clearances, we handle it all. Our team does the heavy lifting, the loading and the responsible disposal, so you don't have to.",
   cta: { label: "View All Services", href: "/services" },
   cards: serviceCards,
+};
+
+/* ------------------------------------------------------------------ */
+/* 3b. Published prices                                                */
+/* ------------------------------------------------------------------ */
+/**
+ * The load table is the strongest citation asset on the site, so it appears on the homepage
+ * as well as on every service and area page. Figures are NEVER typed here — PriceBand.astro
+ * renders src/data/pricing.ts. Itemised extras stay on the service pages.
+ */
+export const pricingSection = {
+  eyebrow: "Published prices",
+  heading: "Priced by the Load, Published Up Front",
+  intro:
+    "Clearance is priced by how much of the van the job fills, not by the hour. Loading, transport and licensed disposal are included in every price.",
+  cta: { label: "See what is included", href: "/services" },
+  note: "Itemised extras — mattresses, fridges, sofas and heavy materials such as soil and hardcore — are published in full on each service page.",
 };
 
 /* ------------------------------------------------------------------ */

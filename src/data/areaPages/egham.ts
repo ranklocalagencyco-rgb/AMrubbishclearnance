@@ -230,8 +230,16 @@ export const egham: AreaPageData = {
         answer: "Yes — Egham, Egham Hythe, Pooley Green, Englefield Green and Thorpe are all the same coverage and the same prices. Nothing is priced by postcode.",
       },
       {
+        question: "Would the council collect this instead?",
+        answer: "For two or three things you can put outside, it is worth the phone call: Runnymede books bulky collections in advance, prices them by the number of items and only ever collects from outside the property. That rules it out for a flat with no frontage, a check-out date that will not move, or a shared house where the rubbish is still in five bedrooms. Those are the jobs a load price is for — we come in, carry it out and take it away in the same visit.",
+      },
+      {
         question: "How do I check your waste carrier registration?",
         answer: `Look up ${reg} on the Environment Agency's public register, and ${business.name} on Companies House under number ${business.companyNumber}. Check both before you book anyone, not just us.`,
+      },
+      {
+        question: "Where does an Egham load actually end up?",
+        answer: "At licensed transfer and recycling facilities, booked in against our carrier registration, where wood, metal, cardboard and clean garden waste are pulled out for recycling and usable furniture is passed on rather than broken up. Fridges, freezers and mattresses travel separately because they cannot go through the same stream. None of it goes to a household recycling centre: those are Surrey County Council's and are for residents bringing their own waste, not for a carrier bringing yours.",
       },
     ],
   },

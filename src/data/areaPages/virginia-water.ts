@@ -231,8 +231,16 @@ export const virginiaWater: AreaPageData = {
         answer: "Yes — a fifth of households here rent privately, most through a landlord or letting agency. Give us the check-out date and the slot is booked to it.",
       },
       {
+        question: "Could we book a council collection and save the difference?",
+        answer: "For a couple of items standing on the drive, yes, and we will tell you so: the borough's bulky service takes a short, pre-booked list from outside the property and nothing else. Most of what we are asked to clear here fails at least one of those conditions — it is in a basement, a loft, an outbuilding or a garage, there is more of it than a list, and it has to be gone by a particular date. A load price covers the carrying as well as the disposal, and in a house this size the carrying is most of the work.",
+      },
+      {
         question: "How do I check your waste carrier registration?",
         answer: `Look up ${reg} on the Environment Agency's public register, and ${business.name} on Companies House under number ${business.companyNumber}. Both are public, and worth checking for anyone you let onto your property with a vehicle.`,
+      },
+      {
+        question: "What happens to the contents once they leave the house?",
+        answer: "Furniture and household goods in usable condition are separated for reuse before anything is tipped, and the rest goes to licensed transfer and recycling facilities where wood, metal, cardboard and garden waste are recovered. Fridges, freezers and mattresses are handled as their own waste streams. Every load is documented, so an executor, a trustee or an agent has a written record of where the contents of the house went.",
       },
     ],
   },

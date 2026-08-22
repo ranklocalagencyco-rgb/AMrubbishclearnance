@@ -6,7 +6,7 @@
  * Schema: full LocalBusiness (the ONLY page that emits it) + WebSite + WebPage.
  *
  * Layout follows the approved Homepage.png mockup:
- *   Hero → Trust strip → Services → Before & after → Why choose → Reviews → Final CTA
+ *   Hero → Trust strip → Services → Published prices → Before & after → Why choose → Reviews → Final CTA
  * (areas are linked from the footer and the header dropdown).
  *
  * All copy and imagery live in src/data/homepage.ts (and src/data/reviews.ts);
@@ -16,6 +16,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/home/Hero.astro";
 import TrustStrip from "../components/home/TrustStrip.astro";
 import ServicesGrid from "../components/home/ServicesGrid.astro";
+import PriceBand from "../components/home/PriceBand.astro";
 import BeforeAfter from "../components/home/BeforeAfter.astro";
 import WhyChoose from "../components/home/WhyChoose.astro";
 import ReviewsSection from "../components/home/ReviewsSection.astro";
@@ -34,6 +35,7 @@ const schema = homepageSchema(title, description);
   <Hero />
   <TrustStrip />
   <ServicesGrid />
+  <PriceBand />
   <BeforeAfter />
   <WhyChoose />
   <ReviewsSection />
