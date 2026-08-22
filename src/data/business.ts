@@ -75,6 +75,14 @@ export const business = {
   whatsappUrl: "https://wa.me/447857647238",
   /** Public Environment Agency register where CBDU435706 can be checked. */
   eaRegisterUrl: "https://environment.data.gov.uk/public-register/view/search-waste-carriers-brokers",
+  /**
+   * The registration record itself on the EA register (verified 2026-08-22: upper-tier
+   * carrier/dealer, registered 24/04/2025, expires 02/05/2028). Deep-link to this where a
+   * reader is being invited to check OUR number; eaRegisterUrl is the search page for anyone
+   * checking a different company.
+   */
+  wasteCarrierRecordUrl:
+    "https://environment.data.gov.uk/public-register/waste-carriers-brokers/registration/CBDU435706",
   /** Same-day collections are CLIENT-CONFIRMED but never guaranteed - use this exact wording. */
   sameDayLine: "Same-day collections available — call to check today's availability.",
   /** Primary market used in page titles and copy. */

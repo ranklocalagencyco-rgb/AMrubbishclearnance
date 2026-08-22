@@ -16,6 +16,16 @@ const year = new Date().getFullYear();
 const linkClass =
   "inline-flex items-center min-h-[36px] text-[0.95rem] text-white/80 hover:text-white hover:underline underline-offset-4 transition-colors duration-200 rounded-sm";
 const headingClass = "text-eyebrow text-green-lime";
+/* Bottom-bar links, including the two verification records (EA register, Companies House). */
+const barLinkClass =
+  "inline-flex items-center gap-1.5 min-h-[32px] hover:text-white hover:underline underline-offset-4 transition-colors duration-200 rounded-sm";
+/*
+ * The bottom bar is two groups (verification records, legal links) that wrap as units, with
+ * each divider inside the item that follows it — a wrapped line can then never open with a
+ * stray divider. The two groups are separated by a gap rather than a pipe for the same
+ * reason, and the pipe between the two records is dropped below sm, where they stack.
+ */
+const pipeClass = "hidden sm:inline text-white/30";
 ---
 
 <footer class="bg-ink text-white" data-bg="charcoal">
@@ -147,34 +157,55 @@ const headingClass = "text-eyebrow text-green-lime";
     >
       <p>&copy; {year} {business.name}. All rights reserved.</p>
 
-      <ul class="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <ul class="flex flex-wrap items-center gap-x-6 gap-y-1">
+        <!-- Verification records: the registration number and company number both link out. -->
         <li>
-          Licensed Waste Carrier <span class="text-white/90 tnum">{business.wasteCarrierRegistration}</span>
+          <ul class="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <li>
+              <a href={business.wasteCarrierRecordUrl} target="_blank" rel="noopener" class={barLinkClass}>
+                <span>
+                  Licensed Waste Carrier <span class="text-white/90 tnum">{business.wasteCarrierRegistration}</span>
+                </span>
+                <Icon name="external-link" class="size-3.5 shrink-0 text-green-lime" />
+                <span class="sr-only">
+                  — view the registration on the Environment Agency register (opens in a new tab)
+                </span>
+              </a>
+            </li>
+            <li class="inline-flex items-center gap-x-3">
+              <span aria-hidden="true" class={pipeClass}>|</span>
+              <a href={business.companiesHouseUrl} target="_blank" rel="noopener" class={barLinkClass}>
+                <span>
+                  Company No. <span class="text-white/90 tnum">{business.companyNumber}</span>
+                </span>
+                <Icon name="external-link" class="size-3.5 shrink-0 text-green-lime" />
+                <span class="sr-only">— view the company record on Companies House (opens in a new tab)</span>
+              </a>
+            </li>
+          </ul>
         </li>
-        <li aria-hidden="true" class="text-white/30">|</li>
+
         <li>
-          Company No. <span class="text-white/90 tnum">{business.companyNumber}</span>
-        </li>
-        <li aria-hidden="true" class="text-white/30">|</li>
-        {
-          footerNav.legal.map((item, i) => (
-            <>
-              {i > 0 && (
-                <li aria-hidden="true" class="text-white/30">
-                  ·
+          <ul class="flex flex-wrap items-center gap-x-3 gap-y-1">
+            {
+              footerNav.legal.map((item, i) => (
+                <li class="inline-flex items-center gap-x-3">
+                  {i > 0 && (
+                    <span aria-hidden="true" class="text-white/30">
+                      ·
+                    </span>
+                  )}
+                  <a
+                    href={item.href}
+                    class="inline-flex items-center min-h-[32px] hover:text-white hover:underline underline-offset-4 transition-colors duration-200 rounded-sm"
+                  >
+                    {item.label}
+                  </a>
                 </li>
-              )}
-              <li>
-                <a
-                  href={item.href}
-                  class="inline-flex items-center min-h-[32px] hover:text-white hover:underline underline-offset-4 transition-colors duration-200 rounded-sm"
-                >
-                  {item.label}
-                </a>
-              </li>
-            </>
-          ))
-        }
+              ))
+            }
+          </ul>
+        </li>
       </ul>
     </div>
   </div>
