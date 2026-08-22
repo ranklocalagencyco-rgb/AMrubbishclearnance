@@ -1,0 +1,79 @@
+---
+/**
+ * AreaServiceLinks — section 8: "Our services in [Area]" — all eight services as links with
+ * the service title as anchor text. Where the area has a dedicated local house-clearance page
+ * (Ascot, Beaconsfield, Maidenhead) that link leads the list and is visually prominent.
+ * Paths come from services.ts; nothing is hard-coded.
+ */
+import Section from "../Section.astro";
+import Icon from "../Icon.astro";
+import { services } from "../../data/services";
+import { localServiceHref } from "../../data/areaPages/shared";
+import type { Area } from "../../data/areas";
+import type { AreaPageData } from "../../data/areaPages/types";
+
+export interface Props {
+  area: Area;
+  links: AreaPageData["serviceLinks"];
+  id?: string;
+}
+const { area, links, id = "service-links-heading" } = Astro.props;
+
+const items = services.map((s) => ({
+  title: s.title,
+  href: localServiceHref(area, s.slug),
+  local: s.slug === "house-clearance" && area.hasHouseClearancePage,
+}));
+const featured = items.find((i) => i.local);
+const list = items.filter((i) => !i.local);
+---
+
+<Section bg="white" width="wide" aria-labelledby={id}>
+  <div class="grid gap-10 lg:grid-cols-12 lg:gap-x-12 lg:items-start">
+    <div class="lg:col-span-5">
+      <p class="text-eyebrow text-green-deep mb-4" data-animate="fade-up">All services</p>
+      <h2 id={id} class="text-h2 max-w-[14ch]" data-animate="heading">Our services in {area.name}</h2>
+      <p class="mt-6 text-[1.0625rem] leading-relaxed text-slate max-w-[48ch]" data-animate="fade-up">{links.intro}</p>
+      {
+        featured && (
+          <a
+            href={featured.href}
+            class="group mt-8 flex items-center justify-between gap-4 rounded-md border border-green-deep bg-off-white px-6 py-5 text-ink hover:bg-green-deep hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-deep"
+            data-animate="fade-up"
+          >
+            <span>
+              <span class="block text-eyebrow text-green-deep group-hover:text-sage">Local page</span>
+              <span class="mt-1 block font-display font-semibold text-[1.2rem] leading-snug">{featured.title} in {area.name}</span>
+            </span>
+            <Icon name="arrow-right" class="size-5 shrink-0 transition-transform duration-200 group-hover:translate-x-[3px]" />
+          </a>
+        )
+      }
+    </div>
+
+    <nav class="lg:col-span-6 lg:col-start-7" aria-label={`Clearance services available in ${area.name}`} data-animate="fade-up" data-delay="0.1">
+      <ul class="grid gap-x-8 sm:grid-cols-2 border-t border-border">
+        {
+          list.map((item) => (
+            <li class="border-b border-border min-w-0">
+              <a
+                href={item.href}
+                class="group flex items-center justify-between gap-4 py-4 min-h-[56px] font-display font-semibold text-[1.05rem] text-ink hover:text-green-deep rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-deep"
+              >
+                <span>{item.title}</span>
+                <Icon name="arrow-right" class="size-5 shrink-0 text-green-deep transition-transform duration-200 group-hover:translate-x-[3px]" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a
+        href="/services"
+        class="mt-5 inline-flex min-h-[44px] items-center gap-2 font-semibold text-green-deep underline-offset-[0.2em] decoration-[1.5px] hover:underline hover:text-green-mid rounded-sm"
+      >
+        View all services
+        <Icon name="arrow-right" class="size-4" />
+      </a>
+    </nav>
+  </div>
+</Section>

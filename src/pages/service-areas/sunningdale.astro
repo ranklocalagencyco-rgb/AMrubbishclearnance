@@ -1,41 +1,6 @@
 ---
-/**
- * Area page — /service-areas/sunningdale
- * Data: src/data/areas.ts (tier, county, keyword).
- * Schema: Service (Rubbish Clearance, areaServed = this town) + WebPage + BreadcrumbList.
- * Never a second LocalBusiness — the area is served by the canonical business @id.
- */
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import Section from "../../components/Section.astro";
-import { business, absoluteUrl } from "../../data/business";
-import { getArea } from "../../data/areas";
-import { servicePageSchema } from "../../utils/schema";
-
-const area = getArea("sunningdale")!;
-const title = `${area.pageTitle} | ${business.name}`;
-const description = `[PLACEHOLDER] Meta description for rubbish removal in ${area.placeName} — to be written.`;
-const canonical = absoluteUrl(area.path);
-const schema = servicePageSchema({
-  url: area.path,
-  pageName: area.pageTitle,
-  description,
-  serviceName: `Rubbish Clearance in ${area.name}`,
-  serviceType: "Rubbish Clearance",
-  areaServed: { type: "Place", name: area.placeName },
-  crumbs: [
-    { name: "Home", url: "/" },
-    { name: "Areas We Cover", url: "/service-areas" },
-    { name: area.name, url: area.path },
-  ],
-});
+import AreaPage from "../../components/area/AreaPage.astro";
+import { sunningdale } from "../../data/areaPages/sunningdale";
 ---
 
-<BaseLayout title={title} description={description} canonical={canonical} schema={schema}>
-
-  <Section>
-    <p class="text-eyebrow text-green-deep mb-4">Page stub</p>
-    <h1 class="text-h1">{area.pageTitle}</h1>
-    <!-- CONTENT: sunningdale area page (tier {area.tier}) — local intro, services available here, local logistics, nearby areas, CTA -->
-  </Section>
-
-</BaseLayout>
+<AreaPage data={sunningdale} />

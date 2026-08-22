@@ -1,0 +1,97 @@
+---
+/**
+ * AreaPage — the single renderer for every /service-areas/{slug} page.
+ *
+ * Page files are one line: <AreaPage data={maidenhead} />. Section order is fixed by the
+ * area build prompt:
+ *
+ *   1 Hero → Facts strip → 2 Local context → 2b Pricing (within the first two content
+ *   sections) → 3 Services, locally prioritised → 4 How it works (+ local access note) →
+ *   5 Access & logistics → 6 Property context → 7 Why AM (charcoal) → 8 Service links →
+ *   9 FAQ → 10 Nearby areas → 11 Final CTA (charcoal).
+ *
+ * Everything binds to the shared page kit (PageHero, TrustBand via FactsStrip, PricingTable,
+ * ProcessSteps, ProofPanel via WhyChooseService, ServiceFAQ accordion, ClosingCta via
+ * ServiceCTA) so an area page reads as the same site as the homepage by construction.
+ *
+ * Schema (@graph): Service (#service, name per CSV keyword, serviceType "Rubbish Clearance and
+ * Waste Removal", provider → #business, areaServed City|Place "[Area], [County]") + WebPage
+ * (#webpage, isPartOf #website, about #business) + BreadcrumbList (Home > Areas We Cover >
+ * Area) + FAQPage (the accordion is always rendered). Never a second LocalBusiness, never the
+ * Datchet address inside a Place, never ProfessionalService.
+ */
+import { getImage } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AreaHero from "./AreaHero.astro";
+import FactsStrip from "../service/FactsStrip.astro";
+import LocalContext from "./LocalContext.astro";
+import PricingTable from "../service/PricingTable.astro";
+import ServicePriority from "./ServicePriority.astro";
+import ProcessSteps from "../service/ProcessSteps.astro";
+import AccessLogistics from "./AccessLogistics.astro";
+import PropertyContext from "./PropertyContext.astro";
+import WhyChooseService from "../service/WhyChooseService.astro";
+import AreaServiceLinks from "./AreaServiceLinks.astro";
+import ServiceFAQ from "../service/ServiceFAQ.astro";
+import NearbyAreas from "./NearbyAreas.astro";
+import ServiceCTA from "../service/ServiceCTA.astro";
+import { business, absoluteUrl } from "../../data/business";
+import { getArea } from "../../data/areas";
+import { areaServedType, areaServiceName, areaServiceType, areaProcess } from "../../data/areaPages/shared";
+import { servicePageSchema } from "../../utils/schema";
+import type { AreaPageData, FaqItem } from "../../data/areaPages/types";
+import type { Crumb } from "../service/Breadcrumbs.astro";
+
+export interface Props {
+  data: AreaPageData;
+}
+const { data } = Astro.props;
+
+const area = getArea(data.slug);
+if (!area) throw new Error(`AreaPage: no entry in areas.ts for slug "${data.slug}"`);
+if (data.faq.items.length < 8) throw new Error(`AreaPage/${data.slug}: FAQ needs at least 8 questions`);
+
+const title = `${data.meta.title} | ${business.name}`;
+const canonical = absoluteUrl(area.path);
+
+const crumbs: Crumb[] = [
+  { name: "Home", url: "/" },
+  { name: "Areas We Cover", url: "/service-areas" },
+  { name: area.name, url: area.path },
+];
+
+const heroImage = await getImage({ src: data.hero.image.src, width: 1200, format: "jpg" });
+const primaryImage = absoluteUrl(heroImage.src);
+
+const schema = servicePageSchema({
+  url: area.path,
+  pageName: area.pageTitle,
+  description: data.meta.description,
+  serviceName: areaServiceName(area),
+  serviceType: areaServiceType,
+  areaServed: { type: areaServedType(area.slug), name: area.placeName },
+  crumbs,
+  faqs: data.faq.items.map((f: FaqItem) => ({ question: f.question, answer: f.answer })),
+  primaryImage,
+});
+
+const process = { heading: data.process.heading, intro: data.process.intro, steps: data.process.steps ?? areaProcess };
+const pricing = { ...data.pricing, variant: "standard" as const };
+const why = { ...data.why, dutyOfCare: false };
+---
+
+<BaseLayout title={title} description={data.meta.description} canonical={canonical} ogImage={primaryImage} schema={schema}>
+  <AreaHero area={area} hero={data.hero} crumbs={crumbs} />
+  <FactsStrip />
+  <LocalContext context={data.context} />
+  <PricingTable pricing={pricing} ctaText={`Send us photos and we'll price your ${area.name} job exactly.`} />
+  <ServicePriority area={area} services={data.services} />
+  <ProcessSteps process={process} note={data.process.accessNote} />
+  <AccessLogistics access={data.access} />
+  <PropertyContext property={data.property} />
+  <WhyChooseService why={why} />
+  <AreaServiceLinks area={area} links={data.serviceLinks} />
+  <ServiceFAQ faq={data.faq} />
+  <NearbyAreas area={area} nearby={data.nearby} />
+  <ServiceCTA cta={data.cta} />
+</BaseLayout>

@@ -1,0 +1,69 @@
+---
+/**
+ * AreaHero — area-page binding of the shared PageHero (same full-bleed photograph, charcoal
+ * scrim, lime tagline and accent/outline CTAs as the homepage and service pages).
+ *
+ *  - Breadcrumbs > eyebrow (county) > H1 (CSV page title) > lime price anchor > ≤2-sentence
+ *    lead > "Get a Free Quote" (accent) + call (outline) > photo-quote microcopy > WhatsApp >
+ *    trust line (licence · insured · free quotations).
+ *  - <!-- REAL IMAGE PREFERRED --> 16:9 slot. AI images are atmosphere only, never captioned.
+ *  - Nothing local is typed here: the area comes from areas.ts, the lead from the page data.
+ */
+import PageHero from "../PageHero.astro";
+import Icon from "../Icon.astro";
+import WhatsAppLink from "../WhatsAppLink.astro";
+import type { Crumb } from "../service/Breadcrumbs.astro";
+import { business } from "../../data/business";
+import { primaryCta } from "../../data/navigation";
+import { priceAnchor } from "../../data/areaPages/shared";
+import type { Area } from "../../data/areas";
+import type { AreaPageData } from "../../data/areaPages/types";
+
+export interface Props {
+  area: Area;
+  hero: AreaPageData["hero"];
+  crumbs: Crumb[];
+}
+const { area, hero, crumbs } = Astro.props;
+---
+
+<PageHero
+  id="area-hero-heading"
+  size="h1"
+  crumbs={crumbs}
+  eyebrow={`${area.county} · Rubbish clearance`}
+  heading={area.pageTitle}
+  tagline={`${priceAnchor}.`}
+  lead={hero.lead}
+  image={{ src: hero.image.src, alt: hero.image.alt, position: hero.image.position ?? "center" }}
+  primaryCta={{ label: primaryCta.label, href: primaryCta.href }}
+  secondaryCta={{
+    label: `Call ${business.phone}`,
+    href: business.phoneTel,
+    icon: "phone",
+    ariaLabel: `Call ${business.phone}`,
+  }}
+>
+  <Fragment slot="after">
+    <p class="mt-3 text-small text-white/75" data-animate="fade-up" data-delay="0.22">
+      Send photos, get a price — no site visit for most jobs.
+    </p>
+    <WhatsAppLink class="mt-4" data-animate="fade-up" data-delay="0.25" />
+
+    <ul
+      class="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 text-small text-white/80"
+      aria-label="Licence, insurance and quotations"
+      data-animate="fade-up"
+      data-delay="0.3"
+    >
+      <li class="inline-flex items-center gap-1.5">
+        <Icon name="shield-check" class="size-4 text-green-lime" />
+        <span>Licensed waste carrier <span class="tnum font-semibold text-white">{business.wasteCarrierRegistration}</span></span>
+      </li>
+      <li aria-hidden="true" class="text-white/40">·</li>
+      <li>Fully insured</li>
+      <li aria-hidden="true" class="text-white/40">·</li>
+      <li>Free quotations</li>
+    </ul>
+  </Fragment>
+</PageHero>

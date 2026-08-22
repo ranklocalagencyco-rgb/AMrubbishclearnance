@@ -1,0 +1,50 @@
+---
+/**
+ * AccessLogistics — section 5: "What to tell us about your [Area] property". A question-form
+ * H2, a capsule and a two-column list of verified access facts (parking, permits, narrow
+ * roads, flats and lifts, loading restrictions) with round Deep Green icon badges — the same
+ * badge language as the homepage trust strip and proof panel.
+ *
+ * Every point must trace to the area's research brief. Nothing here is a drive time.
+ */
+import Section from "../Section.astro";
+import Icon from "../Icon.astro";
+import type { AreaPageData } from "../../data/areaPages/types";
+
+export interface Props {
+  access: AreaPageData["access"];
+  id?: string;
+}
+const { access, id = "access-heading" } = Astro.props;
+---
+
+<Section bg="off-white" width="wide" aria-labelledby={id}>
+  <div class="grid gap-10 lg:grid-cols-12 lg:gap-x-12">
+    <div class="lg:col-span-4">
+      <p class="text-eyebrow text-green-deep mb-4" data-animate="fade-up">Access and logistics</p>
+      <h2 id={id} class="text-h2 max-w-[12ch]" data-animate="heading">{access.heading}</h2>
+      <p
+        class="mt-7 border-l-4 border-green-lime bg-white rounded-r-md px-5 py-4 text-[1.0625rem] leading-relaxed text-ink max-w-[42ch]"
+        data-animate="fade-up"
+      >
+        {access.capsule}
+      </p>
+    </div>
+
+    <ul class="lg:col-span-8 grid gap-x-8 gap-y-8 sm:grid-cols-2" data-stagger>
+      {
+        access.points.map((point) => (
+          <li class="flex items-start gap-4">
+            <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-green-deep text-white" aria-hidden="true">
+              <Icon name={point.icon} class="size-[22px]" />
+            </span>
+            <div>
+              <h3 class="font-display font-semibold text-[1.1rem] leading-snug text-ink">{point.title}</h3>
+              <p class="mt-1.5 text-[0.95rem] leading-relaxed text-slate max-w-[44ch]">{point.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Section>

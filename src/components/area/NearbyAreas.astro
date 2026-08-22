@@ -1,0 +1,61 @@
+---
+/**
+ * NearbyAreas — section 10: two or three neighbouring area pages from the proximity map in
+ * areaPages/shared.ts, plus "View all areas". Anchor text is "View [page title]"
+ * (e.g. "View Rubbish Removal Staines"). Names, counties and paths come from areas.ts.
+ */
+import Section from "../Section.astro";
+import Icon from "../Icon.astro";
+import { nearbyAreas } from "../../data/areaPages/shared";
+import type { Area } from "../../data/areas";
+import type { AreaPageData } from "../../data/areaPages/types";
+
+export interface Props {
+  area: Area;
+  nearby: AreaPageData["nearby"];
+  id?: string;
+}
+const { area, nearby, id = "nearby-heading" } = Astro.props;
+const neighbours = nearbyAreas(area.slug);
+const cols = neighbours.length >= 3 ? "lg:grid-cols-3" : "lg:grid-cols-2";
+---
+
+<Section bg="white" width="wide" aria-labelledby={id}>
+  <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <div>
+      <p class="text-eyebrow text-green-deep mb-4" data-animate="fade-up">Nearby areas</p>
+      <h2 id={id} class="text-h2 max-w-[16ch]" data-animate="heading">Also covering the areas around {area.name}</h2>
+      <p class="mt-6 text-[1.0625rem] leading-relaxed text-slate max-w-[56ch]" data-animate="fade-up">{nearby.intro}</p>
+    </div>
+    <a
+      href="/service-areas"
+      class="inline-flex min-h-[44px] items-center gap-2 font-semibold text-green-deep underline-offset-[0.2em] decoration-[1.5px] hover:underline hover:text-green-mid rounded-sm"
+    >
+      View all areas
+      <Icon name="arrow-right" class="size-4" />
+    </a>
+  </div>
+
+  <ul class:list={["mt-10 grid gap-5 sm:grid-cols-2", cols]} data-stagger>
+    {
+      neighbours.map((n) => (
+        <li class="flex">
+          <a
+            href={n.path}
+            class="group flex w-full items-center justify-between gap-4 rounded-md border border-border bg-off-white px-6 py-5 min-h-[88px] hover:border-green-mid/50 hover:shadow-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-deep"
+          >
+            <span class="min-w-0">
+              <span class="block text-small text-slate">{n.county}</span>
+              <span class="mt-0.5 block font-display font-semibold text-[1.15rem] leading-snug text-ink group-hover:text-green-deep">
+                View {n.pageTitle}
+              </span>
+            </span>
+            <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-green-deep text-white" aria-hidden="true">
+              <Icon name="arrow-right" class="size-5 transition-transform duration-200 group-hover:translate-x-[3px]" />
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Section>

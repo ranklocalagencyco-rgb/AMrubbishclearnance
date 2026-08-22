@@ -1,37 +1,138 @@
 ---
 /**
- * Areas hub — CSV: "Areas We Cover" (rubbish clearance near me, 30 SV)
- * Purpose: hub listing all 12 service areas and passing authority to each area page.
- * Schema: CollectionPage + BreadcrumbList (hasPart → the 12 area pages).
+ * Areas hub — /service-areas  (CSV: "Areas We Cover", rubbish clearance near me)
+ * Purpose: list all 12 service areas and pass authority to each area page.
+ *
+ * Built from the shared page kit: PageHero (h1 + crumbs, one CTA) → FactsStrip (TrustBand)
+ * → twelve AreaCards (3 / 2 / 1 columns) → service summary strip → ClosingCta.
+ * Schema: CollectionPage + BreadcrumbList (hasPart → the 12 area pages). No LocalBusiness
+ * duplicate, no ProfessionalService.
  */
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Section from "../../components/Section.astro";
+import PageHero from "../../components/PageHero.astro";
+import Icon from "../../components/Icon.astro";
+import ClosingCta from "../../components/ClosingCta.astro";
+import WhatsAppLink from "../../components/WhatsAppLink.astro";
+import FactsStrip from "../../components/service/FactsStrip.astro";
+import AreaCard from "../../components/area/AreaCard.astro";
 import { business, absoluteUrl } from "../../data/business";
 import { areas } from "../../data/areas";
+import { services } from "../../data/services";
+import { primaryCta } from "../../data/navigation";
+import { hubMeta, hubLines } from "../../data/areaPages/hub";
+import { img } from "../../data/servicePages/images";
 import { hubSchema } from "../../utils/schema";
 
 const path = "/service-areas";
-const title = `Areas We Cover | ${business.name}`;
-const description = "[PLACEHOLDER] Meta description for the areas hub — to be written.";
+const title = `${hubMeta.title} | ${business.name}`;
+const description = hubMeta.description;
 const canonical = absoluteUrl(path);
-const schema = hubSchema(
-  path,
-  "Areas We Cover",
-  description,
-  [
-    { name: "Home", url: "/" },
-    { name: "Areas We Cover", url: path },
-  ],
-  areas.map((a) => a.path),
-);
+const crumbs = [
+  { name: "Home", url: "/" },
+  { name: hubMeta.heading, url: path },
+];
+const schema = hubSchema(path, hubMeta.heading, description, crumbs, areas.map((a) => a.path));
+
+const cards = areas.map((area) => {
+  const line = hubLines[area.slug];
+  if (!line) throw new Error(`Areas hub: no card line for "${area.slug}" in areaPages/hub.ts`);
+  return { area, line };
+});
+
+const counties = [...new Set(areas.map((a) => a.county))];
 ---
 
 <BaseLayout title={title} description={description} canonical={canonical} schema={schema}>
+  <PageHero
+    id="areas-heading"
+    size="h1"
+    crumbs={crumbs}
+    eyebrow="Windsor, Berkshire and surrounding areas"
+    heading={hubMeta.heading}
+    tagline={`${counties.join(", ")}.`}
+    lead={hubMeta.intro}
+    image={{ src: img.brandedVan.src, alt: img.brandedVan.alt, position: "70% center" }}
+    primaryCta={primaryCta}
+  >
+    <Fragment slot="after">
+      <p class="mt-5 text-small text-white/80 max-w-[46ch]" data-animate="fade-up" data-delay="0.25">
+        Send photos, get a price — or call {business.phone}.
+      </p>
+      <WhatsAppLink class="mt-4" data-animate="fade-up" data-delay="0.3" />
+    </Fragment>
+  </PageHero>
 
-  <Section>
-    <p class="text-eyebrow text-green-deep mb-4">Page stub</p>
-    <h1 class="text-h1">Areas We Cover</h1>
-    <!-- CONTENT: areas hub — coverage intro, 12 area cards grouped by county, Windsor base note -->
+  <FactsStrip />
+
+  <Section bg="white" width="wide" aria-labelledby="areas-grid-heading">
+    <div class="grid gap-6 lg:grid-cols-12 lg:gap-x-10 lg:items-end">
+      <div class="lg:col-span-7">
+        <p class="text-eyebrow text-green-deep mb-4" data-animate="fade-up">Service areas</p>
+        <h2 id="areas-grid-heading" class="text-h2 max-w-[16ch]" data-animate="heading">Which areas do we cover?</h2>
+      </div>
+      <p class="lg:col-span-4 lg:col-start-9 text-[1.0625rem] leading-relaxed text-slate max-w-[44ch]" data-animate="fade-up">
+        Twelve towns across {counties.join(", ")}, each with its own page. Windsor itself is covered on every service page.
+      </p>
+    </div>
+
+    <ol class="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3" data-stagger data-stagger-gap="0.05">
+      {
+        cards.map(({ area, line }) => (
+          <li class="flex">
+            <AreaCard area={area} line={line} class="w-full" />
+          </li>
+        ))
+      }
+    </ol>
   </Section>
 
+  <Section bg="off-white" width="wide" aria-labelledby="areas-services-heading">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-x-12 lg:items-start">
+      <div class="lg:col-span-5">
+        <p class="text-eyebrow text-green-deep mb-4" data-animate="fade-up">Every service, every area</p>
+        <h2 id="areas-services-heading" class="text-h2 max-w-[14ch]" data-animate="heading">What can we clear?</h2>
+        <p class="mt-6 text-[1.0625rem] leading-relaxed text-slate max-w-[48ch]" data-animate="fade-up">
+          All eight services run in every area listed above: domestic and commercial, from a single item to a full property. Loading, transport and licensed disposal are included in every price.
+        </p>
+        <a
+          href="/services"
+          class="mt-6 inline-flex min-h-[44px] items-center gap-2 font-semibold text-green-deep underline-offset-[0.2em] decoration-[1.5px] hover:underline hover:text-green-mid rounded-sm"
+          data-animate="fade-up"
+        >
+          View all services
+          <Icon name="arrow-right" class="size-4" />
+        </a>
+      </div>
+      <nav class="lg:col-span-6 lg:col-start-7" aria-label="Clearance services" data-animate="fade-up" data-delay="0.1">
+        <ul class="grid gap-x-8 sm:grid-cols-2 border-t border-border">
+          {
+            services.map((s) => (
+              <li class="border-b border-border min-w-0">
+                <a
+                  href={s.path}
+                  class="group flex items-center justify-between gap-4 py-4 min-h-[56px] font-display font-semibold text-[1.05rem] text-ink hover:text-green-deep rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-deep"
+                >
+                  <span>{s.title}</span>
+                  <Icon name="arrow-right" class="size-5 shrink-0 text-green-deep transition-transform duration-200 group-hover:translate-x-[3px]" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </Section>
+
+  <ClosingCta
+    id="areas-cta-heading"
+    heading="Need a clearance in your area?"
+    accent="Send photos, get a price."
+    body={`If your town is not listed, ask — we cover around 30 miles from ${business.baseArea}, including Windsor and the surrounding areas of Berkshire, Buckinghamshire and Surrey. ${business.openingHoursShort}.`}
+    note={business.sameDayLine}
+    primary={{ label: primaryCta.label, href: primaryCta.href }}
+    secondary={{ label: `Call ${business.phone}`, href: business.phoneTel, icon: "phone", ariaLabel: `Call ${business.phone}` }}
+  >
+    <WhatsAppLink class="mt-5" data-animate="fade-up" data-delay="0.15" />
+  </ClosingCta>
 </BaseLayout>

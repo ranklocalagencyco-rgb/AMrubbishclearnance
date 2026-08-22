@@ -1,0 +1,51 @@
+---
+/**
+ * AreaCard — the card that links to an area page on the /service-areas hub.
+ *
+ * Same family as ServiceCard (off-white card, round Deep Green icon badge, stretched title
+ * link, label row with arrow) without the photograph: a local card carries one verified,
+ * locally specific sentence instead. Name, county and path come from areas.ts.
+ */
+import Icon from "../Icon.astro";
+import type { Area } from "../../data/areas";
+
+export interface Props {
+  area: Area;
+  /** One locally specific sentence from the area's research brief. */
+  line: string;
+  class?: string;
+}
+const { area, line, class: className = "" } = Astro.props;
+---
+
+<article
+  class:list={[
+    "group relative flex flex-col rounded-md border border-border bg-off-white px-6 pb-6 pt-6 transition-[box-shadow,border-color] duration-200 hover:border-green-mid/50 hover:shadow-card focus-within:border-green-deep focus-within:ring-2 focus-within:ring-green-deep focus-within:ring-offset-2",
+    className,
+  ]}
+>
+  <div class="flex items-start gap-4">
+    <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-green-deep text-white" aria-hidden="true">
+      <Icon name="map-pin" class="size-5" />
+    </span>
+    <div class="min-w-0">
+      <p class="text-small text-slate">{area.county}</p>
+      <h3 class="mt-0.5 font-display font-semibold text-[1.25rem] leading-snug text-ink">
+        <a
+          href={area.path}
+          class="outline-none after:absolute after:inset-0 after:content-[''] group-hover:text-green-deep transition-colors duration-200"
+        >
+          {area.name}
+        </a>
+      </h3>
+    </div>
+  </div>
+  <p class="mt-4 text-[0.95rem] leading-relaxed text-slate">{line}</p>
+  <span class="mt-auto pt-5 inline-flex items-center gap-1.5 text-small font-semibold text-green-deep" aria-hidden="true">
+    View {area.name}
+    <Icon
+      name="arrow-right"
+      class="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-[3px] motion-reduce:transition-none"
+    />
+  </span>
+</article>

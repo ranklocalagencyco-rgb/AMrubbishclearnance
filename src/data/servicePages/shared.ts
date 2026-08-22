@@ -60,7 +60,7 @@ export const standardProcess: [ProcessStep, ProcessStep, ProcessStep] = [
   },
   {
     title: "We agree a price and a date",
-    body: `We confirm the load size, any itemised extras and the access arrangements. ${business.openingHoursShort}, with same-day collections when availability allows.`,
+    body: `We confirm the load size, any itemised extras and the access arrangements. ${business.openingHoursShort}. ${business.sameDayLine}`,
   },
   {
     title: "We load and remove it",

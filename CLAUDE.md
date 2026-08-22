@@ -29,6 +29,13 @@ construction. Do not design a new section style for a new page; bind the data to
 | `BusinessDetails` | Address / phone / WhatsApp / email / hours card | Everything read from `business.ts`. `level="h2"` when it is its own section. |
 | `AreaGrid` | The 12-area link list + "View all areas" | Used on /about and /contact; names from `areas.ts`. |
 | `UtilityPage` | The noindex pages (/thank-you, /terms, /privacy, /cookies) | Breadcrumbs → H1 → slot → back link. `noindex`, no schema, no hero, no ClosingCta, no sticky bar. |
+| `area/AreaPage` | Every `/service-areas/{slug}` page | One-line page files: `<AreaPage data={slug} />`. Data in `src/data/areaPages/{slug}.ts` (model in `types.ts`, helpers in `shared.ts`); every local claim traces to `research/{slug}.md`. Renders AreaHero → FactsStrip → LocalContext → PricingTable → ServicePriority → ProcessSteps → AccessLogistics → PropertyContext → WhyChooseService → AreaServiceLinks → ServiceFAQ → NearbyAreas → ServiceCTA. |
+| `area/AreaHero`, `LocalContext`, `ServicePriority`, `AccessLogistics`, `PropertyContext`, `AreaServiceLinks`, `NearbyAreas` | Area-page sections | Thin bindings of the kit (PageHero, Section, ServiceCard, icon-badge lists). `ServicePriority` throws unless all eight services appear once. |
+| `area/AreaCard` | Area cards on `/service-areas` | ServiceCard family without the photo: county, H3 town, one research-derived sentence (`areaPages/hub.ts`), "View [Town]". |
+
+Service-page sections in `src/components/service/` are reused by area pages: `PricingTable`
+takes an optional `ctaText` line above its buttons and `ProcessSteps` an optional local `note`
+rendered under the three steps.
 
 Homepage components in `src/components/home/` are thin bindings of the kit (`Hero` → `PageHero`,
 `TrustStrip` → `TrustBand`, `WhyChoose` → `ProofPanel`, `FinalCta` → `ClosingCta`). If a kit

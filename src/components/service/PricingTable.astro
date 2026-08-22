@@ -21,8 +21,10 @@ import type { ServicePageData } from "../../data/servicePages/types";
 export interface Props {
   pricing: ServicePageData["pricing"];
   id?: string;
+  /** Optional line above the buttons, e.g. "Send us photos and we'll price your Marlow job exactly." */
+  ctaText?: string;
 }
-const { pricing, id = "pricing-heading" } = Astro.props;
+const { pricing, id = "pricing-heading", ctaText } = Astro.props;
 const showSpecialist = pricing.variant === "garden" || pricing.variant === "commercial";
 
 const th = "px-3 md:px-4 py-3 text-left text-eyebrow text-slate font-bold";
@@ -43,7 +45,8 @@ const td = "px-3 md:px-4 py-3.5 align-top";
           <span>{pricing.note}</span>
         </p>
       )}
-      <div class="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3 lg:flex-col lg:items-start" data-animate="fade-up">
+      {ctaText && <p class="mt-8 font-display font-semibold text-[1.1rem] leading-snug text-ink max-w-[36ch]" data-animate="fade-up">{ctaText}</p>}
+      <div class:list={["flex flex-col sm:flex-row sm:flex-wrap gap-3 lg:flex-col lg:items-start", ctaText ? "mt-5" : "mt-8"]} data-animate="fade-up">
         <Button variant="primary" href={primaryCta.href}>Send photos, get a price</Button>
         <a
           href={business.whatsappUrl}

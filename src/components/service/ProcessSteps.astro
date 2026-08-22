@@ -4,13 +4,16 @@
  * (horizontal on lg+, vertical on small screens).
  */
 import Section from "../Section.astro";
+import Icon from "../Icon.astro";
 import type { ServicePageData } from "../../data/servicePages/types";
 
 export interface Props {
   process: ServicePageData["process"];
   id?: string;
+  /** Optional local access note rendered under the steps (area pages). */
+  note?: string;
 }
-const { process, id = "process-heading" } = Astro.props;
+const { process, id = "process-heading", note } = Astro.props;
 ---
 
 <Section bg="white" width="wide" aria-labelledby={id}>
@@ -50,4 +53,12 @@ const { process, id = "process-heading" } = Astro.props;
       ))
     }
   </ol>
+  {
+    note && (
+      <p class="mt-12 flex items-start gap-3 rounded-md border border-border bg-off-white px-5 py-4 text-[0.975rem] leading-relaxed text-ink max-w-[72ch]" data-animate="fade-up">
+        <Icon name="map-pin" class="mt-0.5 size-5 shrink-0 text-green-deep" />
+        <span>{note}</span>
+      </p>
+    )
+  }
 </Section>
