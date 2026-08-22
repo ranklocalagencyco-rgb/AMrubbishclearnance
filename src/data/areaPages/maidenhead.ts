@@ -19,7 +19,7 @@ export const maidenhead: AreaPageData = {
   slug: "maidenhead",
   meta: {
     title: `Rubbish Removal Maidenhead | Clearance from ${fromPriceText}`,
-    description: `Licensed rubbish removal in Maidenhead — flats, house clearances, offices and units, from ${fromPriceText} a load. Town-centre blocks, permit streets and Boyn Hill to Cox Green, 7 days a week.`,
+    description: `Licensed rubbish removal in Maidenhead from ${fromPriceText} a load — flats, house clearances, offices and units, from town-centre permit streets to Cox Green.`,
   },
   hero: {
     lead: `Rubbish removal and clearance across Maidenhead — town-centre apartments, Victorian houses in Boyn Hill and the Riverside, post-war semis in Furze Platt and Cox Green, and units on the business parks. Licensed carrier, fixed price by the load, loading and disposal included.`,

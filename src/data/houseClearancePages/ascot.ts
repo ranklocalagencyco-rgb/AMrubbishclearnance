@@ -26,7 +26,7 @@ export const ascotHouseClearance: HouseClearancePageData = {
   slug: "ascot",
   meta: {
     title: "House Clearance Ascot",
-    description: `House clearance in Ascot from ${fromPriceText} a load. Licensed waste carrier for detached houses, lofts, garages and outbuildings, probate and pre-sale clearances. Free quotes.`,
+    description: `House clearance in Ascot from ${fromPriceText} a load. Licensed waste carrier for detached houses, lofts, garages and outbuildings, probate and pre-sale.`,
   },
   hero: {
     lead: "House clearances in Ascot are usually large ones: detached houses on generous plots, with lofts, garages and outbuildings that have been filling up for decades. We clear the whole property or one room at a time, as a licensed waste carrier working across Ascot, North Ascot, South Ascot and Sunninghill.",

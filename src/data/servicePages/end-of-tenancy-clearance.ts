@@ -8,7 +8,7 @@ export const endOfTenancyClearance: ServicePageData = {
   slug: "end-of-tenancy-clearance",
   meta: {
     title: `End of Tenancy Clearance Windsor from ${fromPriceText}`,
-    description: `End of tenancy clearance in Windsor and Berkshire from ${fromPriceText} a load. Furniture, white goods and left-behind items removed between tenants by a licensed carrier.`,
+    description: `End of tenancy clearance in Windsor and Berkshire from ${fromPriceText} a load. Furniture, white goods and anything left behind, cleared by a licensed carrier.`,
   },
   hero: {
     eyebrow: "End of tenancy clearance · Landlords, agents and tenants",

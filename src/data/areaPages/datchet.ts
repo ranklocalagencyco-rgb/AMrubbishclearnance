@@ -32,7 +32,7 @@ export const datchet: AreaPageData = {
   slug: "datchet",
   meta: {
     title: `Rubbish Removal Datchet | Clearance from ${fromPriceText}`,
-    description: `Licensed rubbish removal in Datchet from ${fromPriceText} a load — house, garage, garden and strip-out clearance across Datchet, Horton and Wraysbury. This is the village we work from. Open 7 days.`,
+    description: `Licensed rubbish removal in Datchet from ${fromPriceText} a load — house, garden and strip-out clearance across Datchet, Horton and Wraysbury. Our home village.`,
   },
   hero: {
     lead: `Rubbish removal and clearance across Datchet — long-held family houses with full lofts and garages, refits and flood repairs, and short planned visits on the older village streets. This is the village we work from, priced by the load with loading and disposal included.`,

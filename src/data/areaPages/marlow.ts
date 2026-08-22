@@ -27,7 +27,7 @@ export const marlow: AreaPageData = {
   slug: "marlow",
   meta: {
     title: `Rubbish Removal Marlow | Clearance from ${fromPriceText}`,
-    description: `Licensed rubbish removal in Marlow from ${fromPriceText} a load — house and garden clearance, sheds, refits and business units across Marlow, Marlow Bottom and Little Marlow. Open 7 days.`,
+    description: `Licensed rubbish removal in Marlow from ${fromPriceText} a load — house and garden clearance, sheds, refits and business units across Marlow and Marlow Bottom.`,
   },
   hero: {
     lead: `Rubbish removal and clearance across Marlow — family houses and long-held homes near the river, big gardens and outbuildings at Marlow Bottom and Little Marlow, and units on Fieldhouse Lane. Licensed carrier, priced by the load with loading and disposal included.`,

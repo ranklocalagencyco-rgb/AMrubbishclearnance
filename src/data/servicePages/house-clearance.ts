@@ -8,7 +8,7 @@ export const houseClearance: ServicePageData = {
   slug: "house-clearance",
   meta: {
     title: `House Clearance Windsor from ${fromPriceText}`,
-    description: `Licensed house clearance in Windsor and Berkshire from ${fromPriceText} a quarter load. Full, part and probate clearances seven days a week. Send photos for a free quote.`,
+    description: `Licensed house clearance in Windsor and Berkshire from ${fromPriceText} a quarter load. Full, part and probate clearances, 7 days. Send photos for a free quote.`,
   },
   hero: {
     eyebrow: "House clearance · Windsor and Berkshire",

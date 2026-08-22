@@ -17,7 +17,7 @@ export const ascot: AreaPageData = {
   slug: "ascot",
   meta: {
     title: `Rubbish Removal Ascot | Clearance from ${fromPriceText}`,
-    description: `Licensed rubbish removal in Ascot, South Ascot, North Ascot, Cheapside and Sunninghill from ${fromPriceText} a load. House, garden and property clearance — quote from photos, 7 days a week.`,
+    description: `Licensed rubbish removal in Ascot, South Ascot, North Ascot and Sunninghill from ${fromPriceText} a load. House, garden and property clearance — quote from photos.`,
   },
   hero: {
     lead: `Rubbish removal and house, garden and property clearance across Ascot, South Ascot, North Ascot, Cheapside and Sunninghill, from a licensed waste carrier based in ${business.baseArea}. Loading, transport and legal disposal are included in every price.`,

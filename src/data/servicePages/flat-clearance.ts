@@ -8,7 +8,7 @@ export const flatClearance: ServicePageData = {
   slug: "flat-clearance",
   meta: {
     title: `Flat Clearance Windsor from ${fromPriceText}`,
-    description: `Flat clearance in Windsor and Berkshire from ${fromPriceText} a quarter load. Apartments and maisonettes cleared by a licensed carrier, stairs, lifts and parking handled.`,
+    description: `Flat clearance in Windsor and Berkshire from ${fromPriceText} a quarter load. Apartments and maisonettes cleared by a licensed carrier — stairs and lifts handled.`,
   },
   hero: {
     eyebrow: "Flat clearance · Apartments and maisonettes",

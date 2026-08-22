@@ -20,7 +20,7 @@ export interface HubCard {
 
 export const hubMeta = {
   title: "Our Clearance Services | Rubbish Removal Windsor",
-  description: `Eight clearance services for homes and businesses in Windsor and Berkshire from ${fromPriceText} a load: house, garden, office, commercial, wait and load, tenancy and flat.`,
+  description: `Eight clearance services across Windsor and Berkshire from ${fromPriceText} a load: house, garden, office, commercial, property, tenancy, flat and wait and load.`,
   heading: "Our Clearance Services",
   intro:
     "Whatever needs clearing, one licensed local team handles the loading, the transport and the legal disposal. Pick the service closest to your job, or send photos and we will tell you which one fits.",

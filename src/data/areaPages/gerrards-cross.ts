@@ -29,7 +29,7 @@ export const gerrardsCross: AreaPageData = {
   slug: "gerrards-cross",
   meta: {
     title: `Rubbish Removal Gerrards Cross | Clearance from ${fromPriceText}`,
-    description: `Licensed rubbish removal in Gerrards Cross from ${fromPriceText} a load — house, probate, renovation and flat clearance across SL9, with a booked slot on commuter-parked streets. Open 7 days.`,
+    description: `House, probate, renovation and flat clearance across Gerrards Cross SL9 from ${fromPriceText} a load. Licensed carrier, with a booked slot on commuter-parked streets.`,
   },
   hero: {
     lead: `Rubbish removal and clearance across Gerrards Cross — large family houses with full lofts and garages, renovation strip-outs, and flats near the station where a vehicle cannot sit for long. Priced by the load from photographs, with loading and licensed disposal included.`,

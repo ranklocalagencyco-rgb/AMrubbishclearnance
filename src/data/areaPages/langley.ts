@@ -22,7 +22,7 @@ export const langley: AreaPageData = {
   slug: "langley",
   meta: {
     title: `Rubbish Removal Langley | Clearance from ${fromPriceText}`,
-    description: `Licensed rubbish removal in Langley from ${fromPriceText} a load — flats, end-of-tenancy, terraced houses and business units across Foxborough, Kedermister and St Mary's. Open 7 days.`,
+    description: `Licensed rubbish removal in Langley from ${fromPriceText} a load — flats, end-of-tenancy, houses and business units across Foxborough, Kedermister and St Mary's.`,
   },
   hero: {
     lead: `Rubbish removal and clearance across Langley — flats off Foxborough, terraced streets around Kedermister, semis in St Mary's and business units on Parlaunt Road and Station Road. Licensed carrier, priced by the load with loading and disposal included.`,

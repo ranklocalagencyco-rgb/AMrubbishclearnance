@@ -8,7 +8,7 @@ export const commercialClearance: ServicePageData = {
   slug: "commercial-clearance",
   meta: {
     title: `Commercial Clearance Windsor from ${fromPriceText}`,
-    description: `Commercial clearance in Windsor and Berkshire from ${fromPriceText} a load. Shops, warehouses and units cleared by a licensed carrier with waste transfer notes, 7 days.`,
+    description: `Commercial clearance in Windsor and Berkshire from ${fromPriceText} a load. Shops, warehouses and units cleared by a licensed carrier with waste transfer notes.`,
   },
   hero: {
     eyebrow: "Commercial clearance · Windsor and Berkshire",

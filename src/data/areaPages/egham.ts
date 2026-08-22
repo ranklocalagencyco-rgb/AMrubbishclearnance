@@ -31,7 +31,7 @@ export const egham: AreaPageData = {
   slug: "egham",
   meta: {
     title: `Rubbish Removal Egham | Clearance from ${fromPriceText}`,
-    description: `Licensed rubbish removal in Egham from ${fromPriceText} a load — end of tenancy, flat, landlord and commercial clearance across Egham, Egham Hythe and Englefield Green. Booked to your check-out date. Open 7 days.`,
+    description: `End of tenancy, flat and landlord clearance in Egham and Englefield Green from ${fromPriceText} a load. Licensed waste carrier, booked to your check-out date.`,
   },
   hero: {
     lead: `Rubbish removal and clearance across Egham — properties emptied to a fixed check-out date, flats near the station, landlord strip-outs between lettings, and units at Thorpe. Priced by the load from photographs, with loading and licensed disposal included.`,

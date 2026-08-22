@@ -11,7 +11,7 @@ import { fromPriceText } from "../pricing";
 
 export const hubMeta = {
   title: "Areas We Cover | Rubbish Clearance Windsor and Berkshire",
-  description: `Rubbish clearance and waste removal across Windsor, Berkshire, Buckinghamshire and Surrey — twelve local area pages, free quotations, from ${fromPriceText} a load. Licensed waste carrier.`,
+  description: `Licensed rubbish clearance across Windsor, Berkshire, Buckinghamshire and Surrey from ${fromPriceText} a load — twelve local areas covered, with free quotations.`,
   heading: "Areas We Cover",
   intro: `Licensed rubbish clearance for homes and businesses within around 30 miles of our ${business.baseArea} base, near Windsor. Choose your town for local pricing, access notes and council bulky-waste comparisons.`,
 };

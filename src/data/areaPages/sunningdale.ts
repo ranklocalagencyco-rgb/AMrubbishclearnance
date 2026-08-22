@@ -28,7 +28,7 @@ export const sunningdale: AreaPageData = {
   slug: "sunningdale",
   meta: {
     title: `Rubbish Removal Sunningdale | Clearance from ${fromPriceText}`,
-    description: `Licensed rubbish removal in Sunningdale from ${fromPriceText} a load — house, flat, garden and probate clearance across SL5, booked as a timed visit around the A30 and the level crossing. Open 7 days.`,
+    description: `Licensed rubbish removal in Sunningdale from ${fromPriceText} a load — house, flat, garden and probate clearance across SL5, booked as a timed visit.`,
   },
   hero: {
     lead: `Rubbish removal and clearance across Sunningdale — long-held houses with full lofts and garages, flats near the station, and timed visits on an A30 that stops every time the barriers come down. Priced by the load from photographs, with loading and licensed disposal included.`,

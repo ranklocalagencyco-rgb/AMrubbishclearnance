@@ -33,8 +33,8 @@ const townList = `${townNames.slice(0, -1).join(", ")} and ${townNames[townNames
 export const aboutMeta = {
   title: `About ${business.name} | Windsor, Berkshire`,
   description:
-    `${business.name} is a licensed, insured rubbish clearance company based near Windsor. ` +
-    `Registered waste carrier ${business.wasteCarrierRegistration}, Companies House ${business.companyNumber}.`,
+    `${business.name} is a licensed, insured rubbish clearance company near Windsor. ` +
+    `Waste carrier ${business.wasteCarrierRegistration}, Companies House ${business.companyNumber}.`,
 };
 
 export const aboutHero = {

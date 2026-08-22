@@ -19,7 +19,7 @@ export const beaconsfield: AreaPageData = {
   slug: "beaconsfield",
   meta: {
     title: `Rubbish Removal Beaconsfield | House and Property Clearance`,
-    description: `Rubbish removal in Beaconsfield, Old Town, New Town and Holtspur from ${fromPriceText} a load. Licensed house, probate and property clearance — we carry from inside, unlike the council's kerbside service.`,
+    description: `Rubbish removal in Beaconsfield Old Town, New Town and Holtspur from ${fromPriceText} a load. Licensed house and probate clearance, carried from inside, not kerbside.`,
   },
   hero: {
     lead: `Licensed rubbish removal for Beaconsfield's Old Town, New Town, Holtspur and Wilton Park — whole-house and probate clearances, renovation strip-outs and garden waste, priced by the load with loading and disposal included. Based in ${business.baseArea}, just off the M4 side of the M25.`,

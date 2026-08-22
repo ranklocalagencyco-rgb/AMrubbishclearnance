@@ -18,7 +18,7 @@ export const contactMeta = {
   title: `Contact ${business.name.replace(/ Ltd$/, "")} | Free Quotes, Open 7 Days`,
   description:
     `Free rubbish clearance quotes: call ${business.phone}, WhatsApp photos or send the form. ` +
-    `Licensed waste carrier, fully insured, open 7 days in Windsor and Berkshire.`,
+    `Licensed, fully insured, open 7 days across Windsor and Berkshire.`,
 };
 
 export const contactHero = {

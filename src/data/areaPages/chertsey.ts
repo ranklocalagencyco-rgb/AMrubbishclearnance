@@ -29,7 +29,7 @@ export const chertsey: AreaPageData = {
   slug: "chertsey",
   meta: {
     title: `Rubbish Removal Chertsey | Clearance from ${fromPriceText}`,
-    description: `Licensed rubbish removal in Chertsey from ${fromPriceText} a load — flats, houses, voids, gardens and business units across Chertsey, Lyne and Longcross. Free quotes, open 7 days.`,
+    description: `Licensed rubbish removal in Chertsey from ${fromPriceText} a load — flats, houses, voids, gardens and business units across Chertsey, Lyne and Longcross.`,
   },
   hero: {
     lead: `Rubbish removal and clearance across Chertsey — flats and rentals in the riverside centre, terraces and family homes in St Ann's, detached houses out at Lyne and Longcross, and offices and units around Junction 11. Licensed carrier, priced by the load with loading and disposal included.`,

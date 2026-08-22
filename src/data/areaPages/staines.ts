@@ -20,7 +20,7 @@ export const staines: AreaPageData = {
   slug: "staines",
   meta: {
     title: `Rubbish Removal Staines-upon-Thames | Clearance from ${fromPriceText}`,
-    description: `Licensed rubbish removal in Staines-upon-Thames from ${fromPriceText} a load — flats, end-of-tenancy, offices and house clearance across the town centre, Staines South and Laleham. Open 7 days.`,
+    description: `Licensed rubbish removal in Staines-upon-Thames from ${fromPriceText} a load — flats, end-of-tenancy, offices and house clearance across the town and Laleham.`,
   },
   hero: {
     lead: `Rubbish removal and clearance across Staines-upon-Thames — town-centre and London Road flats, offices on The Causeway, family homes in Staines South and long-held houses in Laleham. Licensed carrier, priced by the load with loading and disposal included.`,

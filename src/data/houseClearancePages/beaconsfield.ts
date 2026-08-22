@@ -31,7 +31,7 @@ export const beaconsfieldHouseClearance: HouseClearancePageData = {
   slug: "beaconsfield",
   meta: {
     title: "House Clearance Beaconsfield",
-    description: `House clearance in Beaconsfield from ${fromPriceText} a load. Licensed waste carrier for Old Town period houses, cellars and attics, probate and executor-instructed clearances. Free quotes.`,
+    description: `House clearance in Beaconsfield from ${fromPriceText} a load. Licensed waste carrier for Old Town period houses, cellars and attics, probate and executor work.`,
   },
   hero: {
     lead: "Beaconsfield house clearances are usually about what is being settled rather than what is being thrown away: an estate, a sale, or a family home that has been lived in for decades. We clear Old Town period houses, New Town family homes and Holtspur properties as a licensed waste carrier, working to whatever timetable the family or the solicitor has set.",
