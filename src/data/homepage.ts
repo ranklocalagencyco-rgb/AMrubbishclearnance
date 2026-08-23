@@ -33,7 +33,7 @@ import { serviceCards, type ServiceCardData } from "./serviceCards";
 
 import loadedBulky from "../assets/images/am-rubbish-clearance-loaded-vehicle-bulky-waste-01.jpg";
 import whyChooseWorkers from "../assets/images/why-choose-workers.jpg";
-import brandedVan from "../assets/images/hero-branded-van.jpg";
+import heroTeamVehicle from "../assets/images/hero-team-vehicle-ai.jpg";
 import { pairs as galleryPairs } from "./gallery";
 
 export interface HomeImage {
@@ -46,8 +46,12 @@ export interface HomeImage {
    */
   title?: string;
   /**
-   * CSS object-position. The hero band only ever crops top-and-bottom, so this must be a
-   * vertical value like "center 16%" — a horizontal one is silently ignored.
+   * CSS object-position on the hero photograph. Which half of it does anything depends on
+   * the viewport: at desktop widths the band is close to the image aspect, so it crops
+   * top-and-bottom and only the vertical value moves anything ("center 16%"). On a phone
+   * the band is portrait against a landscape photograph, so roughly a third of the width
+   * survives and only the horizontal value matters ("62% center"). Set the one that is
+   * doing the work and screenshot both widths — the other is silently ignored.
    */
   position?: string;
 }
@@ -69,14 +73,20 @@ export const hero = {
   priceNote: "Loading, transport and licensed disposal included.",
   secondaryCta: { label: "Our Services", href: "/services" },
   /**
-   * REAL photograph — the approved cropped van. Vertical crop, see the brandedVan note in
-   * servicePages/images.ts. <!-- REAL IMAGE PREFERRED -->
+   * AI SUPPORTING image, put back on the client's instruction (23 Aug) after f4c2973 had
+   * swapped in the real cropped van. The crop showed a door panel rather than a vehicle, and
+   * this frame carries the composition the homepage needs: two operatives, a loaded truck, a
+   * house behind. It stays atmosphere and never proof — no caption, and the title says
+   * "(illustration)" so even a tooltip cannot imply a real job, place or customer.
+   * hero-branded-van.jpg is untouched in src/assets/images and is still the ClosingCta photo.
+   * PageHero renders the band decorative (aria-hidden, empty alt), so the alt and title below
+   * never reach the page. They are here to describe the file for whoever swaps it next.
    */
   image: {
-    src: brandedVan,
-    alt: "AM Rubbish Clearance branded van parked on a residential street.",
-    title: "AM Rubbish Clearance branded van",
-    position: "center 16%",
+    src: heroTeamVehicle,
+    alt: "Two clearance workers loading bagged household waste into an AM Rubbish Clearance tipper truck outside a house.",
+    title: "Loading a clearance vehicle (illustration)",
+    position: "62% center",
   } satisfies HomeImage,
 };
 
