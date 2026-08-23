@@ -44,8 +44,8 @@ export const maidenheadHouseClearance: HouseClearancePageData = {
     capsule:
       "Maidenhead has no single type of property to clear: 29.5% of homes are flats and 28.0% are detached houses. Most clearances follow a move, a sale or an estate being settled — probate work is the largest single reason people call.",
     paragraphs: [
-      "The housing mix is what makes this town different from the villages around it. Flats make up 29.5% of homes, detached houses 28.0%, semi-detached 25.7% and terraced 16.4%, with three-bedroom properties the largest size band at 32.9%. A clearance here might be a single visit to a one-bedroom flat, or several loads out of a family house that has never been emptied — so we price from photographs of the actual rooms rather than from a bedroom count.",
-      "Downsizing drives a lot of it. Owner-occupation runs at 63.2%, and the borough's housing evidence expects a sharp rise in residents aged 75 and over by 2039 — most of them owners in houses larger than they now need, against a specialist older-person stock of only 519 units. Moves out of those houses are rarely tidy: the parts nobody has touched are the loft, the garage and the third bedroom, and those are usually the parts that decide the load size.",
+      "The housing mix is what makes this town different from the villages around it. Flats make up 29.5% of homes, detached houses 28.0%, semi-detached 25.7% and terraced 16.4%, with three-bedroom properties the largest size band at 32.9%. A one-bedroom flat and a family house that has never been emptied are completely different jobs, which is why we price from photographs of the actual rooms rather than from a bedroom count.",
+      "Downsizing drives a lot of it. Owner-occupation runs at 63.2%, and the borough's housing evidence expects a sharp rise in residents aged 75 and over by 2039 — most of them owners in houses larger than they now need, against a specialist older-person stock of only 519 units. Moves out of those houses are rarely tidy: the parts nobody has touched are the loft, the garage and the third bedroom, and those are usually the parts that decide what the job comes to.",
       "Probate and bereavement clearances are the biggest single group of enquiries, and they follow the same pattern as the downsizing work — an older, long-owned house, and a family arranging it from wherever they live now. That is set out properly further down this page, including how the timing works when an estate is still being settled.",
       "The last group is churn. The detached stock actually fell between 2011 and 2021 as houses were redeveloped or converted, and town-centre schemes at the Landing, Chapel Arches and the Nicholson Quarter are adding several hundred flats from 2026 onwards. That means older houses emptied before conversion or demolition, and flats emptied as people move on from them — often to a fixed completion or handover date.",
     ],
@@ -55,8 +55,6 @@ export const maidenheadHouseClearance: HouseClearancePageData = {
     heading: "How much does house clearance cost in Maidenhead?",
     capsule:
       "Whether it is a flat or a house, we quote on what actually leaves the property — from photographs you send us, or a free walkthrough. The figure covers labour, loading, transport and licensed disposal, and it is fixed in writing before we start.",
-    typical:
-      "A one-bedroom flat is often a single load; a family house with a loft and a garage usually needs several. Send photographs of each room and we will tell you which before you commit to anything.",
     note: estateExpenseNote,
   },
   included: {
@@ -201,7 +199,7 @@ export const maidenheadHouseClearance: HouseClearancePageData = {
       {
         question: "Does a flat cost less to clear than a house?",
         answer:
-          "Usually yes, because the price follows how much comes out: a one-bedroom flat is often a single load, while a family house with a loft and garage normally needs several. A long stair carry adds time rather than a surcharge, and it is counted in the quote you agree before we start, not added on the day.",
+          "Usually yes, because the price follows how much comes out, and a flat normally holds less than a house with a loft and a garage. Both are looked at before they are priced rather than quoted off a room count. A long stair carry adds time rather than a surcharge, and it is counted in the quote you agree before we start, not added on the day.",
       },
       {
         question: "What if the lift is small, or out of service on the day?",
@@ -216,7 +214,7 @@ export const maidenheadHouseClearance: HouseClearancePageData = {
       {
         question: "How long does a full property clearance take?",
         answer:
-          "A one or two-bedroom flat is usually a single visit, and a house needing several loads is planned as a day. In a managed block the limiting factor is often the lift and the loading window rather than the volume, so tell us what the building allows when you send photographs.",
+          "A one or two-bedroom flat is usually a single visit, and a full house is planned as a day. In a managed block the limiting factor is often the lift and the loading window rather than the volume, so tell us what the building allows when you send photographs.",
       },
       {
         question: "How do you clear a riverside house the vehicle cannot reach?",

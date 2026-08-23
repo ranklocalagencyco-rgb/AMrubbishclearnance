@@ -142,7 +142,7 @@ export const langley: AreaPageData = {
     paragraphs: [
       "Much of the stock exists because of two decisions: post-war estates at Langley and Britwell built to rehouse Londoners bombed out in the raids, and the Ford plant that built the first Transit here — more than 300,000 of them between 1965 and 1973 — demolished in 1990 and redeveloped for housing, offices and warehousing. What is left is terraces, semis and blocks, much of it council-built and since bought.",
       "Space is the dividing line. In Langley St Mary's, 35.1% of households have two or more spare rooms, so the clearances are garages, lofts and back bedrooms filled over decades. In Foxborough, 19.0% of households are overcrowded — there is nowhere to put anything, so items go when they stop being used rather than being stored.",
-      "A one-bedroom flat is usually a quarter load; a furnished two-bedroom flat with a store cupboard is often half; a three-bedroom semi with a garage and a loft is normally two loads or more. Photographs of each room settle it before we book anything.",
+      "A one-bedroom flat, a furnished two-bedroom flat with a store cupboard and a three-bedroom semi with a garage and a loft are three very different jobs, and none of them is priced off a room count. Photographs of each room settle it before we book anything.",
     ],
     scenarios: [
       {
@@ -182,7 +182,7 @@ export const langley: AreaPageData = {
       },
       {
         question: "How much does rubbish removal cost in Langley?",
-        answer: "It is quoted from photos or a free look round, with labour, transport and licensed disposal included and nothing added on the day. A one-bedroom flat is typically a quarter load; a three-bedroom semi with a garage is usually two or more. Wait and load is the one service sold at a published price.",
+        answer: "It is quoted from photos or a free look round, with labour, transport and licensed disposal included and nothing added on the day. A one-bedroom flat and a three-bedroom semi with a garage are priced the same way, on what actually comes out rather than off a room count. Wait and load is the one service sold at a published price.",
       },
       {
         question: "Can I take a van-load to Chalvey recycling centre myself?",

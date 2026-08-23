@@ -53,8 +53,6 @@ export const beaconsfieldHouseClearance: HouseClearancePageData = {
     heading: "How much does house clearance cost in Beaconsfield?",
     capsule:
       "Clearance is quoted on what actually leaves the house, so a period property is priced no differently from a modern one. Photographs or a free walkthrough are enough for a fixed figure covering labour, loading, transport and licensed disposal.",
-    typical:
-      "An Old Town house with a cellar and three floors is normally several loads. We would rather see it first and give you one price for the lot than quote low and add to it.",
     note: estateExpenseNote,
   },
   included: {
@@ -163,7 +161,7 @@ export const beaconsfieldHouseClearance: HouseClearancePageData = {
       {
         icon: "building",
         title: "Cellars, attics and three floors",
-        body: "A cellar and two floors above ground turn one load into several trips up and down a staircase that may be original and narrow. Tell us how many floors are in use and whether anything is stored below ground, and we will bring the right number of people.",
+        body: "A cellar and two floors above ground mean everything comes out over repeated trips up and down a staircase that may be original and narrow. Tell us how many floors are in use and whether anything is stored below ground, and we will bring the right number of people.",
       },
       {
         icon: "shield-check",

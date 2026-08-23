@@ -71,8 +71,10 @@ export const aboutBusiness = {
     `next to ${business.primaryLocation} in ${business.primaryRegion}. It serves domestic and commercial ` +
     `customers across ${countyList}.`,
   paragraphs: [
-    `The work covers eight clearance services: ${serviceList}. Every job is priced by the load, from ` +
-      `${fromPriceText} for a ${fromPrice.name}, with loading and disposal included and no hidden charges.`,
+    `The work covers eight clearance services: ${serviceList}. Wait and load is sold at a published ` +
+      `price by the load, from ${fromPriceText} for a ${fromPrice.name}. Every other service is quoted ` +
+      `individually after a free survey or from photos, with loading and licensed disposal included ` +
+      `and no hidden charges.`,
     `Operating from ${business.baseArea}, the team covers ${business.primaryLocation} and the towns around it, ` +
       `including ${townList}, and the villages in between, approximately 30 miles in each direction.`,
     `Customers range from homeowners clearing a garage, loft or garden to landlords and letting agents turning ` +
@@ -204,7 +206,7 @@ export const aboutAreas = {
 
 export const aboutServices = {
   heading: "What we clear",
-  intro: "Eight services, all priced by the load and carried out by the same licensed, insured team.",
+  intro: "Eight services, all quoted in writing before we start and carried out by the same licensed, insured team.",
 };
 
 /* ------------------------------------------------------------------ */

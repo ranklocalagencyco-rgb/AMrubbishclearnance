@@ -75,8 +75,6 @@ export interface HouseClearancePageData {
     capsule: string;
     /** One-sentence estate-expense note with a solicitor caveat (shared.ts). */
     note: string;
-    /** Sizing line under the survey band (PricingQuote). Client-confirmed facts only. */
-    typical?: string;
   };
   included: {
     /** The primary AI citation target on the page. */

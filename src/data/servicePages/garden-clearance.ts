@@ -3,7 +3,7 @@ import { img } from "./images";
 import { pairs } from "../gallery";
 import { areaLinks, standardProofPoints, notAcceptedStandard, reg } from "./shared";
 import { business } from "../business";
-import { fromPriceText, fromWeightText, fullWeightText, hardcoreRate, soilRate } from "../pricing";
+import { fromPriceText, hardcoreRate, soilRate } from "../pricing";
 
 export const gardenClearance: ServicePageData = {
   slug: "garden-clearance",
@@ -23,7 +23,7 @@ export const gardenClearance: ServicePageData = {
     capsule:
       "Garden clearance is for the waste a weekly bin cannot take: heaps of cuttings after a tidy-up, a collapsed fence, a shed being emptied, or soil and rubble left by landscaping. We collect it from where it lies, load it and take it to a licensed facility.",
     paragraphs: [
-      "The most common jobs are end-of-season clear-outs and the aftermath of a landscaping project: branches, hedge trimmings, turf, broken pots, rotten decking and fence panels. Garden waste is bulky but light, so it usually fits the load sizes well and a quarter or half load covers most gardens.",
+      "The most common jobs are end-of-season clear-outs and the aftermath of a landscaping project: branches, hedge trimmings, turf, broken pots, rotten decking and fence panels. Garden waste is bulky but light, so it is priced on the space it takes up rather than on what it weighs. A photograph of the pile is usually enough for us to quote it.",
       "Soil, hardcore and rubble are different. They are heavy, so they are priced per load or ton rather than by volume, and we need to know roughly how many rubble sacks there are before we quote. A photo of the pile next to something for scale is usually enough.",
       "Sheds, garden furniture and old barbecues can go too. Tell us whether the shed is already down or still standing when you ask for a price, so we can plan the right amount of labour.",
     ],
@@ -33,9 +33,7 @@ export const gardenClearance: ServicePageData = {
     heading: "How much does garden clearance cost?",
     capsule: `Mixed garden waste is quoted for your garden, from a photo of the pile or a free look round — cuttings compress, sheds do not, and a photograph tells us more than a room count. Clean soil and clean hardcore are the exception: they are heavy and uniform, so they carry a published rate of ${hardcoreRate} for hardcore and ${soilRate} for soil.`,
     variant: "garden",
-    typical:
-      "Send a photo of the pile with something in shot for scale — a wheelie bin, a door, a person. That is usually all we need to price it the same day.",
-    note: "Cutting, digging and dismantling are quoted separately from removal, so you can see what you are paying for. Ask when you send the photos.",
+    note: "Send a photo of the pile with something in shot for scale — a wheelie bin, a door, a person. Cutting, digging and dismantling are quoted separately from removal, so you can see what you are paying for; ask when you send the photos.",
   },
   included: {
     heading: "What is included in a garden clearance?",
@@ -103,7 +101,7 @@ export const gardenClearance: ServicePageData = {
       },
       {
         question: "How is garden waste priced, by weight or by volume?",
-        answer: `By load size, with a weight allowance built into each one: a quarter load covers up to ${fromWeightText} and a full load up to ${fullWeightText}. Light, bulky waste such as hedge trimmings is priced on the space it takes, while heavy soil and rubble use the per-ton rates.`,
+        answer: "By the space it takes rather than by what it weighs, which is why a photograph of the pile is enough to quote from. Light, bulky waste such as hedge trimmings is priced on volume; heavy soil and rubble are the exception and use the published per-ton rates.",
       },
       {
         question: "Can you clear an overgrown garden?",

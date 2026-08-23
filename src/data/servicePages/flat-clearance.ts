@@ -2,7 +2,7 @@ import type { ServicePageData } from "./types";
 import { img } from "./images";
 import { areaLinks, standardProofPoints, notAcceptedStandard, reg } from "./shared";
 import { business } from "../business";
-import { fromPriceText, fromWeightText, mattressPrice, sofaPrice, extraLabourPrice } from "../pricing";
+import { fromPriceText, mattressPrice, sofaPrice, extraLabourPrice } from "../pricing";
 
 export const flatClearance: ServicePageData = {
   slug: "flat-clearance",
@@ -20,9 +20,9 @@ export const flatClearance: ServicePageData = {
   need: {
     heading: "When do you need a flat clearance?",
     capsule:
-      "Flat clearance is booked when an apartment changes hands: a tenant moving out, a landlord re-letting, an executor settling an estate or an owner selling. It is usually a smaller load than a house, but stairs, lifts, parking and building rules make the logistics the important part.",
+      "Flat clearance is booked when an apartment changes hands: a tenant moving out, a landlord re-letting, an executor settling an estate or an owner selling. Stairs, lifts, parking and building rules make the logistics the important part, so every flat is quoted on what is inside it and how it comes out.",
     paragraphs: [
-      "Most flats clear in a quarter to a half load: a bed and mattress, a sofa, a wardrobe, a few bags and the contents of the kitchen cupboards. Studio and one-bedroom flats between tenants are the most common job, and many are done in under an hour once we are parked.",
+      "A flat clearance is usually a bed and mattress, a sofa, a wardrobe, a few bags and the contents of the kitchen cupboards. Studio and one-bedroom flats between tenants are the most common job, and many are done in under an hour once we are parked.",
       "The planning is about access. We ask which floor the flat is on, whether there is a lift and how big it is, where the vehicle can stop and for how long, and whether the building manager or concierge needs notice. With those answers the day runs smoothly and the communal areas are left as we found them.",
       "If the flat belonged to someone who has died, or it is being cleared by an executor or agent who lives elsewhere, we work from keys and send photos when it is empty.",
     ],
@@ -33,9 +33,7 @@ export const flatClearance: ServicePageData = {
     capsule:
       "Every flat is quoted individually, from photos on WhatsApp or a free look round. The figure covers carrying — however many floors — loading, transport and licensed disposal, and it is fixed in writing before we start.",
     variant: "standard",
-    typical:
-      "Most flats come out in a quarter to a half load: a bed, a sofa, a wardrobe, a few bags and the kitchen cupboards. Tell us the floor, the lift and the parking and we can usually price it from photos alone.",
-    note: "Carrying from upper floors is part of the price we quote, not an extra added on the day. If access is genuinely difficult we say so in the quote, before you book.",
+    note: "Tell us the floor, the lift and the parking, and photographs are usually enough to price it. Carrying from upper floors is part of the price we quote, not an extra added on the day, and if access is genuinely difficult we say so in the quote, before you book.",
   },
   included: {
     heading: "What is included in a flat clearance?",
@@ -95,7 +93,7 @@ export const flatClearance: ServicePageData = {
       {
         question: "How much does flat clearance cost?",
         answer:
-          "We quote each flat individually rather than working from a fixed price, because the contents, the floor and the access all change the job. Send photos on WhatsApp or ask for a free look round and you get one figure in writing, covering carrying, loading, transport and licensed disposal. Most flats come out in a quarter to a half load.",
+          "We quote each flat individually rather than working from a fixed price, because the contents, the floor and the access all change the job. Send photos on WhatsApp or ask for a free look round and you get one figure in writing, covering carrying, loading, transport and licensed disposal. Nothing is added on the day.",
       },
       {
         question: "Do you charge extra for stairs?",
@@ -116,7 +114,7 @@ export const flatClearance: ServicePageData = {
       },
       {
         question: "Can you clear a small amount from a flat?",
-        answer: `Yes. A studio or one-bedroom flat — a bed, a sofa and a few bags — is usually a quarter load, up to ${fromWeightText}, and a quarter load is our minimum. Send a photo of what is going and we will price it.`,
+        answer: "Yes. A quarter load is our minimum, so a bed, a sofa and a few bags is a job we will take. Send a photo of what is going and we will price it.",
       },
       {
         question: "Will you leave the communal areas clean?",

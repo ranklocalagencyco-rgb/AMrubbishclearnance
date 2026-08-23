@@ -36,7 +36,7 @@ export const gerrardsCross: AreaPageData = {
     image: img.garageStorage, // <!-- REAL IMAGE PREFERRED -->
   },
   context: {
-    heading: "Why do clearances here run to several loads?",
+    heading: "Why are clearances here bigger than they look?",
     capsule:
       "69.8% of households in the Gerrards Cross ward have two or more rooms more than they need, and 80.1% of the parish's 3,115 dwellings sit in council tax bands G and H against 44.1% across the old South Bucks district. Big houses, held a long time, fill up.",
     paragraphs: [
@@ -48,8 +48,8 @@ export const gerrardsCross: AreaPageData = {
   },
   pricing: {
     heading: "How much does rubbish removal cost in Gerrards Cross?",
-    capsule: `${costSentence} A garage and a loft together are usually a half load; a whole house with outbuildings is normally several.`,
-    note: "Worth knowing before you compare: a four or five-bedroom house that has been lived in for decades is rarely one load, and quoting it as one is how a job ends up half finished. Send photographs of every room plus the loft hatch, the garage and anything at the bottom of the garden, and the number of loads is agreed before we arrive.",
+    capsule: `${costSentence} A garage and a loft together are a very different job from a whole house with outbuildings, so each one is quoted on what is actually there.`,
+    note: "Worth knowing before you compare: a four or five-bedroom house that has been lived in for decades is not a job anyone can price off a list, and guessing at it is how a clearance ends up half finished. Send photographs of every room plus the loft hatch, the garage and anything at the bottom of the garden, and the whole job is priced and agreed before we arrive.",
   },
   services: {
     heading: "Clearance services in Gerrards Cross",

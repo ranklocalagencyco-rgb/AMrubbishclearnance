@@ -106,7 +106,7 @@ Heavy clean materials are priced per load or ton instead:
 
 ${specialistRates.map((r) => `- ${r.item}: ${r.price}${r.note ? `. ${r.note}` : ""}`).join("\n")}
 
-A whole-house or whole-property clearance is not sold at a list price. It is quoted from photographs or a free walkthrough and normally runs to several loads: a one-bedroom property is usually a single load, a three-bedroom house more than one. For reference, a single load runs from ${fromPriceText} to ${fullPriceText} depending on size.
+A whole-house or whole-property clearance is not sold at a list price. It is quoted from photographs or a free walkthrough, and the figure covers labour, loading, transport and licensed disposal, fixed in writing before the work starts. The load prices above apply to wait and load, where a single load runs from ${fromPriceText} to ${fullPriceText} depending on size.
 
 ## Services
 

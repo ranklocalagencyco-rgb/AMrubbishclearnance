@@ -9,8 +9,9 @@
  * fixed in writing, with a link to the full list for anyone who wants the numbers.
  *
  * Same layout skeleton and CTAs as PricingTable.astro, so a page reads identically whichever
- * one it gets. `pricing.mode` decides. Optional `pricing.typical` adds the one useful size
- * indication we can give — it is a claim about price, so it must be client-confirmed.
+ * one it gets. `pricing.mode` decides. There is deliberately no "a three-bed is two loads"
+ * line: the client asked for the size claims to come out, so the panel says only that the
+ * job is priced after a survey.
  */
 import Section from "../Section.astro";
 import Button from "../Button.astro";
@@ -93,9 +94,6 @@ const points = [
         <p class="mt-5 font-display font-semibold text-[1.25rem] md:text-[1.4rem] leading-snug text-ink max-w-[34ch]">
           This one is quoted for your job, not read off a list.
         </p>
-        {pricing.typical && (
-          <p class="mt-4 text-[1.0625rem] leading-relaxed text-slate max-w-[54ch]">{pricing.typical}</p>
-        )}
 
         <ul class="mt-8 grid gap-6 sm:grid-cols-3 sm:gap-7">
           {

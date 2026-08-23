@@ -33,8 +33,6 @@ export const officeClearance: ServicePageData = {
     capsule:
       "Office clearance is quoted after a free survey, or from photos and a simple inventory if that is quicker. You get one fixed figure covering labour, loading, transport and licensed disposal, with waste transfer notes issued for the whole job.",
     variant: "standard",
-    typical:
-      "A small serviced office is often a single visit; a whole floor of desks, chairs, pedestals and IT is normally several. We confirm which before you commit to anything.",
     note: "A floor plan, a photo of each area or a walk-round video is enough for a fixed quote. Out-of-hours and weekend work is quoted the same way.",
   },
   included: {
@@ -116,7 +114,7 @@ export const officeClearance: ServicePageData = {
       },
       {
         question: "How long does an office clearance take?",
-        answer: "It depends on the volume, the number of floors and whether there is lift or loading-bay access, which is why we ask for photos before quoting. A small office is usually cleared in a single visit, while larger floors are planned over more than one load.",
+        answer: "It depends on the volume, the number of floors and whether there is lift or loading-bay access, which is why we survey or ask for photos before quoting. The schedule is set out with the price, so you know how many visits it takes before anything is booked.",
       },
       {
         question: "Can you work to a dilapidations or lease-end deadline?",

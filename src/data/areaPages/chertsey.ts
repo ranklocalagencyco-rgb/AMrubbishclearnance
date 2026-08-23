@@ -189,7 +189,7 @@ export const chertsey: AreaPageData = {
       },
       {
         question: "How much does rubbish removal cost in Chertsey?",
-        answer: "Each job is quoted from photographs or a free look round, with labour, transport and licensed disposal in the price. A one-bedroom flat is often a quarter or half load; a detached house with a loft and a garage is usually several. Wait and load is sold at a published price because it is priced by the load.",
+        answer: "Each job is quoted from photographs or a free look round, with labour, transport and licensed disposal in the price. A one-bedroom flat and a detached house with a loft and a garage are priced the same way, on what actually comes out rather than off a room count. Wait and load is sold at a published price because it is priced by the load.",
       },
       {
         question: "When is the Lyne Lane recycling centre open?",

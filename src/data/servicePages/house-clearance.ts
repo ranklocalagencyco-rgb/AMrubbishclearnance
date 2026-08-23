@@ -25,7 +25,7 @@ export const houseClearance: ServicePageData = {
     paragraphs: [
       "A full house clearance covers every room, including the loft, garage and shed: furniture, white goods, carpets, and boxes and bags of general contents. A part clearance might be a single room, a garage or the bulky items a removal firm will not take. Either way, you tell us what stays and we clear the rest.",
       "If the property belonged to someone who has died, you do not have to make every decision before we arrive. Many families ask us to work room by room, setting aside photographs, documents and anything of value so it can be returned to the executor. We are used to working with key access when relatives live elsewhere.",
-      "As a guide, a one-bedroom property is usually a single load and a three-bedroom house often needs more than one, depending on how much is inside and how easy the access is. We plan the day around that with you beforehand.",
+      "How much is inside and how easy the access is are what set the price, which is why a house clearance is quoted after a free walk-round or from your photographs rather than read off a list. We plan the day around what is actually there and agree it with you beforehand.",
     ],
     image: img.houseWorkerAi,
   },
@@ -34,8 +34,6 @@ export const houseClearance: ServicePageData = {
     capsule:
       "A house clearance is quoted for the house, not read off a list. Send photos of each room, the loft, the garage and the shed, or ask for a free walk-round, and you get one fixed figure covering labour, loading, transport and licensed disposal.",
     variant: "standard",
-    typical:
-      "A one-bedroom property is usually a single load; a three-bedroom house normally needs more than one. That is why we look before we price — it costs you nothing and it is the only way to give you a figure that holds.",
     note: "Photos are enough for most houses. If it is easier, we will come and walk round — free, and with no obligation to book.",
   },
   included: {
@@ -98,11 +96,11 @@ export const houseClearance: ServicePageData = {
       {
         question: "How much does house clearance cost in Windsor?",
         answer:
-          "There is no fixed price for a house clearance, because no two houses hold the same amount. We quote each one individually from photos or a free walk-round, and the figure covers labour, loading, transport and licensed disposal. A one-bedroom property is usually a single load; a three-bedroom house normally needs more than one. Only our wait and load service is sold at a published price, because it is sold by the load.",
+          "There is no fixed price for a house clearance, because no two houses hold the same amount. We quote each one individually from photos or a free walk-round, and the figure covers labour, loading, transport and licensed disposal, fixed in writing before we start. Only our wait and load service is sold at a published price, because it is sold by the load.",
       },
       {
         question: "How long does it take to clear a house?",
-        answer: "It depends on how much is coming out. A single room or a garage is often a couple of hours; a full house that needs several loads is usually planned as a day. Volume, stairs and parking all change the pace, so we confirm the timing in writing when we quote.",
+        answer: "It depends on how much is coming out. A single room or a garage is often a couple of hours; a full house is usually planned as a day. Volume, stairs and parking all change the pace, so we confirm the timing in writing when we quote.",
         confirm: true,
       },
       {

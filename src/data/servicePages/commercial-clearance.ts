@@ -33,8 +33,6 @@ export const commercialClearance: ServicePageData = {
     heading: "How much does commercial clearance cost?",
     capsule: `Commercial work is quoted after a free survey, or from photos and a walk-round video if that is faster. One fixed figure covers labour, loading, transport and licensed disposal, with waste transfer notes for your records. Clean hardcore and soil from a refit are the exception: they carry a published rate of ${hardcoreRate} for hardcore and ${soilRate} for soil.`,
     variant: "commercial",
-    typical:
-      "A single shop unit is often one visit; a warehouse or a full refit strip-out is normally several, scheduled around your trading hours.",
     note: "Photos or a walk-round video are enough for a fixed quote and a schedule. Out-of-hours and phased clearances are quoted the same way.",
   },
   included: {
@@ -101,7 +99,7 @@ export const commercialClearance: ServicePageData = {
       },
       {
         question: "Do you clear shops and warehouses?",
-        answer: "Yes, retail units, warehouses, storage units and light-industrial premises are all covered. Shelving, racking, counters, pallets and stock are dismantled where needed and removed in one planned visit or several loads.",
+        answer: "Yes, retail units, warehouses, storage units and light-industrial premises are all covered. Shelving, racking, counters, pallets and stock are dismantled where needed and removed to the schedule we set out when we quote.",
       },
       {
         question: "Do we get a waste transfer note?",

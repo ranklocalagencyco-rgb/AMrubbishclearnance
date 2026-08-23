@@ -146,7 +146,7 @@ export const marlow: AreaPageData = {
       "More than a third of Marlow homes are detached and nearly six in ten households have two or more spare rooms (Census 2021). The work is rarely one room — it is the whole house plus whatever is behind it.",
     paragraphs: [
       "The core of the town is old and protected: conservation-managed streets of 15th to 19th century buildings around the High Street, West Street, St Peter Street and Chapel Street, with Higginson Park on the river. Clearances there are constrained by the street rather than the property — a staircase, a narrow frontage and a parking window.",
-      "Outwards, the stock opens up. Detached and semi-detached houses at Marlow Bottom, Little Marlow and Flackwell Heath sit on large plots with garages, sheds and greenhouses, and 43.2% of households in that ward own outright. A three-bedroom house with a full garage is typically two loads; a larger house with a loft, a garage and outbuildings is usually more.",
+      "Outwards, the stock opens up. Detached and semi-detached houses at Marlow Bottom, Little Marlow and Flackwell Heath sit on large plots with garages, sheds and greenhouses, and 43.2% of households in that ward own outright. A house like that is quoted after a look at the garage, the loft and whatever is at the end of the garden, not from the number of bedrooms on the listing.",
       "Eastern Marlow has a flooding history the council documents directly. Twenty-three properties flooded in 2014 and the Environment Agency identified 287 at risk of river flooding, while the Newt Ditch scheme names Dedmere Road, The Croft, Quarrydale Drive and Fieldhouse Lane as prone to flooding, with roughly 100 residential and 60 non-residential properties at risk. Water-damaged contents and stripped-out ground floors are ordinary clearance work here.",
     ],
     scenarios: [
@@ -187,7 +187,7 @@ export const marlow: AreaPageData = {
       },
       {
         question: "How much does rubbish removal cost in Marlow?",
-        answer: "It is quoted from photos or a free look round, with labour, transport and licensed disposal included and the figure fixed before we start. A garage clear-out is often a half load; a whole house with a loft and outbuildings is usually several. Wait and load is the one service sold at a published price.",
+        answer: "It is quoted from photos or a free look round, with labour, transport and licensed disposal included and the figure fixed before we start. A garage clear-out and a whole house with a loft and outbuildings are priced the same way, on what actually comes out rather than off a room count. Wait and load is the one service sold at a published price.",
       },
       {
         question: "Can your vehicle cross Marlow Bridge?",

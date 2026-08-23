@@ -47,8 +47,8 @@ export const sunningdale: AreaPageData = {
   },
   pricing: {
     heading: "How much does rubbish removal cost in Sunningdale?",
-    capsule: `${costSentence} A flat is often a quarter load; a house with a loft, a garage and a shed is usually several.`,
-    note: "Worth knowing before you compare: the self-service route from Sunningdale is genuinely poor. The recycling centres across the county boundary are closed to Royal Borough households whatever the distance, and the borough's own site needs a permit for every van visit. A load price with the labour and the disposal in it is usually the only route that actually works from here.",
+    capsule: `${costSentence} A flat and a house with a loft, a garage and a shed are quoted the same way, on what is actually there.`,
+    note: "Worth knowing before you compare: the self-service route from Sunningdale is genuinely poor. The recycling centres across the county boundary are closed to Royal Borough households whatever the distance, and the borough's own site needs a permit for every van visit. A quoted price with the labour and the disposal in it is usually the only route that actually works from here.",
   },
   services: {
     heading: "Clearance services in Sunningdale",
@@ -184,7 +184,7 @@ export const sunningdale: AreaPageData = {
     items: [
       {
         question: "How much does rubbish removal cost in Sunningdale?",
-        answer: "It is quoted from photographs or a free look round, with labour, transport and licensed disposal included and the figure fixed before we start. A flat is often a quarter or half load; a house with a loft and a garage is usually several. Wait and load is the one service sold at a published price.",
+        answer: "It is quoted from photographs or a free look round, with labour, transport and licensed disposal included and the figure fixed before we start. A flat and a house with a loft and a garage are priced the same way, on what actually comes out rather than off a room count. Wait and load is the one service sold at a published price.",
       },
       {
         question: "Can I take my own waste to a recycling centre in Surrey?",

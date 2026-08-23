@@ -108,8 +108,12 @@ Keep H2s short enough to hold in two lines at `max-w-[16ch]`; push the qualifier
   sets `pricing.mode: "table"` may render `PricingTable`; every other service, area and local page
   uses `PricingQuote`, which says the job is quoted after a free survey or from photos and links to
   `/prices`. Clean soil and clean hardcore are the one published exception, priced per load or ton.
-  Never state or imply a fixed price for a service that is surveyed. `pricesPage.ts` throws at build
-  time if a service in `services.ts` is missing from the price matrix.
+  Never state or imply a fixed price for a service that is surveyed, and never tell a customer how
+  many loads their job will be (client instruction, 23 Aug) — no "a three-bed is usually two
+  loads", in a capsule, an FAQ answer or a body paragraph. Basis wording is fine: "priced by the
+  load" and "we confirm the number of loads when we quote" describe how the figure is worked out
+  rather than predicting a job we have not seen. `pricesPage.ts` throws at build time if a service
+  in `services.ts` is missing from the price matrix.
 - Do not invent awards, accreditations, guarantees, job volumes, environmental claims, branches,
   case studies or testimonials. Unverified client facts stay marked `CONFIRM WITH CLIENT`.
 - Schema: no `ProfessionalService`; `FAQPage` only when the FAQ is visually rendered.

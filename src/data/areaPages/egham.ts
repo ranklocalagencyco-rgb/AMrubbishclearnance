@@ -50,7 +50,7 @@ export const egham: AreaPageData = {
   },
   pricing: {
     heading: "How much does rubbish removal cost in Egham?",
-    capsule: `${costSentence} A flat between tenants is usually a quarter or half load; a five-bed shared house at the end of the academic year is often more.`,
+    capsule: `${costSentence} A flat between tenants and a five-bed shared house at the end of the academic year are very different jobs, so each one is quoted on what is actually there.`,
     note: "Worth knowing before you compare: a clearance vehicle does not fit into a barriered car park in Egham. Waspe Farm on Station Road is capped at 2.10 metres, Hummer Road at 2.25 and Pooley Green at 2.20, and the one town car park without a height barrier holds you to two hours. Town-centre jobs are priced and planned as a booked kerbside stop, not as a car-park visit.",
   },
   services: {
@@ -187,7 +187,7 @@ export const egham: AreaPageData = {
     items: [
       {
         question: "How much does rubbish removal cost in Egham?",
-        answer: "It is quoted on what the outgoing tenant left, from the check-out photos or a free look round, with labour, transport and licensed disposal included. A one-bedroom flat between tenants is often a quarter or half load; a shared house at the end of a tenancy is usually more. Wait and load is the one service sold at a published price.",
+        answer: "It is quoted on what the outgoing tenant left, from the check-out photos or a free look round, with labour, transport and licensed disposal included. A one-bedroom flat between tenants and a shared house at the end of a tenancy are priced the same way, on what the outgoing tenant actually left. Wait and load is the one service sold at a published price.",
       },
       {
         question: "Can you work to a fixed check-out date?",

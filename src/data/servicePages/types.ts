@@ -122,11 +122,6 @@ export interface ServicePageData {
     variant: "standard" | "garden" | "commercial";
     /** Optional line under the table, e.g. "A full house is priced by load — send photos." */
     note?: string;
-    /**
-     * Quote mode only: what a typical job of this kind comes to, e.g. "a three-bedroom house is
-     * usually two to three loads". Client-confirmed facts only — this is a claim about price.
-     */
-    typical?: string;
   };
   included: {
     heading: string;

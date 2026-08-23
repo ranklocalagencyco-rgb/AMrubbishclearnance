@@ -51,8 +51,6 @@ export const ascotHouseClearance: HouseClearancePageData = {
     heading: "How much does house clearance cost in Ascot?",
     capsule:
       "House clearance in Ascot is quoted for the property, not read off a list. Send photographs of the rooms, the loft and the outbuildings, or ask us to come and look, and you get one fixed figure covering labour, loading, transport and licensed disposal.",
-    typical:
-      "A large detached house with a full loft and garage normally takes more than one load, which is exactly why we look before we price. The survey is free and there is no obligation to book.",
     note: estateExpenseNote,
   },
   included: {
@@ -198,7 +196,7 @@ export const ascotHouseClearance: HouseClearancePageData = {
       {
         question: "How much does it cost to clear a large detached house in Ascot?",
         answer:
-          "There is no fixed price for an Ascot house clearance, because no two houses hold the same amount. We quote each one after a free walkthrough or from your photographs, and the figure covers labour, loading, transport and licensed disposal. A large detached house with a full loft and garage usually takes more than one load, so we price the whole property before anyone starts rather than quoting a room and adding to it later.",
+          "There is no fixed price for an Ascot house clearance, because no two houses hold the same amount. We quote each one after a free walkthrough or from your photographs, and the figure covers labour, loading, transport and licensed disposal. A large detached house with a full loft and garage is surveyed in full before it is priced, so you get one figure for the whole property rather than a quote for a room that grows later.",
       },
       {
         question: "Do you clear garages, sheds and summer houses as well as the house?",

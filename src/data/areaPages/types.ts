@@ -76,8 +76,6 @@ export interface AreaPageData {
     heading: string;
     capsule: string;
     note?: string;
-    /** Optional sizing line under the survey band (PricingQuote). Client-confirmed facts only. */
-    typical?: string;
   };
   services: {
     /** "Clearance services in [Area]" */

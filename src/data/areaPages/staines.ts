@@ -137,7 +137,7 @@ export const staines: AreaPageData = {
     capsule:
       "Almost half the homes in the Staines ward are flats, while Staines South is 53.4% semi-detached and Riverside and Laleham 62% detached or semi (Census 2021). The property decides the job far more than the postcode does.",
     paragraphs: [
-      "Flats in the centre split between older converted buildings — the 1880s Town Hall, former offices on Church Street and Market Square — where access is stairs and a narrow front door, and modern blocks where everything moves through a service lift. A one-bedroom flat is usually a quarter load; a fully furnished two-bedroom flat with a store cupboard is often half.",
+      "Flats in the centre split between older converted buildings — the 1880s Town Hall, former offices on Church Street and Market Square — where access is stairs and a narrow front door, and modern blocks where everything moves through a service lift. An empty one-bedroom flat and a fully furnished two-bedroom flat with a store cupboard are very different jobs, so photographs settle the price before anything is booked.",
       "The suburban belt is mid-century family housing: garages that have not been emptied in thirty years, lofts stacked to the hatch, sheds and old fencing at the end of the garden. Many of these clearances happen before an extension or a sale rather than at a move.",
       "Along the river and in Laleham, homes have been in the same hands for decades — over four in ten households there own outright. The council also records this stretch as the part of the borough worst affected by Thames flooding, so damaged contents and post-refurbishment waste turn up here in a way they do not elsewhere in the town.",
     ],
@@ -178,7 +178,7 @@ export const staines: AreaPageData = {
       },
       {
         question: "How much does rubbish removal cost in Staines?",
-        answer: "It is quoted from photos or a free look round, with labour, transport and licensed disposal included and nothing added on the day. A one-bedroom flat is typically a quarter load; a three-bedroom house with a garage is usually two or more. Wait and load is the one service sold at a published price.",
+        answer: "It is quoted from photos or a free look round, with labour, transport and licensed disposal included and nothing added on the day. A one-bedroom flat and a three-bedroom house with a garage are priced the same way, on what actually comes out rather than off a room count. Wait and load is the one service sold at a published price.",
       },
       {
         question: "Can you clear a shop or a flat on the High Street?",

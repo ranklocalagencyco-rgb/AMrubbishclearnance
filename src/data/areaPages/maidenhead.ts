@@ -143,7 +143,7 @@ export const maidenhead: AreaPageData = {
     scenarios: [
       {
         title: "A one-bed flat between tenancies",
-        body: "A letting agent has three days between tenants in a block near the station. Photos are sent from the check-out inspection, the price is agreed for a quarter load, and the flat is cleared through the lift and the loading bay in a single morning, with the keys returned to the office.",
+        body: "A letting agent has three days between tenants in a block near the station. Photos are sent from the check-out inspection, the price is agreed in writing, and the flat is cleared through the lift and the loading bay in a single morning, with the keys returned to the office.",
       },
       {
         title: "A Boyn Hill villa before sale",

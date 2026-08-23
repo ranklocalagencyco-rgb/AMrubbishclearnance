@@ -34,8 +34,6 @@ export const propertyClearance: ServicePageData = {
     capsule:
       "A whole property is quoted individually, from photos or a free walk-round, and the figure covers labour, loading, transport and licensed disposal. Executors, agents and landlords get it in writing before anything is moved, so it can go to the estate or the file as a single agreed cost.",
     variant: "standard",
-    typical:
-      "A whole property normally needs several loads once the loft, the garage and the outbuildings are counted. We look first and price the lot, rather than quoting a room and adding to it later.",
     note: "Photos of each room and each outbuilding are enough for a fixed quote. If nobody local holds a key, we can survey and clear from key access and send photographs when it is empty.",
   },
   included: {
@@ -123,7 +121,7 @@ export const propertyClearance: ServicePageData = {
       {
         question: "How much does it cost to clear a whole property?",
         answer:
-          "There is no fixed price for a property clearance — it depends entirely on what is inside. We quote the complete job in writing from photos or a free visit, covering labour, loading, transport and licensed disposal, and the figure does not change on the day. A whole property usually needs several loads once the loft, garage and outbuildings are counted.",
+          "There is no fixed price for a property clearance — it depends entirely on what is inside. We quote the complete job in writing from photos or a free visit, covering labour, loading, transport and licensed disposal, and the figure does not change on the day. The survey covers the loft, the garage and the outbuildings as well as the rooms, so the price is for the whole site rather than for the parts that are easy to see.",
       },
       {
         question: "Do you clear garages, lofts and outbuildings?",
@@ -131,7 +129,8 @@ export const propertyClearance: ServicePageData = {
       },
       {
         question: "How long does a property clearance take?",
-        answer: "A typical three-bedroom house with a garage takes one to two days depending on volume and access, and larger or fuller properties are planned over more loads. We confirm the expected timescale with the written quote rather than guessing on the day.",
+        answer: "It depends on the volume and the access, which is what the survey establishes. Larger or fuller properties are planned over more time, and we confirm the expected timescale with the written quote rather than guessing on the day.",
+        confirm: true,
       },
       {
         question: "Can you collect the keys from an agent or solicitor?",

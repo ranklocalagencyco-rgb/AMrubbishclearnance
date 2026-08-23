@@ -34,8 +34,6 @@ export const endOfTenancyClearance: ServicePageData = {
     capsule:
       "Each property is quoted on what is actually left behind, from the check-out photos or a free look round. One fixed figure covers labour, loading, transport and licensed disposal, so it can go straight into the deposit deduction with a waste transfer note behind it.",
     variant: "standard",
-    typical:
-      "A left-behind flat is usually a quarter to a half load; a family house at the end of a tenancy is often more. Send the check-out photos and we will tell you before anyone commits to a figure.",
     note: "Agents managing several properties: send the photos from each check-out report and we will quote every one separately, in writing.",
   },
   included: {

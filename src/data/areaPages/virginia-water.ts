@@ -51,8 +51,8 @@ export const virginiaWater: AreaPageData = {
   },
   pricing: {
     heading: "How much does rubbish removal cost in Virginia Water?",
-    capsule: `${costSentence} A flat above the parade is often a quarter load; a house with a basement, a double garage and grounds is usually several visits.`,
-    note: "For the larger houses the useful question is not the price of one load but how many, and in what order. Send photographs room by room, including the basement, the garage and anything stored outside, and we will set out the loads and the sequence in writing before you commit to anything.",
+    capsule: `${costSentence} A flat above the parade and a house with a basement, a double garage and grounds are quoted the same way: on what is actually there, from photographs or a free look round.`,
+    note: "For the larger houses the useful question is not what one load costs but what the whole job comes to, and in what order it is done. Send photographs room by room, including the basement, the garage and anything stored outside, and we will set out the price and the sequence in writing before you commit to anything.",
   },
   services: {
     heading: "Clearance services in Virginia Water",
@@ -188,7 +188,7 @@ export const virginiaWater: AreaPageData = {
     items: [
       {
         question: "How much does rubbish removal cost in Virginia Water?",
-        answer: "It is quoted from photographs or a free look round, with labour, transport and licensed disposal included and nothing added on the day. A flat above the parade is often a quarter or half load; a large house with a basement is usually several loads across more than one visit. Wait and load is the one service sold at a published price.",
+        answer: "It is quoted from photographs or a free look round, with labour, transport and licensed disposal included and nothing added on the day. A flat above the parade and a large house with a basement are priced the same way, on what actually comes out rather than off a list. Wait and load is the one service sold at a published price.",
       },
       {
         question: "Can you work on the Wentworth Estate's private roads?",

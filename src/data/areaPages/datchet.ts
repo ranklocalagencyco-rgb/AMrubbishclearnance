@@ -151,7 +151,7 @@ export const datchet: AreaPageData = {
       "45.6% detached, 71.4% owner-occupied and 54.4% of households with two or more spare rooms (Census 2021) — on ground where roughly 80 to 85% of the village is designated Flood Zone 2 or 3.",
     paragraphs: [
       "Datchet barely changes. Between 2016/17 and 2018/19 the village recorded 63 housing completions for a net addition of three dwellings, with Green Belt and flood zones between them limiting where anything new can go. The Neighbourhood Plan puts 60% of the stock as detached or semi-detached and records the commonest household as a single person of retirement age (20% at the 2011 Census). A village that settled decades ago and stayed put is a village with full lofts, full garages and spare rooms used for storage.",
-      "That is why the clearances here are rarely one room. A three-bedroom house with a garage is usually more than one load; a larger house with a loft, a garage and outbuildings is usually several. Papers, photographs and anything the family wants kept are set aside first, and the rest is quoted by volume rather than counted as items.",
+      "That is why the clearances here are rarely one room. A house with a loft, a garage and outbuildings is looked at in full before it is priced, rather than quoted a room at a time. Papers, photographs and anything the family wants kept are set aside first, and the rest is quoted by volume rather than counted as items.",
       "The other half of the work is water. Roughly 80 to 85% of Datchet is designated Flood Zone 2 or 3 — a constraint the Neighbourhood Plan says significantly limits development. The Datchet to Hythe End Flood Improvement Measures, run by the Environment Agency with the Royal Borough, are still choosing between flood walls and embankments and a flood relief channel for the Datchet, Horton, Wraysbury and Old Windsor area, and beneath the village the Victorian Datchet Barrel Arch was silted to a third of its capacity before it was cleared out. Emptied ground floors, cleared garages and stripped-out repairs are ordinary work in this village.",
     ],
     scenarios: [
@@ -192,7 +192,7 @@ export const datchet: AreaPageData = {
       },
       {
         question: "How much does rubbish removal cost in Datchet?",
-        answer: "It is quoted from photographs or a free look round, with labour, transport and licensed disposal included, and the figure is fixed before we start. A single room or a flood-damaged ground floor is often a half load; a whole house with a loft, a garage and outbuildings is usually several. Wait and load is the one service sold at a published price.",
+        answer: "It is quoted from photographs or a free look round, with labour, transport and licensed disposal included, and the figure is fixed before we start. A single room, a flood-damaged ground floor and a whole house with a loft, a garage and outbuildings are priced the same way, on what actually comes out. Wait and load is the one service sold at a published price.",
       },
       {
         question: "Can I just take my own waste to a recycling centre?",

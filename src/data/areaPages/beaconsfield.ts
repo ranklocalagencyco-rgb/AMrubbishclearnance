@@ -177,7 +177,7 @@ export const beaconsfield: AreaPageData = {
       },
       {
         question: "How much does rubbish removal cost in Beaconsfield?",
-        answer: "It is quoted for the property rather than read off a list, with labour, transport and licensed disposal included and no extra for carrying down from a flat or through a yard. A detached-house clearance is normally several loads, which is why we ask for photos or a look round first. Wait and load is the one service sold at a published price.",
+        answer: "It is quoted for the property rather than read off a list, with labour, transport and licensed disposal included and no extra for carrying down from a flat or through a yard. A detached-house clearance is looked at before it is priced, which is why we ask for photos or a free look round first. Wait and load is the one service sold at a published price.",
       },
       {
         question: "Should I book Buckinghamshire Council's bulky collection or a clearance company?",
