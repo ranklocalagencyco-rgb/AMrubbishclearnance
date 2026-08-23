@@ -3,7 +3,7 @@ import { img } from "./images";
 import { pairs } from "../gallery";
 import { areaLinks, standardProofPoints, notAcceptedStandard, reg } from "./shared";
 import { business } from "../business";
-import { fromPriceText, fullPriceText, fromWeightText, fullWeightText, hardcoreRate, soilRate } from "../pricing";
+import { fromPriceText, fromWeightText, fullWeightText, hardcoreRate, soilRate } from "../pricing";
 
 export const gardenClearance: ServicePageData = {
   slug: "garden-clearance",
@@ -15,7 +15,7 @@ export const gardenClearance: ServicePageData = {
     eyebrow: "Garden clearance · Windsor and Berkshire",
     heading: "Garden Clearance Windsor",
     lead: "Green waste, old fencing, shed contents, soil and rubble cleared from gardens across Windsor, Berkshire and around 30 miles beyond by a licensed, insured local team. We bag, carry and load everything ourselves, so you are not left with a pile by the gate.",
-    priceAnchor: `Garden clearance from ${fromPriceText}`,
+    priceAnchor: "Free quotes, fixed before we start",
     image: img.gardenRenovation,
   },
   need: {
@@ -31,9 +31,11 @@ export const gardenClearance: ServicePageData = {
   },
   pricing: {
     heading: "How much does garden clearance cost?",
-    capsule: `Garden clearance is priced by the load, from ${fromPriceText} for a quarter load (up to ${fromWeightText}) to ${fullPriceText} for a full load (up to ${fullWeightText}). Clean soil and clean hardcore are heavier, so they are charged per load or ton: ${hardcoreRate} for hardcore and ${soilRate} for soil.`,
+    capsule: `Mixed garden waste is quoted for your garden, from a photo of the pile or a free look round — cuttings compress, sheds do not, and a photograph tells us more than a room count. Clean soil and clean hardcore are the exception: they are heavy and uniform, so they carry a published rate of ${hardcoreRate} for hardcore and ${soilRate} for soil.`,
     variant: "garden",
-    note: "Mixed garden waste is priced by load size. Soil and hardcore are priced per load or ton, so send a photo of the pile with something for scale.",
+    typical:
+      "Send a photo of the pile with something in shot for scale — a wheelie bin, a door, a person. That is usually all we need to price it the same day.",
+    note: "Cutting, digging and dismantling are quoted separately from removal, so you can see what you are paying for. Ask when you send the photos.",
   },
   included: {
     heading: "What is included in a garden clearance?",
@@ -43,7 +45,7 @@ export const gardenClearance: ServicePageData = {
       { item: "Timber and decking", details: "Rotten decking, pergola timbers, old sleepers and broken garden structures." },
       { item: "Fencing", details: "Fence panels, posts and trellis. Removal of panels that are already down or loosened." },
       { item: "Old garden furniture", details: "Tables, chairs, benches, parasols and barbecues." },
-      { item: "Soil and rubble", details: "Clean soil and clean hardcore, priced per load or ton (see the pricing table)." },
+      { item: "Soil and rubble", details: "Clean soil and clean hardcore, priced per load or ton at the published rate on our price list." },
       { item: "Shed contents", details: "Tools, pots, compost bags and stored items from sheds and outbuildings." },
       { item: "Tree cuttings", details: "Logs, branches and brash from tree work you have already had done." },
       { item: "Bagged waste", details: "Builders' bags, rubble sacks and garden refuse sacks left after a project." },
@@ -93,7 +95,7 @@ export const gardenClearance: ServicePageData = {
     items: [
       {
         question: "How much does garden clearance cost?",
-        answer: `Mixed garden waste costs from ${fromPriceText} for a quarter load up to ${fullPriceText} for a full load, with loading included. Clean soil and clean hardcore are priced per load or ton, at ${soilRate} and ${hardcoreRate} respectively.`,
+        answer: `Mixed garden waste is quoted for the garden in front of us rather than from a fixed price — send a photo of the pile with something for scale and we will price it, with cutting, loading and licensed disposal included. Clean soil and clean hardcore are the exception: they are charged at a published rate of ${hardcoreRate} for hardcore and ${soilRate} for soil.`,
       },
       {
         question: "Do you take soil and rubble?",

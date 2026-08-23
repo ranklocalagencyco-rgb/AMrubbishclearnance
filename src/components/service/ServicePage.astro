@@ -19,6 +19,7 @@ import ServiceHero from "./ServiceHero.astro";
 import FactsStrip from "./FactsStrip.astro";
 import NeedSection from "./NeedSection.astro";
 import PricingTable from "./PricingTable.astro";
+import PricingQuote from "./PricingQuote.astro";
 import ComparisonTable from "./ComparisonTable.astro";
 import IncludedTable from "./IncludedTable.astro";
 import ProcessSteps from "./ProcessSteps.astro";
@@ -42,6 +43,13 @@ const { data } = Astro.props;
 
 const service = getService(data.slug);
 if (!service) throw new Error(`ServicePage: no entry in services.ts for slug "${data.slug}"`);
+
+/**
+ * The published load prices only describe work sold by the load, so a page opts in to them
+ * with pricing.mode: "table". Everything else states that it is quoted after a survey and
+ * links to /prices — see src/data/pricesPage.ts.
+ */
+const Pricing = data.pricing.mode === "table" ? PricingTable : PricingQuote;
 
 const title = `${data.meta.title} | ${business.titleSuffix}`;
 const canonical = absoluteUrl(service.path);
@@ -73,7 +81,7 @@ const schema = servicePageSchema({
   <ServiceHero hero={data.hero} crumbs={crumbs} />
   <FactsStrip />
   <NeedSection need={data.need} />
-  <PricingTable pricing={data.pricing} />
+  <Pricing pricing={data.pricing} />
   {data.comparison && <ComparisonTable comparison={data.comparison} />}
   <IncludedTable included={data.included} />
   <ProcessSteps process={data.process} />

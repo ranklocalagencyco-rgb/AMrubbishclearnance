@@ -39,7 +39,7 @@ const link = (href: string, text: string, external = false) =>
 const mailto = `<a href="mailto:${business.email}" class="text-green-deep underline-offset-[0.2em] decoration-[1.5px] hover:underline hover:text-green-mid rounded-sm break-all">${business.email}</a>`;
 const tel = `<a href="${business.phoneTel}" class="text-green-deep underline-offset-[0.2em] decoration-[1.5px] hover:underline hover:text-green-mid rounded-sm tnum">${business.phone}</a>`;
 const privacyLink = link("/privacy", "Privacy Policy");
-const servicesLink = link("/services", "service pages");
+const pricesLink = link("/prices", "price list");
 const eaLink = link(business.eaRegisterUrl, "Environment Agency public register", true);
 
 export const termsPage: LegalPageData = {
@@ -97,7 +97,7 @@ export const termsPage: LegalPageData = {
       blocks: [
         {
           type: "p",
-          text: `We price by volume — how much of the van your waste fills — starting at ${fromPriceText} for a minimum load and rising to a full load. The current load prices and the surcharges for specific items are on our ${servicesLink}, and typically fall in the ${priceRangeText} range for a domestic clearance.`,
+          text: `Wait and load work is priced by volume — how much of the van your waste fills — from ${fromPriceText} for a minimum load up to a full load, with the range published as ${priceRangeText}. Every other service is quoted individually after a free survey or from photographs you send us. The current load prices, the surcharges for specific items and the basis on which each service is priced are all on our ${pricesLink}.`,
         },
         {
           type: "p",

@@ -125,8 +125,8 @@ export const pricingSection = {
   heading: "Priced by the Load, Published Up Front",
   intro:
     "Clearance is priced by how much of the van the job fills, not by the hour. Loading, transport and licensed disposal are included in every price.",
-  cta: { label: "See what is included", href: "/services" },
-  note: "Itemised extras — mattresses, fridges, sofas and heavy materials such as soil and hardcore — are published in full on each service page.",
+  cta: { label: "See the full price list", href: "/prices" },
+  note: "These are the load prices for wait and load work. Itemised extras, the per-ton rates and every other service are on our price list — house, office and property clearances are quoted after a free survey.",
 };
 
 /* ------------------------------------------------------------------ */

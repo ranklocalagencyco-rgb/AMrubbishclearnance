@@ -10,9 +10,13 @@
  *   5 Access & logistics → 6 Property context → 7 Why AM (charcoal) → 8 Service links →
  *   9 FAQ → 10 Nearby areas → 11 Final CTA (charcoal).
  *
- * Everything binds to the shared page kit (PageHero, TrustBand via FactsStrip, PricingTable,
+ * Everything binds to the shared page kit (PageHero, TrustBand via FactsStrip, PricingQuote,
  * ProcessSteps, ProofPanel via WhyChooseService, ServiceFAQ accordion, ClosingCta via
  * ServiceCTA) so an area page reads as the same site as the homepage by construction.
+ *
+ * Section 2b is PricingQuote, not PricingTable: an area page sells every service, and the
+ * published load prices only describe wait and load. It states that the job is quoted after a
+ * free survey or from photos and links to /prices — see src/data/pricesPage.ts.
  *
  * Schema (@graph): Service (#service, name per CSV keyword, serviceType "Rubbish Clearance and
  * Waste Removal", provider → #business, areaServed City|Place "[Area], [County]") + WebPage
@@ -25,7 +29,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import AreaHero from "./AreaHero.astro";
 import FactsStrip from "../service/FactsStrip.astro";
 import LocalContext from "./LocalContext.astro";
-import PricingTable from "../service/PricingTable.astro";
+import PricingQuote from "../service/PricingQuote.astro";
 import ServicePriority from "./ServicePriority.astro";
 import ProcessSteps from "../service/ProcessSteps.astro";
 import AccessLogistics from "./AccessLogistics.astro";
@@ -84,7 +88,7 @@ const why = { ...data.why, dutyOfCare: false };
   <AreaHero area={area} hero={data.hero} crumbs={crumbs} />
   <FactsStrip />
   <LocalContext context={data.context} />
-  <PricingTable pricing={pricing} ctaText={`Send us photos and we'll price your ${area.name} job exactly.`} />
+  <PricingQuote pricing={pricing} ctaText={`Send us photos and we'll price your ${area.name} job exactly.`} />
   <ServicePriority area={area} services={data.services} />
   <ProcessSteps process={process} note={data.process.accessNote} />
   <AccessLogistics access={data.access} />

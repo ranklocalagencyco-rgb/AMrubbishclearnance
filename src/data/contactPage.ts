@@ -44,9 +44,9 @@ export const contactPricing = {
     icon: "pound-sterling",
     title: `${load.name.charAt(0).toUpperCase()}${load.name.slice(1)} ${formatGBP(load.price)}`,
     body: `Up to ${load.maxWeightKg.toLocaleString("en-GB")} kg, ${load.labour} labour included.`,
-    link: i === loadPrices.length - 1 ? { label: "Full pricing", href: "/services" } : undefined,
+    link: i === loadPrices.length - 1 ? { label: "Full price list", href: "/prices" } : undefined,
   })),
-  note: "Loading and disposal included. Full price lists, surcharges and what is included are on each service page.",
+  note: "Load prices for wait and load work, loading and disposal included. Every other service is quoted after a free survey or from your photos — the full list is on our price list.",
 };
 
 /* ------------------------------------------------------------------ */

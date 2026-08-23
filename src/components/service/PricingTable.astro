@@ -1,21 +1,27 @@
 ---
 // PRICING: client-confirmed 2026-08-21. Every figure below is rendered from src/data/pricing.ts — never type a price here.
 /**
- * PricingTable — the one pricing component used on every service page.
+ * PricingTable — the published load prices, itemised extras and (optionally) the per-ton rates.
  *
  *  variant "standard"    load prices + itemised surcharges
  *  variant "garden"      + clean soil / hardcore per-load rates
  *  variant "commercial"  + clean soil / hardcore per-load rates
  *
+ * ONLY for work the published list actually prices: wait and load, and the /prices page.
+ * Every other service is quoted after a survey and uses PricingQuote.astro instead — see the
+ * header of src/data/pricesPage.ts for why. `pricing.mode` decides which one a page gets.
+ *
  * Question-form H2, a short capsule, the tables, an optional note and the photo-quote CTA.
- * Numbers use tabular figures. All values come from src/data/pricing.ts.
+ * Tables come from the shared LoadPriceTable / ExtrasTables so they cannot drift between pages.
  */
 import Section from "../Section.astro";
 import Button from "../Button.astro";
 import Icon from "../Icon.astro";
+import LoadPriceTable from "../LoadPriceTable.astro";
+import ExtrasTables from "../ExtrasTables.astro";
 import { business } from "../../data/business";
 import { primaryCta } from "../../data/navigation";
-import { loadPrices, additionalCharges, specialistRates, formatGBP } from "../../data/pricing";
+import { pricesPath } from "../../data/pricesPage";
 import type { ServicePageData } from "../../data/servicePages/types";
 
 export interface Props {
@@ -26,9 +32,6 @@ export interface Props {
 }
 const { pricing, id = "pricing-heading", ctaText } = Astro.props;
 const showSpecialist = pricing.variant === "garden" || pricing.variant === "commercial";
-
-const th = "px-3 md:px-4 py-3 text-left text-eyebrow text-slate font-bold";
-const td = "px-3 md:px-4 py-3.5 align-top";
 ---
 
 <Section bg="white" width="wide" id="pricing" aria-labelledby={id}>
@@ -58,96 +61,19 @@ const td = "px-3 md:px-4 py-3.5 align-top";
           WhatsApp photos for a fast quote
           <span class="sr-only">(opens in a new tab)</span>
         </a>
+        <a
+          href={pricesPath}
+          class="inline-flex min-h-[44px] items-center gap-2 font-semibold text-green-deep underline-offset-[0.2em] decoration-[1.5px] hover:underline hover:text-green-mid rounded-sm"
+        >
+          <Icon name="arrow-right" class="size-5" />
+          See the full price list
+        </a>
       </div>
     </div>
 
     <div class="min-w-0 lg:col-span-8 space-y-8" data-animate="fade-up" data-delay="0.1">
-      <!-- Load prices -->
-      <div class="overflow-hidden rounded-md border border-border bg-white shadow-card">
-        <div class="overflow-x-auto">
-          <table class="w-full min-w-[440px] text-[0.95rem] md:text-base">
-            <caption class="sr-only">Load prices, labour included and maximum weight</caption>
-            <thead class="bg-surface-muted border-b border-border">
-              <tr>
-                <th scope="col" class={th}>Load size</th>
-                <th scope="col" class={th}>Price</th>
-                <th scope="col" class={th}>Labour included</th>
-                <th scope="col" class={th}>Max weight</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-border">
-              {
-                loadPrices.map((row) => (
-                  <tr>
-                    <th scope="row" class:list={[td, "font-display font-semibold text-ink text-left whitespace-nowrap"]}>
-                      {row.label}
-                    </th>
-                    <td class:list={[td, "font-display font-semibold text-[1.125rem] text-green-deep tnum whitespace-nowrap"]}>
-                      {formatGBP(row.price)}
-                    </td>
-                    <td class:list={[td, "text-slate tnum"]}>{row.labour}</td>
-                    <td class:list={[td, "text-slate tnum"]}>{row.maxWeightKg.toLocaleString("en-GB")} kg</td>
-                  </tr>
-                ))
-              }
-            </tbody>
-          </table>
-        </div>
-        <p class="border-t border-border bg-off-white px-4 py-3 text-small text-slate">
-          Loading, transport and licensed disposal are included in every load price.
-        </p>
-      </div>
-
-      <div class:list={["grid gap-8", showSpecialist && "md:grid-cols-2"]}>
-        <!-- Itemised surcharges -->
-        <div class="overflow-hidden rounded-md border border-border bg-white">
-          <table class="w-full text-[0.95rem]">
-            <caption class="px-4 pt-4 pb-2 text-left font-display font-semibold text-ink">Itemised extras</caption>
-            <thead class="sr-only">
-              <tr><th scope="col">Item</th><th scope="col">Price</th></tr>
-            </thead>
-            <tbody class="divide-y divide-border border-t border-border">
-              {
-                additionalCharges.map((line) => (
-                  <tr>
-                    <th scope="row" class:list={[td, "font-semibold text-ink text-left w-[38%]"]}>{line.item}</th>
-                    <td class:list={[td, "tnum text-slate"]}>
-                      {line.price}
-                      {line.note && <span class="block text-small text-slate/90 mt-0.5">{line.note}</span>}
-                    </td>
-                  </tr>
-                ))
-              }
-            </tbody>
-          </table>
-        </div>
-
-        {
-          showSpecialist && (
-            <div class="overflow-hidden rounded-md border border-border bg-white">
-              <table class="w-full text-[0.95rem]">
-                <caption class="px-4 pt-4 pb-2 text-left font-display font-semibold text-ink">
-                  Heavy materials, priced per load or ton
-                </caption>
-                <thead class="sr-only">
-                  <tr><th scope="col">Material</th><th scope="col">Rate</th></tr>
-                </thead>
-                <tbody class="divide-y divide-border border-t border-border">
-                  {specialistRates.map((line) => (
-                    <tr>
-                      <th scope="row" class:list={[td, "font-semibold text-ink text-left w-[38%]"]}>{line.item}</th>
-                      <td class:list={[td, "tnum text-slate"]}>
-                        {line.price}
-                        {line.note && <span class="block text-small text-slate/90 mt-0.5">{line.note}</span>}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )
-        }
-      </div>
+      <LoadPriceTable />
+      <ExtrasTables specialist={showSpecialist} />
     </div>
   </div>
 </Section>

@@ -3,7 +3,7 @@ import { img } from "./images";
 import { pairs } from "../gallery";
 import { areaLinks, standardProofPoints, notAcceptedStandard, reg } from "./shared";
 import { business } from "../business";
-import { fromPriceText, fullPriceText, fromWeightText, fullWeightText, hardcoreRate, soilRate } from "../pricing";
+import { fromPriceText, hardcoreRate, soilRate } from "../pricing";
 
 export const commercialClearance: ServicePageData = {
   slug: "commercial-clearance",
@@ -15,7 +15,7 @@ export const commercialClearance: ServicePageData = {
     eyebrow: "Commercial clearance · Windsor and Berkshire",
     heading: "Commercial Clearance Windsor",
     lead: "Shops, warehouses, storage units and light-industrial premises cleared across Windsor, Berkshire and around 30 miles beyond by a licensed, insured commercial waste carrier. We handle the stock, fixtures, packaging and fit-out waste, and supply the waste transfer note your duty of care requires.",
-    priceAnchor: `Commercial clearance from ${fromPriceText}`,
+    priceAnchor: "Free surveys, fixed prices in writing",
     image: img.bulkBags,
   },
   need: {
@@ -31,9 +31,11 @@ export const commercialClearance: ServicePageData = {
   },
   pricing: {
     heading: "How much does commercial clearance cost?",
-    capsule: `Commercial clearance uses the same published load prices as our domestic work: from ${fromPriceText} for a quarter load (up to ${fromWeightText}) to ${fullPriceText} for a full load (up to ${fullWeightText}), labour and disposal included. Heavy clean hardcore and soil from refits are charged per load or ton, at ${hardcoreRate} and ${soilRate}.`,
+    capsule: `Commercial work is quoted after a free survey, or from photos and a walk-round video if that is faster. One fixed figure covers labour, loading, transport and licensed disposal, with waste transfer notes for your records. Clean hardcore and soil from a refit are the exception: they carry a published rate of ${hardcoreRate} for hardcore and ${soilRate} for soil.`,
     variant: "commercial",
-    note: "Larger premises are priced by the number of loads. Photos or a walk-round video are enough for a fixed quote and a schedule.",
+    typical:
+      "A single shop unit is often one visit; a warehouse or a full refit strip-out is normally several, scheduled around your trading hours.",
+    note: "Photos or a walk-round video are enough for a fixed quote and a schedule. Out-of-hours and phased clearances are quoted the same way.",
   },
   included: {
     heading: "What is included in a commercial clearance?",
@@ -45,7 +47,7 @@ export const commercialClearance: ServicePageData = {
       { item: "Furniture and fixtures", details: "Tables, seating, reception furniture and kitchen units from staff areas." },
       { item: "Electricals", details: "Tills, monitors, refrigeration units and appliances, kept separate and disposed of legally as electrical waste." },
       { item: "Fit-out and refurbishment waste", details: "Plasterboard offcuts, timber, flooring and bagged builders' waste." },
-      { item: "Clean hardcore and soil", details: "From altered floors or yards, priced per load or ton (see the pricing table)." },
+      { item: "Clean hardcore and soil", details: "From altered floors or yards, priced per load or ton at the published rate on our price list." },
       { item: "Archive boxes and paperwork", details: "Cleared with the rest of the premises. Tell us if any of it is confidential so we can agree handling when you book." },
       { item: "Waste transfer note", details: "Duty-of-care documentation supplied for every commercial job." },
     ],
@@ -94,7 +96,8 @@ export const commercialClearance: ServicePageData = {
     items: [
       {
         question: "What is commercial clearance and how much does it cost?",
-        answer: `Commercial clearance is the removal of waste, fittings and stock from business premises by a licensed carrier, priced by the load from ${fromPriceText} to ${fullPriceText} with labour and disposal included. Larger premises are quoted as a number of loads from your photos, with heavy hardcore and soil priced per ton.`,
+        answer:
+          "Commercial clearance is the removal of waste, fittings and stock from business premises by a licensed carrier, with waste transfer notes issued for every load. It is priced after a free survey or from photos rather than from a fixed list, because a serviced office and a warehouse strip-out are not comparable jobs. Heavy clean hardcore and soil carry a published per-ton rate.",
       },
       {
         question: "Do you clear shops and warehouses?",

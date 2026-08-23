@@ -110,9 +110,23 @@ export interface ServicePageData {
   pricing: {
     heading: string;
     capsule: string;
+    /**
+     * Which pricing section the page gets.
+     *  "table"  the published load prices describe this service directly — renders PricingTable.
+     *           Wait and load only.
+     *  "quote"  the job is priced after a free survey or from photos — renders PricingQuote,
+     *           which states that and links to /prices. This is the default, because it is true
+     *           of every service except wait and load.
+     */
+    mode?: "table" | "quote";
     variant: "standard" | "garden" | "commercial";
     /** Optional line under the table, e.g. "A full house is priced by load — send photos." */
     note?: string;
+    /**
+     * Quote mode only: what a typical job of this kind comes to, e.g. "a three-bedroom house is
+     * usually two to three loads". Client-confirmed facts only — this is a claim about price.
+     */
+    typical?: string;
   };
   included: {
     heading: string;

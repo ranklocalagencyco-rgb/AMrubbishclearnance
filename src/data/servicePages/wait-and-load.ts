@@ -37,6 +37,11 @@ export const waitAndLoad: ServicePageData = {
   pricing: {
     heading: "How much does wait and load cost?",
     capsule: `Wait and load costs ${priceRangeText} depending on load size, from a quarter load (up to ${fromWeightText}, ${quarter.labour} of loading included) to a full load (up to ${fullWeightText}, ${full.labour} of loading included). Disposal is included and there is no permit to pay for.`,
+    /**
+     * The one service the published list actually prices, because it is sold by the load. Every
+     * other page uses PricingQuote — see the header of src/data/pricesPage.ts.
+     */
+    mode: "table",
     variant: "standard",
     note: "Not sure how much you have? Send a photo and we will tell you the load size before we come.",
   },

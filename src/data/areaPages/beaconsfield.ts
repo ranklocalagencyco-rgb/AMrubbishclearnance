@@ -9,7 +9,7 @@
  * Crescent permit zone as implemented, a bulky-collection lead time, which tips we use.
  */
 import { business } from "../business";
-import { fromPriceText, fromWeightText, fullPriceText, fullWeightText } from "../pricing";
+import { fromPriceText } from "../pricing";
 import { reg, costSentence, whyAccent } from "../servicePages/shared";
 import { img } from "../servicePages/images";
 import { areaProofPoints } from "./shared";
@@ -32,13 +32,13 @@ export const beaconsfield: AreaPageData = {
     paragraphs: [
       "Beaconsfield is a town of three parts, and each produces a different kind of clearance. The Old Town, around the A40 crossroads, is a conservation area with 129 listings along London End, Wycombe End, Windsor End and Aylesbury End, where houses form continuous rows reached through coaching entrances and rear yards. The New Town grew around the station, with shops along Penn Road and Station Road and flats on the floors above. Holtspur, to the west, expanded after the Second World War and is where most renovation work on post-war homes happens.",
       "Between them sit the large-plot areas — Gregories and Burkes Road, Penn Road and Ledborough Lane, The Seeleys — where homes are regularly extended or replaced, and each project starts with a strip-out. Add the Wilton Park development on the east side, consented for up to 350 homes with retirement housing planned in later phases, and the town has a steady flow of moves, downsizes and refits.",
-      `All of it is priced from the same published table, from ${fromPriceText} for a quarter load. Send photos of the rooms, the garage and the garden and we will tell you how many loads a Beaconsfield clearance needs before you book.`,
+      "All of it is quoted the same way. Send photos of the rooms, the garage and the garden, or ask us to come and look, and you will have a fixed price for the Beaconsfield job before you book.",
     ],
     image: img.garageStorage, // <!-- REAL IMAGE PREFERRED -->
   },
   pricing: {
     heading: "How much does rubbish removal cost in Beaconsfield?",
-    capsule: `${costSentence} Items carried down from a flat above a Penn Road shop or out through an Old Town yard are priced from the same table.`,
+    capsule: `${costSentence} Items carried down from a flat above a Penn Road shop or out through an Old Town yard are quoted on the same basis — by how much comes out, not by how far it has to be carried.`,
     note: "Buckinghamshire Council's bulky collection charges £65 for one to three items, £130 for four to six and £195 for seven to nine (the maximum), kerbside only — it will not enter the property, take items down steps, or collect kitchens, bathroom suites, building materials or garden waste. A load price covers all of that, with the labour included.",
   },
   services: {
@@ -165,7 +165,7 @@ export const beaconsfield: AreaPageData = {
     image: img.rubbleSideAccess,
   },
   serviceLinks: {
-    intro: "Every service runs in Beaconsfield at the same published prices. House clearance has its own Beaconsfield page; the others link to the main service pages.",
+    intro: "Every service runs in Beaconsfield, priced the same way as anywhere else we cover. House clearance has its own Beaconsfield page; the others link to the main service pages.",
   },
   faq: {
     heading: "Beaconsfield rubbish clearance — frequently asked questions",
@@ -177,7 +177,7 @@ export const beaconsfield: AreaPageData = {
       },
       {
         question: "How much does rubbish removal cost in Beaconsfield?",
-        answer: `From ${fromPriceText} for a quarter load (up to ${fromWeightText}) to ${fullPriceText} for a full load (up to ${fullWeightText}), labour and disposal included, with no extra for carrying down from a flat or through a yard. A typical detached-house clearance is several loads, which is why we ask for photos first.`,
+        answer: "It is quoted for the property rather than read off a list, with labour, transport and licensed disposal included and no extra for carrying down from a flat or through a yard. A detached-house clearance is normally several loads, which is why we ask for photos or a look round first. Wait and load is the one service sold at a published price.",
       },
       {
         question: "Should I book Buckinghamshire Council's bulky collection or a clearance company?",

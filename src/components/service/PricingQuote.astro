@@ -1,0 +1,123 @@
+---
+/**
+ * PricingQuote — the pricing section for work that is priced after a survey, not off a list.
+ *
+ * The published load prices describe wait and load. They do not describe a house clearance,
+ * an office strip-out or a garden job, and printing them under "How much does house clearance
+ * cost?" invites a reader to expect a whole house cleared for the price of one load. This
+ * section answers the same question honestly instead: quoted from photos or a free walk-round,
+ * fixed in writing, with a link to the full list for anyone who wants the numbers.
+ *
+ * Same layout skeleton and CTAs as PricingTable.astro, so a page reads identically whichever
+ * one it gets. `pricing.mode` decides. Optional `pricing.typical` adds the one useful size
+ * indication we can give — it is a claim about price, so it must be client-confirmed.
+ */
+import Section from "../Section.astro";
+import Button from "../Button.astro";
+import Icon from "../Icon.astro";
+import { business } from "../../data/business";
+import { primaryCta } from "../../data/navigation";
+import { pricesPath } from "../../data/pricesPage";
+import type { ServicePageData } from "../../data/servicePages/types";
+
+export interface Props {
+  pricing: ServicePageData["pricing"];
+  id?: string;
+  /** Optional line above the buttons, e.g. "Send us photos and we'll price your Marlow job exactly." */
+  ctaText?: string;
+}
+const { pricing, id = "pricing-heading", ctaText } = Astro.props;
+
+const points = [
+  {
+    icon: "camera" as const,
+    title: "Photos or a free survey",
+    body: "Send a few photos on WhatsApp, or we come and walk round. Whichever is quicker for you, both are free.",
+  },
+  {
+    icon: "file-text" as const,
+    title: "A fixed price in writing",
+    body: "You get one figure covering labour, loading, transport and licensed disposal, before anything is moved.",
+  },
+  {
+    icon: "shield-check" as const,
+    title: "Nothing changes on the day",
+    body: "The price we quote is the price you pay. No hourly rates, no surcharges added once the van is loaded.",
+  },
+];
+---
+
+<Section bg="white" width="wide" id="pricing" aria-labelledby={id}>
+  <div class="grid gap-10 lg:grid-cols-12 lg:gap-x-12">
+    <div class="min-w-0 lg:col-span-4">
+      <p class="text-eyebrow text-green-deep mb-4" data-animate="fade-up">How we price it</p>
+      <h2 id={id} class="text-h2 max-w-[12ch]" data-animate="heading">{pricing.heading}</h2>
+      <p class="mt-6 text-[1.0625rem] leading-relaxed text-slate max-w-[42ch]" data-animate="fade-up">
+        {pricing.capsule}
+      </p>
+      {pricing.note && (
+        <p class="mt-5 flex items-start gap-2.5 text-small text-ink max-w-[42ch]" data-animate="fade-up">
+          <Icon name="info" class="size-[18px] shrink-0 text-green-deep mt-0.5" />
+          <span>{pricing.note}</span>
+        </p>
+      )}
+      {ctaText && <p class="mt-8 font-display font-semibold text-[1.1rem] leading-snug text-ink max-w-[36ch]" data-animate="fade-up">{ctaText}</p>}
+      <div class:list={["flex flex-col sm:flex-row sm:flex-wrap gap-3 lg:flex-col lg:items-start", ctaText ? "mt-5" : "mt-8"]} data-animate="fade-up">
+        <Button variant="primary" href={primaryCta.href}>Send photos, get a price</Button>
+        <a
+          href={business.whatsappUrl}
+          rel="noopener"
+          target="_blank"
+          class="inline-flex min-h-[44px] items-center gap-2 font-semibold text-green-deep underline-offset-[0.2em] decoration-[1.5px] hover:underline hover:text-green-mid rounded-sm"
+        >
+          <Icon name="message-circle" class="size-5" />
+          WhatsApp photos for a fast quote
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+        <a
+          href={pricesPath}
+          class="inline-flex min-h-[44px] items-center gap-2 font-semibold text-green-deep underline-offset-[0.2em] decoration-[1.5px] hover:underline hover:text-green-mid rounded-sm"
+        >
+          <Icon name="arrow-right" class="size-5" />
+          See the full price list
+        </a>
+      </div>
+    </div>
+
+    <div class="min-w-0 lg:col-span-8" data-animate="fade-up" data-delay="0.1">
+      <div class="rounded-lg border border-green-deep/15 bg-surface-muted p-7 md:p-9">
+        <p class="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-eyebrow text-green-deep ring-1 ring-green-deep/15">
+          <Icon name="clipboard-check" class="size-4" />
+          Priced after survey
+        </p>
+        <p class="mt-5 font-display font-semibold text-[1.25rem] md:text-[1.4rem] leading-snug text-ink max-w-[34ch]">
+          This one is quoted for your job, not read off a list.
+        </p>
+        {pricing.typical && (
+          <p class="mt-4 text-[1.0625rem] leading-relaxed text-slate max-w-[54ch]">{pricing.typical}</p>
+        )}
+
+        <ul class="mt-8 grid gap-6 sm:grid-cols-3 sm:gap-7">
+          {
+            points.map((point) => (
+              <li>
+                <span class="inline-flex size-10 items-center justify-center rounded-full bg-green-deep text-white">
+                  <Icon name={point.icon} class="size-5" />
+                </span>
+                <h3 class="mt-4 font-display font-semibold text-[1.05rem] leading-snug text-ink">{point.title}</h3>
+                <p class="mt-2 text-small leading-relaxed text-slate">{point.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+
+        <p class="mt-8 border-t border-green-deep/15 pt-6 text-small leading-relaxed text-slate max-w-[62ch]">
+          Only our wait and load service is priced off the published list, because it is sold by
+          the load. Those prices, the itemised extras and the per-ton rates for soil and hardcore
+          are all on the{" "}
+          <a href={pricesPath} class="font-semibold text-green-deep underline-offset-[0.2em] hover:underline rounded-sm">price list</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</Section>

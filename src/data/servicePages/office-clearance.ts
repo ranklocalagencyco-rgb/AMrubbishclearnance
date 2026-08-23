@@ -2,7 +2,7 @@ import type { ServicePageData } from "./types";
 import { img } from "./images";
 import { areaLinks, standardProofPoints, notAcceptedStandard, reg } from "./shared";
 import { business } from "../business";
-import { fromPriceText, fullPriceText, fromWeightText, fullWeightText } from "../pricing";
+import { fromPriceText } from "../pricing";
 
 export const officeClearance: ServicePageData = {
   slug: "office-clearance",
@@ -14,7 +14,7 @@ export const officeClearance: ServicePageData = {
     eyebrow: "Office clearance · Windsor and Berkshire",
     heading: "Office Clearance Windsor",
     lead: "Office furniture, IT equipment and fit-out waste cleared from workplaces across Windsor, Berkshire and around 30 miles beyond by a licensed, insured commercial waste carrier. We work to your lease dates and outside your working hours, so the business keeps running while the space is emptied.",
-    priceAnchor: `Office clearance from ${fromPriceText}`,
+    priceAnchor: "Free surveys, fixed prices in writing",
     image: img.officeBulkBags,
   },
   need: {
@@ -30,9 +30,12 @@ export const officeClearance: ServicePageData = {
   },
   pricing: {
     heading: "How much does office clearance cost?",
-    capsule: `Office clearance is priced by the load, from ${fromPriceText} for a quarter load (up to ${fromWeightText}) to ${fullPriceText} for a full load (up to ${fullWeightText}), with labour and disposal included. Send photos or a simple inventory and we will quote the whole clearance, including the number of loads, before anything is moved.`,
+    capsule:
+      "Office clearance is quoted after a free survey, or from photos and a simple inventory if that is quicker. You get one fixed figure covering labour, loading, transport and licensed disposal, with waste transfer notes issued for the whole job.",
     variant: "standard",
-    note: "Larger offices are priced by the number of loads. A floor plan or a photo of each area is enough for a fixed quote.",
+    typical:
+      "A small serviced office is often a single visit; a whole floor of desks, chairs, pedestals and IT is normally several. We confirm which before you commit to anything.",
+    note: "A floor plan, a photo of each area or a walk-round video is enough for a fixed quote. Out-of-hours and weekend work is quoted the same way.",
   },
   included: {
     heading: "What is included in an office clearance?",
@@ -92,7 +95,8 @@ export const officeClearance: ServicePageData = {
     items: [
       {
         question: "How much does office clearance cost?",
-        answer: `Office clearance is load-based, from ${fromPriceText} for a quarter load to ${fullPriceText} for a full load, with labour and disposal included. Send photos or an inventory and we will quote the complete job, including how many loads it will take.`,
+        answer:
+          "Office clearance is priced after a free survey, or from photos and an inventory if that suits you better. The quote is one fixed figure covering labour, loading, transport and licensed disposal, and it does not change on the day. We do not publish a fixed office price because a serviced room and a whole floor are not the same job.",
       },
       {
         question: "Do you dispose of IT equipment and electricals?",

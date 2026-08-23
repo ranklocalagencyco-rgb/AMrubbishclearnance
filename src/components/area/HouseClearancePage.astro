@@ -12,9 +12,13 @@
  *
  * Everything binds to the shared page kit, so a local house-clearance page reads as the same
  * site as the homepage by construction. The dual-path funnel is structural: the standard path
- * carries the price anchor, the photo-quote microcopy and the WhatsApp link (hero, pricing
- * table, final CTA); the probate path is the muted SensitiveClearance block, which has no
- * price, no WhatsApp and no urgency language.
+ * carries the free-quote line, the photo-quote microcopy and the WhatsApp link (hero,
+ * PricingQuote, final CTA); the probate path is the muted SensitiveClearance block, which has
+ * no price, no WhatsApp and no urgency language.
+ *
+ * Section 2b is PricingQuote, not PricingTable: a whole house is more volume than the published
+ * load prices describe, so the page says it is quoted after a free walkthrough or from photos
+ * and links to /prices — see src/data/pricesPage.ts.
  *
  * Schema (@graph): Service (#service, "House Clearance in [Area]", serviceType "House
  * Clearance", provider → #business, areaServed City|Place "[Area], [County]") + WebPage
@@ -27,7 +31,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import AreaHero from "./AreaHero.astro";
 import FactsStrip from "../service/FactsStrip.astro";
 import NeedSection from "../service/NeedSection.astro";
-import PricingTable from "../service/PricingTable.astro";
+import PricingQuote from "../service/PricingQuote.astro";
 import IncludedTable from "../service/IncludedTable.astro";
 import SensitiveClearance from "../service/SensitiveClearance.astro";
 import ProcessSteps from "../service/ProcessSteps.astro";
@@ -106,11 +110,11 @@ const why = { ...data.why, dutyOfCare: true };
     hero={data.hero}
     crumbs={crumbs}
     eyebrow="House clearance"
-    heading={data.meta.title}
+    heading={data.hero.heading ?? data.meta.title}
   />
   <FactsStrip />
   <NeedSection need={need} />
-  <PricingTable
+  <PricingQuote
     pricing={pricing}
     ctaText={`Send us photos of the rooms and we will price your ${area.name} clearance exactly.`}
   />

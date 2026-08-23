@@ -25,7 +25,7 @@ import {
   relatedLocalLinks,
   walkthroughNote,
 } from "./shared";
-import { fromPriceText, fullPriceText, fromWeightText, fullWeightText } from "../pricing";
+import { fromPriceText } from "../pricing";
 
 export const beaconsfieldHouseClearance: HouseClearancePageData = {
   slug: "beaconsfield",
@@ -51,7 +51,10 @@ export const beaconsfieldHouseClearance: HouseClearancePageData = {
   },
   pricing: {
     heading: "How much does house clearance cost in Beaconsfield?",
-    capsule: `Clearance is priced on the volume that leaves the house, so a period property costs the same per load as a modern one. A quarter load is ${fromPriceText} (up to ${fromWeightText}) and a full load is ${fullPriceText} (up to ${fullWeightText}), with labour, loading and licensed disposal included.`,
+    capsule:
+      "Clearance is quoted on what actually leaves the house, so a period property is priced no differently from a modern one. Photographs or a free walkthrough are enough for a fixed figure covering labour, loading, transport and licensed disposal.",
+    typical:
+      "An Old Town house with a cellar and three floors is normally several loads. We would rather see it first and give you one price for the lot than quote low and add to it.",
     note: estateExpenseNote,
   },
   included: {
@@ -196,7 +199,8 @@ export const beaconsfieldHouseClearance: HouseClearancePageData = {
     items: [
       {
         question: "Does a period or older house cost more to clear?",
-        answer: `No — the price follows the volume, from ${fromPriceText} for a quarter load to ${fullPriceText} for a full load, whatever the age of the house. What can add to it is the carry: a cellar, three floors or a long route out takes longer, and extra labour is charged in ten-minute blocks as shown in the table above.`,
+        answer:
+          "No. The price follows how much comes out, not the age of the house. What does affect it is the carry: a cellar, three floors or a long route out takes longer, and that time is counted in the quote you agree rather than added afterwards. We survey period houses free of charge before quoting so there is no guesswork on either side.",
       },
       {
         question: "How do you work with executors and solicitors?",

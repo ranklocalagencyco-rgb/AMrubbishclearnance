@@ -3,7 +3,7 @@ import { img } from "./images";
 import { pairs } from "../gallery";
 import { areaLinks, standardProofPoints, notAcceptedStandard, reg } from "./shared";
 import { business } from "../business";
-import { fromPriceText, fullPriceText, fromWeightText, fullWeightText, mattressPrice, fridgePrice, sofaPrice } from "../pricing";
+import { fromPriceText, mattressPrice, fridgePrice, sofaPrice } from "../pricing";
 
 export const endOfTenancyClearance: ServicePageData = {
   slug: "end-of-tenancy-clearance",
@@ -15,7 +15,7 @@ export const endOfTenancyClearance: ServicePageData = {
     eyebrow: "End of tenancy clearance · Landlords, agents and tenants",
     heading: "End of Tenancy Clearance Windsor",
     lead: "Rental properties cleared between tenants across Windsor, Berkshire and around 30 miles beyond by a licensed, insured local team. We remove left-behind furniture, white goods and rubbish so the property is ready for the check-in inventory, and we work from keys held by your agent if you cannot be there.",
-    priceAnchor: `Clearance from ${fromPriceText}`,
+    priceAnchor: "Free quotes, fixed before we start",
     image: img.householdItems,
   },
   need: {
@@ -31,9 +31,12 @@ export const endOfTenancyClearance: ServicePageData = {
   },
   pricing: {
     heading: "How much does end of tenancy clearance cost?",
-    capsule: `End of tenancy clearance is priced by the load, from ${fromPriceText} for a quarter load (up to ${fromWeightText}) to ${fullPriceText} for a full load (up to ${fullWeightText}), with loading and disposal included. Mattresses, fridges and sofas carry the itemised surcharges shown below, so you can price a typical left-behind flat before you call.`,
+    capsule:
+      "Each property is quoted on what is actually left behind, from the check-out photos or a free look round. One fixed figure covers labour, loading, transport and licensed disposal, so it can go straight into the deposit deduction with a waste transfer note behind it.",
     variant: "standard",
-    note: "Agents managing several properties: send photos from the check-out report and we will quote each one separately.",
+    typical:
+      "A left-behind flat is usually a quarter to a half load; a family house at the end of a tenancy is often more. Send the check-out photos and we will tell you before anyone commits to a figure.",
+    note: "Agents managing several properties: send the photos from each check-out report and we will quote every one separately, in writing.",
   },
   included: {
     heading: "What is included in an end of tenancy clearance?",
@@ -93,7 +96,7 @@ export const endOfTenancyClearance: ServicePageData = {
     items: [
       {
         question: "How much does end of tenancy clearance cost?",
-        answer: `End of tenancy clearance costs from ${fromPriceText} for a quarter load to ${fullPriceText} for a full load, with loading and disposal included. Surcharges apply to mattresses (${mattressPrice}), fridges and freezers (${fridgePrice}) and sofas (${sofaPrice}), so a typical left-behind flat can be priced from the check-out photos.`,
+        answer: `It is quoted on what the outgoing tenant left, not from a fixed price, and the figure covers labour, loading, transport and licensed disposal. Itemised surcharges apply to mattresses (${mattressPrice}), fridges and freezers (${fridgePrice}) and sofas (${sofaPrice}), and they are included in the quote rather than added afterwards. Send the check-out photos and you will have a price the same day.`,
       },
       {
         question: "The tenant has left furniture behind. Can you just take it?",
@@ -113,7 +116,7 @@ export const endOfTenancyClearance: ServicePageData = {
       },
       {
         question: "Do you take white goods and mattresses?",
-        answer: `Yes, white goods and mattresses are the items most often left behind and both are taken. Mattresses are ${mattressPrice} and fridges or freezers ${fridgePrice} on top of the load price, because they need separate licensed disposal.`,
+        answer: `Yes, white goods and mattresses are the items most often left behind and both are taken. Mattresses are ${mattressPrice} and fridges or freezers ${fridgePrice} on top of the clearance price, because they need separate licensed disposal. Those figures are published, so they are in the quote from the start rather than added at the end.`,
       },
       {
         question: "Can you help with a deposit dispute?",

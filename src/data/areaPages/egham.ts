@@ -21,7 +21,7 @@
  * planning or landlord obligations, or Magna Carta and Runnymede meadows tourism framing.
  */
 import { business } from "../business";
-import { fromPriceText, fromWeightText, fullPriceText, fullWeightText } from "../pricing";
+import { fromPriceText } from "../pricing";
 import { reg, costSentence, whyAccent } from "../servicePages/shared";
 import { img } from "../servicePages/images";
 import { areaProofPoints } from "./shared";
@@ -44,7 +44,7 @@ export const egham: AreaPageData = {
     paragraphs: [
       "Most of the work here belongs to somebody handing keys back or taking them on. Check-outs land on a named day, inventories are checked the same week, and a property that is still half full on the morning costs somebody money. Royal Holloway has 12,662 students on a 135-acre campus in the town, which fixes a good part of that calendar in place before anyone books anything.",
       "The other half is landlord work. Runnymede requires a licence for a house in multiple occupation once five or more people live there, licences run for five years, and the borough charges £815 for a basic application and £723 to renew. Properties get brought up to standard on that cycle — kitchens out, bathrooms out, flooring up, mattresses and furniture gone — and none of that is a job for a household bin round.",
-      `So we price by the load and book to your date, from ${fromPriceText} a quarter load, quoted from photographs before anything is confirmed. We load it, we carry it, and the disposal is documented in writing for the letting file.`,
+      "So we quote from photographs and book to your date, with the price confirmed before anything else is. We load it, we carry it, and the disposal is documented in writing for the letting file.",
     ],
     image: img.officeWorkersAi, // <!-- AI ACCEPTABLE -->
   },
@@ -179,7 +179,7 @@ export const egham: AreaPageData = {
   },
   serviceLinks: {
     intro:
-      "All eight services run in Egham at the same published prices — domestic and commercial, single items to whole properties.",
+      "All eight services run in Egham, priced the same way as anywhere else we cover — domestic and commercial, single items to whole properties.",
   },
   faq: {
     heading: "Egham rubbish clearance — frequently asked questions",
@@ -187,7 +187,7 @@ export const egham: AreaPageData = {
     items: [
       {
         question: "How much does rubbish removal cost in Egham?",
-        answer: `From ${fromPriceText} for a quarter load (up to ${fromWeightText}) to ${fullPriceText} for a full load (up to ${fullWeightText}), with labour and licensed disposal included. A one-bedroom flat between tenants is often a quarter or half load; a shared house at the end of a tenancy is usually more.`,
+        answer: "It is quoted on what the outgoing tenant left, from the check-out photos or a free look round, with labour, transport and licensed disposal included. A one-bedroom flat between tenants is often a quarter or half load; a shared house at the end of a tenancy is usually more. Wait and load is the one service sold at a published price.",
       },
       {
         question: "Can you work to a fixed check-out date?",

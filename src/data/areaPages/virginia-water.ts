@@ -22,7 +22,7 @@
  * "exclusive" and luxury framing; lake, film-set or sanatorium history.
  */
 import { business } from "../business";
-import { fromPriceText, fromWeightText, fullPriceText, fullWeightText } from "../pricing";
+import { fromPriceText } from "../pricing";
 import { reg, costSentence, whyAccent } from "../servicePages/shared";
 import { img } from "../servicePages/images";
 import { areaProofPoints } from "./shared";
@@ -45,7 +45,7 @@ export const virginiaWater: AreaPageData = {
     paragraphs: [
       "Take the scale first. Half the ward is detached, and the village's own neighbourhood plan records that four-bedroom-plus detached houses make up half of the Wentworth Estate and more than nine in ten of Wentworth West — where plots run from one acre to twelve, houses typically exceed 8,000 square feet, and some basements are larger than the ground floor. Wentworth East is smaller in every dimension, at a third of an acre to an acre and generally under 6,000 square feet, but still far above the average house on our round. A clearance at that scale is a sequence of visits, not a van.",
       "Then the roads. The Wentworth Estate was the first estate in the country to be protected by an Act of Parliament, in 1964, and its roads are private — maintained by the Wentworth Estate Roads Committee, which enforces the covenants and its own design code. Three roads sold off in the 1950s, Morella Close, Trotsworth Avenue and Harpesford Avenue, are adopted and sit outside those guidelines, so the road status genuinely changes street by street. Virginia Park and St Ann's are gated and run to their own arrangements, as is Augustus House by the station.",
-      `So we ask for the address and the photographs before anything else, and we price by the load — from ${fromPriceText} a quarter load — with the labour and the licensed disposal in the figure. We arrive when we said we would, load, and leave the road clear.`,
+      "So we ask for the address and the photographs before anything else, and we quote from those, with the labour and the licensed disposal in the figure. We arrive when we said we would, load, and leave the road clear.",
     ],
     image: img.gardenSoil,
   },
@@ -180,7 +180,7 @@ export const virginiaWater: AreaPageData = {
   },
   serviceLinks: {
     intro:
-      "All eight services run in Virginia Water at the same published prices — domestic and commercial, single items to whole properties.",
+      "All eight services run in Virginia Water, priced the same way as anywhere else we cover — domestic and commercial, single items to whole properties.",
   },
   faq: {
     heading: "Virginia Water rubbish clearance — frequently asked questions",
@@ -188,7 +188,7 @@ export const virginiaWater: AreaPageData = {
     items: [
       {
         question: "How much does rubbish removal cost in Virginia Water?",
-        answer: `From ${fromPriceText} for a quarter load (up to ${fromWeightText}) to ${fullPriceText} for a full load (up to ${fullWeightText}), with labour and licensed disposal included. A flat above the parade is often a quarter or half load; a large house with a basement is usually several loads across more than one visit.`,
+        answer: "It is quoted from photographs or a free look round, with labour, transport and licensed disposal included and nothing added on the day. A flat above the parade is often a quarter or half load; a large house with a basement is usually several loads across more than one visit. Wait and load is the one service sold at a published price.",
       },
       {
         question: "Can you work on the Wentworth Estate's private roads?",

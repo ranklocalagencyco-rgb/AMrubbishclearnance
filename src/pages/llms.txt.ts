@@ -65,7 +65,7 @@ const localPages = houseClearanceAreas.map((area) => {
 
 const body = `# ${business.name}
 
-> Licensed rubbish clearance and waste removal for homes and businesses across ${business.primaryLocation}, ${countyList}. Priced by the load from ${fromPriceText}, with loading, transport and licensed disposal included. Open 7 days a week.
+> Licensed rubbish clearance and waste removal for homes and businesses across ${business.primaryLocation}, ${countyList}. Wait and load work is priced by the load from ${fromPriceText}; every other service is quoted after a free survey or from photos. Loading, transport and licensed disposal are included. Open 7 days a week.
 
 ${business.name} is an upper-tier licensed waste carrier based in ${business.baseArea}, near ${business.primaryLocation}, working roughly 30 miles around it. Our own team does the loading and carrying, indoors as well as kerbside; the waste goes to a licensed transfer station and the customer gets a waste transfer note. It is the alternative to hiring a skip — no council permit, no loading it yourself, and nothing left sitting on the drive.
 
@@ -86,7 +86,9 @@ Quotes are free and there is no obligation. The fastest way to a price is to sen
 
 ## Pricing
 
-Jobs are priced by the volume that leaves the property, not by the hour and not by the room. Loading, transport and licensed disposal are included in every load price.
+The published list below prices our wait and load service, which is sold by the load. Every other service — house, flat, end-of-tenancy, property, office, commercial and garden clearance — is quoted individually after a free survey or from photographs, because the amount leaving a property is not something a list can predict. Quoted prices are fixed in writing before work starts and do not change on the day. The whole list is published at ${absoluteUrl("/prices")}.
+
+Loading, transport and licensed disposal are included in every price.
 
 ${loadPrices
   .map((l) => {
@@ -104,7 +106,7 @@ Heavy clean materials are priced per load or ton instead:
 
 ${specialistRates.map((r) => `- ${r.item}: ${r.price}${r.note ? `. ${r.note}` : ""}`).join("\n")}
 
-A whole-house or whole-property clearance is quoted as several loads, from photos or a walkthrough. Prices run from ${fromPriceText} to ${fullPriceText} per load.
+A whole-house or whole-property clearance is not sold at a list price. It is quoted from photographs or a free walkthrough and normally runs to several loads: a one-bedroom property is usually a single load, a three-bedroom house more than one. For reference, a single load runs from ${fromPriceText} to ${fullPriceText} depending on size.
 
 ## Services
 
@@ -122,6 +124,7 @@ ${localPages.join("\n")}
 
 ## Company
 
+${entry("Price list", "/prices", "Every service with its price or its pricing basis: the load prices, the itemised extras, the per-ton rates for soil and hardcore, and which services are quoted after a survey.")}
 ${entry("About " + business.name, "/about", `How the company works, who does the clearing, and the licences and paperwork behind it.`)}
 ${entry("Contact and free quote", "/contact", `Phone, WhatsApp, email and an online quote form. ${business.openingHoursDisplay}.`)}
 

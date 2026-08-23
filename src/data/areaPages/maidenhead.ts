@@ -9,7 +9,7 @@
  * lead times (unpublished), a claim that we use any named disposal site, HMO or student angles.
  */
 import { business } from "../business";
-import { fromPriceText, fromWeightText, fullPriceText, fullWeightText } from "../pricing";
+import { fromPriceText } from "../pricing";
 import { reg, costSentence, whyAccent } from "../servicePages/shared";
 import { img } from "../servicePages/images";
 import { areaProofPoints } from "./shared";
@@ -32,13 +32,13 @@ export const maidenhead: AreaPageData = {
     paragraphs: [
       "Maidenhead is the busiest mix on our patch. Around the station and St Mary's ward, purpose-built blocks account for over a quarter of the housing stock, and a 429-home build-to-rent scheme at The Landing sits beside the Elizabeth line platforms. That end of town produces flat clearances, end-of-tenancy work and managed-building logistics — lifts, loading bays and podium car parks rather than driveways.",
       "Ring the centre and the picture changes: Victorian and Edwardian villas in Boyn Hill and along the Riverside, inter-war and post-war semis in Furze Platt, Belmont, Oldfield and Cox Green. Detached and semi-detached homes are still 53.7% of the stock, and their numbers have been falling as large plots are redeveloped or converted into flats — so a house clearance here is often the last step before a sale to a developer.",
-      `Then there is the working town: the Local Plan protects fourteen employment sites, from Vanwall Business Park and Maidenhead Office Park to the Cordwallis and Furze Platt industrial areas, and the town centre is being rebuilt around the Nicholson Quarter. All of it is priced the same way — by the load, from ${fromPriceText}, quoted from photos.`,
+      "Then there is the working town: the Local Plan protects fourteen employment sites, from Vanwall Business Park and Maidenhead Office Park to the Cordwallis and Furze Platt industrial areas, and the town centre is being rebuilt around the Nicholson Quarter. All of it is quoted the same way — from photos, or a free look round, before anything is booked.",
     ],
     image: img.clearedRoom, // <!-- REAL IMAGE PREFERRED -->
   },
   pricing: {
     heading: "How much does rubbish removal cost in Maidenhead?",
-    capsule: `${costSentence} A fourth-floor flat and a four-bedroom house are priced from the same table — the difference is how many loads, not a surcharge for stairs.`,
+    capsule: `${costSentence} A fourth-floor flat and a four-bedroom house are priced the same way — the difference is how much comes out, not a surcharge for stairs.`,
     note: "The Royal Borough's large-item collection takes up to five items from the front of the property on a Wednesday or Thursday, from £50 for one item to £80 for five. It cannot take anything from an upstairs flat without kerbside frontage, and refuses building waste, garden waste, sheds, soil, rubble and pianos.",
   },
   services: {
@@ -165,7 +165,7 @@ export const maidenhead: AreaPageData = {
     image: img.clearedSidePassage,
   },
   serviceLinks: {
-    intro: "All eight services run in Maidenhead at the published load prices. House clearance has a dedicated Maidenhead page; the rest link through to the main service pages.",
+    intro: "All eight services run in Maidenhead, priced the same way as anywhere else we cover. House clearance has a dedicated Maidenhead page; the rest link through to the main service pages.",
   },
   faq: {
     heading: "Maidenhead rubbish clearance — frequently asked questions",
@@ -177,7 +177,7 @@ export const maidenhead: AreaPageData = {
       },
       {
         question: "How much does rubbish removal cost in Maidenhead?",
-        answer: `From ${fromPriceText} for a quarter load (up to ${fromWeightText}) up to ${fullPriceText} for a full load (up to ${fullWeightText}), including the labour and licensed disposal. Send photos of each room, or the flat and its store cupboard, and we will tell you which load size fits before you commit.`,
+        answer: "It is quoted for the property rather than read off a list, with labour, transport and licensed disposal included. Send photos of each room, or the flat and its store cupboard, and we will give you a fixed figure before you commit. Wait and load is the one service sold at a published price, because it is priced by the load.",
       },
       {
         question: "Can you clear a flat in one of the blocks by the station with no street frontage?",

@@ -24,6 +24,7 @@ export const mainNav: NavItem[] = [
     href: "/service-areas",
     children: areas.map((a) => ({ label: a.name, href: a.path })),
   },
+  { label: "Prices", href: "/prices" },
   { label: "About Us", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -41,6 +42,7 @@ export const footerNav: {
     { label: "Home", href: "/" },
     { label: "Services", href: "/services" },
     { label: "Areas We Cover", href: "/service-areas" },
+    { label: "Prices", href: "/prices" },
     { label: "About Us", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],

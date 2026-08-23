@@ -5,7 +5,6 @@
 import { business } from "../business";
 import { areas, getArea, type Area } from "../areas";
 import { services, getService } from "../services";
-import { fromPriceText } from "../pricing";
 import { standardProofPoints, standardProcess } from "../servicePages/shared";
 import type { ProofPoint, ProcessStep, LocalServiceItem } from "./types";
 
@@ -55,8 +54,14 @@ export function areaServiceName(area: Area): string {
 
 export const areaServiceType = "Rubbish Clearance and Waste Removal";
 
-/** Lime tagline under every area H1. */
-export const priceAnchor = `Clearance from ${fromPriceText}`;
+/**
+ * Lime tagline under every area H1.
+ *
+ * It used to read "Clearance from £130". That price is a quarter load, not a clearance, and
+ * putting it under a heading like "Rubbish Removal Ascot" invited exactly the misreading the
+ * client asked us to remove. The load prices now live on /prices.
+ */
+export const heroTagline = "Free quotes, fixed before we start";
 
 /** Path a "house clearance" intent should route to for this area. */
 export function houseClearanceHref(area: Area): string {

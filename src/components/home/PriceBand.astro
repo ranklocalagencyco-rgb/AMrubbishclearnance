@@ -5,7 +5,11 @@
  *
  * The homepage is the entity page and the load table is the site's strongest citation asset,
  * so the four load prices appear here as a real <table> (extractable) rather than as prose.
- * Itemised extras and the per-ton rates stay on the service pages; this section links to them.
+ * Itemised extras and the per-ton rates live on /prices; this section links to them.
+ *
+ * The heading already says "Priced by the Load", which is the true claim — the numbers are what
+ * a load costs, not what a house clearance costs. That is why this band stayed when the load
+ * table came off the service pages (see src/data/pricesPage.ts).
  *
  * Copy lives in src/data/homepage.ts → pricingSection; every number comes from pricing.ts.
  */
@@ -14,12 +18,9 @@ import SectionHeading from "../SectionHeading.astro";
 import Button from "../Button.astro";
 import Icon from "../Icon.astro";
 import WhatsAppLink from "../WhatsAppLink.astro";
+import LoadPriceTable from "../LoadPriceTable.astro";
 import { pricingSection } from "../../data/homepage";
 import { primaryCta } from "../../data/navigation";
-import { loadPrices, formatGBP } from "../../data/pricing";
-
-const th = "px-3 md:px-4 py-3 text-left text-eyebrow text-slate font-bold";
-const td = "px-3 md:px-4 py-3.5 align-top";
 ---
 
 <Section bg="off-white" width="wide" id="pricing" aria-labelledby="pricing-heading">
@@ -34,40 +35,7 @@ const td = "px-3 md:px-4 py-3.5 align-top";
 
   <div class="mt-10 lg:mt-12 grid gap-8 lg:grid-cols-12 lg:gap-x-12 lg:items-start">
     <div class="min-w-0 lg:col-span-8" data-animate="fade-up">
-      <div class="overflow-hidden rounded-md border border-border bg-white shadow-card">
-        <div class="overflow-x-auto">
-          <table class="w-full min-w-[440px] text-[0.95rem] md:text-base">
-            <caption class="sr-only">Load prices, labour included and maximum weight</caption>
-            <thead class="bg-surface-muted border-b border-border">
-              <tr>
-                <th scope="col" class={th}>Load size</th>
-                <th scope="col" class={th}>Price</th>
-                <th scope="col" class={th}>Labour included</th>
-                <th scope="col" class={th}>Max weight</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-border">
-              {
-                loadPrices.map((row) => (
-                  <tr>
-                    <th scope="row" class:list={[td, "font-display font-semibold text-ink text-left whitespace-nowrap"]}>
-                      {row.label}
-                    </th>
-                    <td class:list={[td, "font-display font-semibold text-[1.125rem] text-green-deep tnum whitespace-nowrap"]}>
-                      {formatGBP(row.price)}
-                    </td>
-                    <td class:list={[td, "text-slate tnum"]}>{row.labour}</td>
-                    <td class:list={[td, "text-slate tnum"]}>{row.maxWeightKg.toLocaleString("en-GB")} kg</td>
-                  </tr>
-                ))
-              }
-            </tbody>
-          </table>
-        </div>
-        <p class="border-t border-border bg-off-white px-4 py-3 text-small text-slate">
-          Loading, transport and licensed disposal are included in every load price.
-        </p>
-      </div>
+      <LoadPriceTable />
     </div>
 
     <div class="min-w-0 lg:col-span-4" data-animate="fade-up" data-delay="0.1">

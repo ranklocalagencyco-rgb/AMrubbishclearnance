@@ -12,7 +12,7 @@
  * "leafy"/"sought-after"/"village" framing.
  */
 import { business } from "../business";
-import { fromPriceText, fromWeightText, fullPriceText, fullWeightText } from "../pricing";
+import { fromPriceText } from "../pricing";
 import { reg, costSentence, whyAccent } from "../servicePages/shared";
 import { img } from "../servicePages/images";
 import { areaProofPoints } from "./shared";
@@ -35,7 +35,7 @@ export const langley: AreaPageData = {
     paragraphs: [
       "Langley is three different jobs inside one suburb. Foxborough is 48% purpose-built flats and 44% socially rented; Langley Kedermister is 36.3% terraced with a mixed, largely Right-to-Buy tenure; Langley St Mary's is 36.8% semi-detached and 60.7% owner-occupied (Census 2021). The load size, the access and the customer change from one ward to the next.",
       "Slough is a unitary authority, so the same council collects the bins, runs Chalvey recycling centre and runs the waste transfer station. That makes the arithmetic unusually clear: a single bulky item is £54, five items are £95, and the council states plainly that it will not collect anything from inside your property.",
-      `Everything we do here is priced from the same table, from ${fromPriceText} a quarter load, and quoted from photos before we arrive. Whether it is a flat between tenancies, a semi being emptied for a sale or a unit coming to the end of a short lease, the price is set by how much comes out.`,
+      "Everything we do here is quoted from photos before we arrive. Whether it is a flat between tenancies, a semi being emptied for a sale or a unit coming to the end of a short lease, the price is set by how much comes out.",
     ],
     image: img.loadingWorkersAi, // <!-- AI ACCEPTABLE -->
   },
@@ -170,7 +170,7 @@ export const langley: AreaPageData = {
   },
   serviceLinks: {
     intro:
-      "All eight services run in Langley at the same published prices — domestic and commercial, single items to whole properties.",
+      "All eight services run in Langley, priced the same way as anywhere else we cover — domestic and commercial, single items to whole properties.",
   },
   faq: {
     heading: "Langley rubbish clearance — frequently asked questions",
@@ -182,7 +182,7 @@ export const langley: AreaPageData = {
       },
       {
         question: "How much does rubbish removal cost in Langley?",
-        answer: `From ${fromPriceText} for a quarter load (up to ${fromWeightText}) to ${fullPriceText} for a full load (up to ${fullWeightText}), with labour and licensed disposal included. A one-bedroom flat is typically a quarter load; a three-bedroom semi with a garage is usually two or more.`,
+        answer: "It is quoted from photos or a free look round, with labour, transport and licensed disposal included and nothing added on the day. A one-bedroom flat is typically a quarter load; a three-bedroom semi with a garage is usually two or more. Wait and load is the one service sold at a published price.",
       },
       {
         question: "Can I take a van-load to Chalvey recycling centre myself?",

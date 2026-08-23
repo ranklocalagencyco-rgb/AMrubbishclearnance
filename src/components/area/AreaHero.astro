@@ -15,7 +15,7 @@ import WhatsAppLink from "../WhatsAppLink.astro";
 import type { Crumb } from "../service/Breadcrumbs.astro";
 import { business } from "../../data/business";
 import { primaryCta } from "../../data/navigation";
-import { priceAnchor } from "../../data/areaPages/shared";
+import { heroTagline } from "../../data/areaPages/shared";
 import type { Area } from "../../data/areas";
 import type { AreaPageData } from "../../data/areaPages/types";
 
@@ -37,7 +37,7 @@ const { area, hero, crumbs, eyebrow, heading, tagline } = Astro.props;
   crumbs={crumbs}
   eyebrow={eyebrow ?? `${area.county} · Rubbish clearance`}
   heading={heading ?? area.pageTitle}
-  tagline={tagline ?? `${priceAnchor}.`}
+  tagline={tagline ?? `${heroTagline}.`}
   lead={hero.lead}
   image={{ src: hero.image.src, alt: hero.image.alt, position: hero.image.position ?? "center" }}
   primaryCta={{ label: primaryCta.label, href: primaryCta.href }}

@@ -3,7 +3,7 @@ import { img } from "./images";
 import { pairs } from "../gallery";
 import { areaLinks, standardProcess, standardProofPoints, notAcceptedStandard, reg } from "./shared";
 import { business } from "../business";
-import { fromPriceText, fullPriceText, fromWeightText, fullWeightText } from "../pricing";
+import { fromPriceText } from "../pricing";
 
 export const houseClearance: ServicePageData = {
   slug: "house-clearance",
@@ -15,7 +15,7 @@ export const houseClearance: ServicePageData = {
     eyebrow: "House clearance · Windsor and Berkshire",
     heading: "House Clearance Windsor",
     lead: "Full and part house clearances across Windsor, Berkshire and around 30 miles beyond, carried out by a licensed, insured local team. We do the lifting, the loading and the responsible disposal, whether you are clearing one room or a whole home.",
-    priceAnchor: `Clearance from ${fromPriceText}`,
+    priceAnchor: "Free quotes, fixed before we start",
     image: img.residentialRefurbBefore,
   },
   need: {
@@ -31,17 +31,20 @@ export const houseClearance: ServicePageData = {
   },
   pricing: {
     heading: "How much does house clearance cost?",
-    capsule: `House clearance is priced by the load, from ${fromPriceText} for a quarter load to ${fullPriceText} for a full load, with loading and disposal included. A full house usually needs more than one load, so send us photos and we will quote the whole job before we start.`,
+    capsule:
+      "A house clearance is quoted for the house, not read off a list. Send photos of each room, the loft, the garage and the shed, or ask for a free walk-round, and you get one fixed figure covering labour, loading, transport and licensed disposal.",
     variant: "standard",
-    note: "A full house clearance is priced by the number of loads. Send photos of each room and we will tell you how many to expect, with no obligation.",
+    typical:
+      "A one-bedroom property is usually a single load; a three-bedroom house normally needs more than one. That is why we look before we price — it costs you nothing and it is the only way to give you a figure that holds.",
+    note: "Photos are enough for most houses. If it is easier, we will come and walk round — free, and with no obligation to book.",
   },
   included: {
     heading: "What is included in a house clearance?",
     intro: "Everything below is carried out, loaded and disposed of by us. Tell us what is staying and we work around it.",
     rows: [
       { item: "Furniture", details: "Sofas, beds, wardrobes, tables, chairs and chests of drawers, dismantled where needed to get them out." },
-      { item: "Mattresses", details: "Single, double, queen and king mattresses. An itemised surcharge applies (see the pricing table)." },
-      { item: "White goods", details: "Fridges, freezers, washing machines, cookers and dishwashers, with the fridge and freezer surcharge shown in the pricing table." },
+      { item: "Mattresses", details: "Single, double, queen and king mattresses. An itemised surcharge applies, listed on our price list." },
+      { item: "White goods", details: "Fridges, freezers, washing machines, cookers and dishwashers, with the fridge and freezer surcharge shown on our price list." },
       { item: "Carpets and flooring", details: "Lifted carpets, underlay and loose laminate." },
       { item: "Boxes, bags and general contents", details: "Kitchenware, books, clothing, bric-a-brac and bagged household waste." },
       { item: "Loft, garage and shed contents", details: "Stored items, tools, bikes and garden equipment." },
@@ -94,11 +97,12 @@ export const houseClearance: ServicePageData = {
     items: [
       {
         question: "How much does house clearance cost in Windsor?",
-        answer: `House clearance costs from ${fromPriceText} for a quarter load (up to ${fromWeightText}) to ${fullPriceText} for a full load (up to ${fullWeightText}), with loading and disposal included. A typical three-bedroom house needs more than one load, so we quote the whole job from your photos before we start.`,
+        answer:
+          "There is no fixed price for a house clearance, because no two houses hold the same amount. We quote each one individually from photos or a free walk-round, and the figure covers labour, loading, transport and licensed disposal. A one-bedroom property is usually a single load; a three-bedroom house normally needs more than one. Only our wait and load service is sold at a published price, because it is sold by the load.",
       },
       {
         question: "How long does it take to clear a house?",
-        answer: "It depends on the number of loads. Each load price includes a set loading time (shown in the pricing table), and a full house that needs several loads is usually planned as a day. Volume, stairs and parking all change the pace, so we confirm timing when we quote from your photos.",
+        answer: "It depends on how much is coming out. A single room or a garage is often a couple of hours; a full house that needs several loads is usually planned as a day. Volume, stairs and parking all change the pace, so we confirm the timing in writing when we quote.",
         confirm: true,
       },
       {

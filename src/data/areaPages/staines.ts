@@ -10,7 +10,7 @@
  * "affluent"/"leafy" framing, or any handling of flood-contaminated or hazardous waste.
  */
 import { business } from "../business";
-import { fromPriceText, fromWeightText, fullPriceText, fullWeightText } from "../pricing";
+import { fromPriceText } from "../pricing";
 import { reg, costSentence, whyAccent } from "../servicePages/shared";
 import { img } from "../servicePages/images";
 import { areaProofPoints } from "./shared";
@@ -33,7 +33,7 @@ export const staines: AreaPageData = {
     paragraphs: [
       "In the centre and along the London Road corridor, most clearances are flats: purpose-built blocks, apartments in converted office buildings on Church Street, Market Square and London Road, and new schemes at Eden Grove and the old telephone exchange on Elmsleigh Road. The customers are usually landlords, letting agents and block managers, and the constraint is rarely the volume — it is the lift, the loading bay and the hours.",
       "South of the railway, Staines South is a suburb of 1930s to 1960s semi-detached houses — 53.4% of its homes — where the work is garages, lofts, sheds and pre-extension clear-outs. Along the river, Riverside and Laleham is older and settled: 43.1% of households own outright and 22.6% of residents are 65 or over, so whole-house clearances after a downsizing move or a bereavement are the norm.",
-      `Then there is the commercial side — Spelthorne's principal retail centre, two designated employment areas and the office parks on The Causeway towards M25 Junction 13. Everything is priced from the same table, from ${fromPriceText} a quarter load, and quoted from photos.`,
+      "Then there is the commercial side — Spelthorne's principal retail centre, two designated employment areas and the office parks on The Causeway towards M25 Junction 13. Everything is quoted the same way — from photos, or a free look round if that is easier.",
     ],
     image: img.tenancyWorkerAi, // <!-- AI ACCEPTABLE -->
   },
@@ -166,7 +166,7 @@ export const staines: AreaPageData = {
     image: img.loadingBay,
   },
   serviceLinks: {
-    intro: "All eight services run in Staines-upon-Thames at the same published prices — domestic and commercial, single items to whole buildings.",
+    intro: "All eight services run in Staines-upon-Thames, priced the same way as anywhere else we cover — domestic and commercial, single items to whole buildings.",
   },
   faq: {
     heading: "Staines rubbish clearance — frequently asked questions",
@@ -178,7 +178,7 @@ export const staines: AreaPageData = {
       },
       {
         question: "How much does rubbish removal cost in Staines?",
-        answer: `From ${fromPriceText} for a quarter load (up to ${fromWeightText}) to ${fullPriceText} for a full load (up to ${fullWeightText}), with labour and licensed disposal included. A one-bedroom flat is typically a quarter load; a three-bedroom house with a garage is usually two or more.`,
+        answer: "It is quoted from photos or a free look round, with labour, transport and licensed disposal included and nothing added on the day. A one-bedroom flat is typically a quarter load; a three-bedroom house with a garage is usually two or more. Wait and load is the one service sold at a published price.",
       },
       {
         question: "Can you clear a shop or a flat on the High Street?",

@@ -18,7 +18,7 @@
  * advice on planning, conservation areas or Green Belt.
  */
 import { business } from "../business";
-import { fromPriceText, fromWeightText, fullPriceText, fullWeightText } from "../pricing";
+import { fromPriceText } from "../pricing";
 import { reg, costSentence, whyAccent } from "../servicePages/shared";
 import { img } from "../servicePages/images";
 import { areaProofPoints } from "./shared";
@@ -41,7 +41,7 @@ export const sunningdale: AreaPageData = {
     paragraphs: [
       "Surrey County Council's community recycling centres are for Surrey residents only. On a first visit you have to produce a driving licence, a council tax bill, a recent utility bill or a V5 logbook, and staff issue a window sticker to be shown every time after that. Bringing anything in a van, a pickup or on a trailer needs a separate permit, and those permits are valid at just nine sites — Camberley, Earlswood, Epsom, Guildford, Leatherhead, Lyne, Shepperton, Witley and Woking. Sunningdale is in the Royal Borough of Windsor and Maidenhead, so none of that applies to it: the county line, not the mileage, is what closes those gates.",
       "Which leaves the borough's own household waste site at the far end of the borough, a van permit for every visit, and a return trip along the A30 through a level crossing. For a car boot of garden waste that is an afternoon. For a garage, a loft or a house it is not a plan at all.",
-      `So we price by the load, from ${fromPriceText} a quarter load, quoted from photographs before anything is booked. We load it, we carry it, and the disposal is documented under a public waste carrier registration — no residency checks, no permits and no stickers.`,
+      "So we quote from photographs before anything is booked. We load it, we carry it, and the disposal is documented under a public waste carrier registration — no residency checks, no permits and no stickers.",
     ],
     image: img.parkingAccess, // <!-- REAL IMAGE PREFERRED -->
   },
@@ -176,7 +176,7 @@ export const sunningdale: AreaPageData = {
   },
   serviceLinks: {
     intro:
-      "All eight services run in Sunningdale at the same published prices — domestic and commercial, single items to whole properties.",
+      "All eight services run in Sunningdale, priced the same way as anywhere else we cover — domestic and commercial, single items to whole properties.",
   },
   faq: {
     heading: "Sunningdale rubbish clearance — frequently asked questions",
@@ -184,7 +184,7 @@ export const sunningdale: AreaPageData = {
     items: [
       {
         question: "How much does rubbish removal cost in Sunningdale?",
-        answer: `From ${fromPriceText} for a quarter load (up to ${fromWeightText}) to ${fullPriceText} for a full load (up to ${fullWeightText}), with labour and licensed disposal included. A flat is often a quarter or half load; a house with a loft and a garage is usually several.`,
+        answer: "It is quoted from photographs or a free look round, with labour, transport and licensed disposal included and the figure fixed before we start. A flat is often a quarter or half load; a house with a loft and a garage is usually several. Wait and load is the one service sold at a published price.",
       },
       {
         question: "Can I take my own waste to a recycling centre in Surrey?",

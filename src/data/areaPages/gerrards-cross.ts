@@ -19,7 +19,7 @@
  * collapse or other local news events.
  */
 import { business } from "../business";
-import { fromPriceText, fromWeightText, fullPriceText, fullWeightText } from "../pricing";
+import { fromPriceText } from "../pricing";
 import { reg, costSentence, whyAccent } from "../servicePages/shared";
 import { img } from "../servicePages/images";
 import { areaProofPoints } from "./shared";
@@ -42,7 +42,7 @@ export const gerrardsCross: AreaPageData = {
     paragraphs: [
       "This is a town of large detached houses — 57.2% of the ward — that are owned rather than rented, with 39.1% of households owning outright and barely any council stock at all (0.4%). The town's own neighbourhood plan describes a relatively high proportion of retired residents, and at the 2021 Census 40.7% of people were economically inactive, retired or not seeking work. Houses like that come with a loft, a garage, a shed and thirty years of things put somewhere useful.",
       "Very little new gets built. The plan records 287 completions since 2010 against an allocation of at least 280 by 2026, a five-year housing land supply of just 2.7 years for the old district, and Green Belt preventing growth to the west and east. When a family wants more space here, the answer is usually a refurbishment or a replacement of what is already there — which is a strip-out, not a skip full of packaging.",
-      `So we price by the load rather than by the item, from ${fromPriceText} a quarter load, quoted from photographs before anything is booked. We do the carrying, and the disposal is documented under a public waste carrier registration.`,
+      "So we quote on what comes out rather than counting items, from photographs or a free look round, before anything is booked. We do the carrying, and the disposal is documented under a public waste carrier registration.",
     ],
     image: img.loadedBulky, // <!-- REAL IMAGE PREFERRED -->
   },
@@ -177,7 +177,7 @@ export const gerrardsCross: AreaPageData = {
   },
   serviceLinks: {
     intro:
-      "All eight services run in Gerrards Cross at the same published prices — domestic and commercial, single items to whole properties.",
+      "All eight services run in Gerrards Cross, priced the same way as anywhere else we cover — domestic and commercial, single items to whole properties.",
   },
   faq: {
     heading: "Gerrards Cross rubbish clearance — frequently asked questions",
@@ -185,7 +185,7 @@ export const gerrardsCross: AreaPageData = {
     items: [
       {
         question: "How much does rubbish removal cost in Gerrards Cross?",
-        answer: `From ${fromPriceText} for a quarter load (up to ${fromWeightText}) to ${fullPriceText} for a full load (up to ${fullWeightText}), with labour and licensed disposal included. The price is set by volume, so a large house costs what it costs in loads — not more because of the postcode.`,
+        answer: "It is quoted from photographs or a free look round, with labour, transport and licensed disposal included. The price follows how much comes out, so a large house costs what it costs — not more because of the postcode. Wait and load is the one service sold at a published price, because it is priced by the load.",
       },
       {
         question: "Can you clear a whole house including the loft, garage and outbuildings?",

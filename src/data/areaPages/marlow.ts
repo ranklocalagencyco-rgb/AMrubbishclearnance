@@ -17,7 +17,7 @@
  * buildings or flood insurance, or regatta/restaurant/"picturesque"/"affluent" framing.
  */
 import { business } from "../business";
-import { fromPriceText, fromWeightText, fullPriceText, fullWeightText } from "../pricing";
+import { fromPriceText } from "../pricing";
 import { reg, costSentence, whyAccent } from "../servicePages/shared";
 import { img } from "../servicePages/images";
 import { areaProofPoints } from "./shared";
@@ -40,7 +40,7 @@ export const marlow: AreaPageData = {
     paragraphs: [
       "Marlow is a town of large, settled, owner-occupied homes: 34.6% detached, 72.6% owned and just 3.2% overcrowded. That combination — space to store things and no reason to move — is what produces whole-house clearances rather than single-item collections. The trigger is usually a sale, a downsize or an estate, and the volume is in the parts of the house nobody has emptied for twenty years.",
       "Outside is the other half of the work. Plots here are generous and back onto the river, the fields or the woods at Marlow Bottom, so sheds, greenhouses, fence runs, decking and turf come out alongside the house. At the recycling centre a whole shed is charged at £25.20 and a 25-litre bag of rubble or a fence panel at £4.20 each, which is why a garden reset is normally cheaper cleared by the load.",
-      `Then there is the town itself: independent shops on the High Street with flats above them, and business units on Fieldhouse Lane with full-height loading doors. Everything is priced from the same table, from ${fromPriceText} a quarter load, and quoted from photos before we book.`,
+      "Then there is the town itself: independent shops on the High Street with flats above them, and business units on Fieldhouse Lane with full-height loading doors. Everything is quoted the same way — from photos, or a free look round, before we book.",
     ],
     image: img.gardenWorkersAi, // <!-- AI ACCEPTABLE -->
   },
@@ -175,7 +175,7 @@ export const marlow: AreaPageData = {
   },
   serviceLinks: {
     intro:
-      "All eight services run in Marlow at the same published prices — domestic and commercial, single items to whole properties.",
+      "All eight services run in Marlow, priced the same way as anywhere else we cover — domestic and commercial, single items to whole properties.",
   },
   faq: {
     heading: "Marlow rubbish clearance — frequently asked questions",
@@ -187,7 +187,7 @@ export const marlow: AreaPageData = {
       },
       {
         question: "How much does rubbish removal cost in Marlow?",
-        answer: `From ${fromPriceText} for a quarter load (up to ${fromWeightText}) to ${fullPriceText} for a full load (up to ${fullWeightText}), with labour and licensed disposal included. A garage clear-out is often a half load; a whole house with a loft and outbuildings is usually several.`,
+        answer: "It is quoted from photos or a free look round, with labour, transport and licensed disposal included and the figure fixed before we start. A garage clear-out is often a half load; a whole house with a loft and outbuildings is usually several. Wait and load is the one service sold at a published price.",
       },
       {
         question: "Can your vehicle cross Marlow Bridge?",

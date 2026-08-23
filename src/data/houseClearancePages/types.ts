@@ -48,6 +48,12 @@ export interface HouseClearancePageData {
     description: string;
   };
   hero: {
+    /**
+     * The visible H1. Defaults to meta.title, which is right whenever the SEO title is a clean
+     * service-and-place phrase. Set it when the title carries a price hook that must not appear
+     * as a heading — the page states it is quoted after a survey, so the H1 cannot say "from".
+     */
+    heading?: string;
     /** Exactly two sentences, leading with this town's dominant house-clearance driver. */
     lead: string;
     /** Full-bleed PageHero band, roughly 2.3:1 — a 3:4 photograph shows about a third of its
@@ -69,6 +75,8 @@ export interface HouseClearancePageData {
     capsule: string;
     /** One-sentence estate-expense note with a solicitor caveat (shared.ts). */
     note: string;
+    /** Sizing line under the survey band (PricingQuote). Client-confirmed facts only. */
+    typical?: string;
   };
   included: {
     /** The primary AI citation target on the page. */

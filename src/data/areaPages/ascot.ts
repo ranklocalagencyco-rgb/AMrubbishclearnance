@@ -7,7 +7,7 @@
  * verified), flood risk (not material), drive times, tip charges at Stafferton Way (not verified).
  */
 import { business } from "../business";
-import { fromPriceText, fromWeightText, fullPriceText, fullWeightText } from "../pricing";
+import { fromPriceText } from "../pricing";
 import { reg, costSentence, whyAccent } from "../servicePages/shared";
 import { img } from "../servicePages/images";
 import { areaProofPoints } from "./shared";
@@ -30,13 +30,13 @@ export const ascot: AreaPageData = {
     paragraphs: [
       "The Neighbourhood Plan only allows low-density detached houses on their own plots across the leafy parts of Ascot, so a typical clearance covers more rooms, a garage, a loft and garden buildings than it would in a terrace or a flat. Many houses sit well back from the road behind drives and hedges, which makes the carry to the vehicle part of the job.",
       "There is a second strand of work around the station, Ascot High Street and the new schemes at Heatherwood, Ascot Gardens and St George's Lane: flats between tenancies, furniture that will not fit a smaller home, and moving-in waste. Around 17.6% of the ward's homes are purpose-built flats and 18.2% are privately rented.",
-      `Whichever end of the move you are at, the price is the same published load rate, from ${fromPriceText} for a quarter load. Send photos and we will tell you how many loads your Ascot property needs before anything is booked.`,
+      "Whichever end of the move you are at, the job is quoted the same way: from photos you send us, or a free look round. We tell you what your Ascot property will cost, in writing, before anything is booked.",
     ],
     image: img.houseWorkerAi, // <!-- AI ACCEPTABLE -->
   },
   pricing: {
     heading: "How much does rubbish removal cost in Ascot?",
-    capsule: `${costSentence} Set-back houses with long drives are priced from the same table; tell us about the drive so we send the right crew.`,
+    capsule: `${costSentence} Set-back houses with long drives are quoted the same way; tell us about the drive so we send the right crew.`,
     note: "The Royal Borough's large-item collection takes up to five items from the front of the property for £50 to £80 (from 1 April 2026). For anything carried from inside, or for garden and building waste it does not accept, a load price usually works out simpler.",
   },
   services: {
@@ -163,7 +163,7 @@ export const ascot: AreaPageData = {
     image: img.clearedExterior,
   },
   serviceLinks: {
-    intro: "Every service we run is available in Ascot at the same published prices. House clearance has its own Ascot page; the rest link to the main service pages.",
+    intro: "Every service we run is available in Ascot, priced the same way as anywhere else we cover. House clearance has its own Ascot page; the rest link to the main service pages.",
   },
   faq: {
     heading: "Ascot rubbish clearance — frequently asked questions",
@@ -175,7 +175,7 @@ export const ascot: AreaPageData = {
       },
       {
         question: "How much does rubbish removal cost in Ascot?",
-        answer: `Loads start at ${fromPriceText} for a quarter load (up to ${fromWeightText}) and run to ${fullPriceText} for a full load (up to ${fullWeightText}), with loading and disposal included. A set-back house with a long gravel drive is priced from the same table; we just plan a larger crew.`,
+        answer: "We quote each Ascot job on what is actually coming out, from photos or a free look round, with loading, transport and licensed disposal in the figure and nothing added on the day. A set-back house with a long gravel drive is quoted the same way; we just plan a larger crew. Wait and load is the one service sold at a published price, because it is sold by the load.",
       },
       {
         question: "Is the council's large-item collection cheaper than a private clearance in Ascot?",

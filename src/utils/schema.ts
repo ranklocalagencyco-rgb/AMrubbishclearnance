@@ -346,6 +346,32 @@ export function servicePageSchema(opts: {
   return buildGraph(nodes);
 }
 
+/**
+ * Price list page: WebPage + BreadcrumbList + FAQPage.
+ *
+ * No Offer, PriceSpecification or priceRange. Only wait and load maps onto a published figure;
+ * every other service is quoted after a survey, and marking those up as offers with a price
+ * would restate on the page exactly the claim this page exists to remove.
+ */
+export function pricesPageSchema(opts: {
+  url: string;
+  pageName: string;
+  description: string;
+  crumbs: BreadcrumbItem[];
+  faqs: FaqInput[];
+  primaryImage?: string;
+}): SchemaNode {
+  const breadcrumb = buildBreadcrumb(opts.crumbs);
+  return buildGraph([
+    buildWebPage(opts.url, opts.pageName, opts.description, {
+      breadcrumbId: breadcrumb["@id"] as string,
+      primaryImage: opts.primaryImage,
+    }),
+    breadcrumb,
+    buildFAQPage(opts.url, opts.faqs),
+  ]);
+}
+
 /** About page: AboutPage + BreadcrumbList. */
 export function aboutPageSchema(description: string): SchemaNode {
   const crumbs: BreadcrumbItem[] = [

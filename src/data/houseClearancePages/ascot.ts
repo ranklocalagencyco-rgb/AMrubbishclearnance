@@ -20,7 +20,7 @@ import {
   relatedLocalLinks,
   walkthroughNote,
 } from "./shared";
-import { fromPriceText, fullPriceText, fromWeightText, fullWeightText } from "../pricing";
+import { fromPriceText } from "../pricing";
 
 export const ascotHouseClearance: HouseClearancePageData = {
   slug: "ascot",
@@ -29,6 +29,9 @@ export const ascotHouseClearance: HouseClearancePageData = {
     description: `House clearance in Ascot from ${fromPriceText} a load. Licensed waste carrier for detached houses, lofts, garages and outbuildings, probate and pre-sale.`,
   },
   hero: {
+    // meta.title carries the "from £130" SERP hook; the H1 must not, because this page is
+    // priced after a survey. See src/data/pricesPage.ts.
+    heading: "House Clearance Ascot",
     lead: "House clearances in Ascot are usually large ones: detached houses on generous plots, with lofts, garages and outbuildings that have been filling up for decades. We clear the whole property or one room at a time, as a licensed waste carrier working across Ascot, North Ascot, South Ascot and Sunninghill.",
     image: img.fullGarageBefore,
   },
@@ -46,7 +49,10 @@ export const ascotHouseClearance: HouseClearancePageData = {
   },
   pricing: {
     heading: "How much does house clearance cost in Ascot?",
-    capsule: `House clearance in Ascot is priced by the volume that leaves the property, not by the number of rooms. A quarter load is ${fromPriceText} (up to ${fromWeightText}) and a full load is ${fullPriceText} (up to ${fullWeightText}), with labour, loading and licensed disposal included.`,
+    capsule:
+      "House clearance in Ascot is quoted for the property, not read off a list. Send photographs of the rooms, the loft and the outbuildings, or ask us to come and look, and you get one fixed figure covering labour, loading, transport and licensed disposal.",
+    typical:
+      "A large detached house with a full loft and garage normally takes more than one load, which is exactly why we look before we price. The survey is free and there is no obligation to book.",
     note: estateExpenseNote,
   },
   included: {
@@ -191,7 +197,8 @@ export const ascotHouseClearance: HouseClearancePageData = {
     items: [
       {
         question: "How much does it cost to clear a large detached house in Ascot?",
-        answer: `It is priced by volume, from ${fromPriceText} for a quarter load up to ${fullPriceText} for a full load, with labour, loading and disposal included. A large detached house with a full loft and garage usually takes more than one load, so send photographs or ask for a walkthrough and we will price the whole property before anyone starts.`,
+        answer:
+          "There is no fixed price for an Ascot house clearance, because no two houses hold the same amount. We quote each one after a free walkthrough or from your photographs, and the figure covers labour, loading, transport and licensed disposal. A large detached house with a full loft and garage usually takes more than one load, so we price the whole property before anyone starts rather than quoting a room and adding to it later.",
       },
       {
         question: "Do you clear garages, sheds and summer houses as well as the house?",

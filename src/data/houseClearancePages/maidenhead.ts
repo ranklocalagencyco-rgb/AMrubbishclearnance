@@ -27,7 +27,7 @@ import {
   relatedService,
   walkthroughNote,
 } from "./shared";
-import { fromPriceText, fullPriceText, fromWeightText, fullWeightText } from "../pricing";
+import { fromPriceText } from "../pricing";
 
 export const maidenheadHouseClearance: HouseClearancePageData = {
   slug: "maidenhead",
@@ -53,7 +53,10 @@ export const maidenheadHouseClearance: HouseClearancePageData = {
   },
   pricing: {
     heading: "How much does house clearance cost in Maidenhead?",
-    capsule: `Whether it is a flat or a house, the price follows the volume that leaves the property. A quarter load is ${fromPriceText} (up to ${fromWeightText}) and a full load is ${fullPriceText} (up to ${fullWeightText}), with labour, loading and licensed disposal included — a one-bedroom flat is often a single load, a family house usually more.`,
+    capsule:
+      "Whether it is a flat or a house, we quote on what actually leaves the property — from photographs you send us, or a free walkthrough. The figure covers labour, loading, transport and licensed disposal, and it is fixed in writing before we start.",
+    typical:
+      "A one-bedroom flat is often a single load; a family house with a loft and a garage usually needs several. Send photographs of each room and we will tell you which before you commit to anything.",
     note: estateExpenseNote,
   },
   included: {
@@ -197,7 +200,8 @@ export const maidenheadHouseClearance: HouseClearancePageData = {
     items: [
       {
         question: "Does a flat cost less to clear than a house?",
-        answer: `Usually yes, because the price follows volume: a one-bedroom flat is often a single load from ${fromPriceText}, while a family house with a loft and garage normally needs several and can reach ${fullPriceText} a load. Access does not change the load price, but a long stair carry can add labour time, which is charged in ten-minute blocks.`,
+        answer:
+          "Usually yes, because the price follows how much comes out: a one-bedroom flat is often a single load, while a family house with a loft and garage normally needs several. A long stair carry adds time rather than a surcharge, and it is counted in the quote you agree before we start, not added on the day.",
       },
       {
         question: "What if the lift is small, or out of service on the day?",

@@ -1,0 +1,105 @@
+---
+// PRICING: every figure comes from src/data/pricing.ts via src/data/pricesPage.ts — never type a price here.
+/**
+ * PriceMatrix — every service against a price, grouped, in the layout the client asked for:
+ * Service · Price (from) · Basis, with "£Quote" against anything priced after a survey.
+ *
+ * Each service row links to its own page, so this is also the internal-linking hub for the
+ * eight services. Rows without a slug (single items, hardcore, soil) are plain labels.
+ *
+ * Deliberately NOT a single table: the group headings ("Household clearance", "Business and
+ * trade") are the information — they tell a reader which pricing model applies to them before
+ * they read a number. One table with a category column would bury that.
+ */
+import { QUOTE, type PriceGroup } from "../data/pricesPage";
+import { getService } from "../data/services";
+
+export interface Props {
+  groups: PriceGroup[];
+  footnote: string;
+}
+const { groups, footnote } = Astro.props;
+
+const th = "px-3 md:px-5 py-3 text-left text-eyebrow text-slate font-bold";
+const td = "px-3 md:px-5 py-4 align-top";
+
+/** Resolve a row to its display label and optional href. */
+const resolve = (row: PriceGroup["rows"][number]) => {
+  if (!row.slug) return { label: row.label ?? "", href: undefined };
+  const service = getService(row.slug);
+  if (!service) throw new Error(`PriceMatrix: unknown service slug "${row.slug}".`);
+  return { label: row.label ?? service.title, href: service.path };
+};
+---
+
+<div class="space-y-8 md:space-y-10">
+  {
+    groups.map((group, index) => (
+      <div data-animate="fade-up" data-delay={`${index * 0.06}`}>
+        <div class="overflow-hidden rounded-md border border-border bg-white shadow-card">
+          <div class="border-b border-border bg-surface-muted px-4 md:px-5 py-4">
+            <h3 class="font-display font-semibold text-[1.15rem] text-ink">{group.title}</h3>
+            <p class="mt-1.5 text-small text-slate max-w-[70ch]">{group.intro}</p>
+          </div>
+
+          <div class="overflow-x-auto">
+            {/*
+              * table-fixed with an explicit colgroup, because these are four stacked tables and
+              * an auto layout sizes each one to its own longest cell — the Price and Basis columns
+              * would then start at a different x in every group, which reads as sloppy.
+              */}
+            <table class="w-full table-fixed text-[0.95rem] md:text-base">
+              <caption class="sr-only">{group.title} — service, price and how it is priced</caption>
+              <colgroup>
+                <col class="w-[38%]" />
+                <col class="w-[27%]" />
+                <col class="w-[35%]" />
+              </colgroup>
+              <thead class="border-b border-border">
+                <tr>
+                  <th scope="col" class={th}>Service</th>
+                  <th scope="col" class={th}>Price (from)</th>
+                  <th scope="col" class={th}>Basis</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                {group.rows.map((row) => {
+                  const { label, href } = resolve(row);
+                  return (
+                    <tr>
+                      <th scope="row" class:list={[td, "text-left font-display font-semibold text-ink"]}>
+                        {href ? (
+                          <a
+                            href={href}
+                            class="underline-offset-[0.2em] decoration-[1.5px] hover:underline hover:text-green-deep rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-deep"
+                          >
+                            {label}
+                          </a>
+                        ) : (
+                          label
+                        )}
+                      </th>
+                      <td
+                        class:list={[
+                          td,
+                          "font-display font-semibold text-[1.05rem] md:text-[1.125rem] text-green-deep",
+                          /* Only real figures get tabular alignment; "£Quote" is a word. */
+                          row.price !== QUOTE && "tnum",
+                        ]}
+                      >
+                        {row.price}
+                      </td>
+                      <td class:list={[td, "text-slate"]}>{row.basis}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    ))
+  }
+
+  <p class="text-small leading-relaxed text-slate max-w-[80ch]" data-animate="fade-up">{footnote}</p>
+</div>

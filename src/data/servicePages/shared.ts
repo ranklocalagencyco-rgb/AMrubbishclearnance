@@ -4,7 +4,6 @@
  */
 import { business } from "../business";
 import { getArea } from "../areas";
-import { fromPriceText, fromPrice, fullLoad, formatGBP } from "../pricing";
 import type { AreaLink, ProofPoint, ProcessStep } from "./types";
 
 export const reg = business.wasteCarrierRegistration;
@@ -12,8 +11,14 @@ export const reg = business.wasteCarrierRegistration;
 /** One-sentence trust line used in heroes and capsules. */
 export const trustSentence = `We are a licensed waste carrier (registration ${reg}, which you can check on the Environment Agency public register) and fully insured.`;
 
-/** One-sentence cost line for capsules and FAQ answers. */
-export const costSentence = `Prices start at ${fromPriceText} for a ${fromPrice.name} (up to ${fromPrice.maxWeightKg} kg) and rise to ${formatGBP(fullLoad.price)} for a ${fullLoad.name} (up to ${fullLoad.maxWeightKg.toLocaleString("en-GB")} kg), with loading and disposal included.`;
+/**
+ * One-sentence cost line for capsules and FAQ answers on work that is priced after a survey,
+ * which is everything except wait and load. It deliberately quotes no figure: the published
+ * load prices describe a load, not a house, and repeating them here is what the client asked
+ * us to stop doing. The numbers live on /prices — see src/data/pricesPage.ts.
+ */
+export const costSentence =
+  "We price each job individually, from photos you send us or a free walk-round, and you get one fixed figure in writing before anything is moved — labour, loading, transport and licensed disposal included.";
 
 /** Lime second line of every "Why choose AM" heading — allowed facts only. */
 export const whyAccent = "Licensed, insured and local.";

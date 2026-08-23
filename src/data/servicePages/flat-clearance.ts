@@ -2,7 +2,7 @@ import type { ServicePageData } from "./types";
 import { img } from "./images";
 import { areaLinks, standardProofPoints, notAcceptedStandard, reg } from "./shared";
 import { business } from "../business";
-import { fromPriceText, fullPriceText, fromWeightText, fullWeightText, mattressPrice, sofaPrice, extraLabourPrice } from "../pricing";
+import { fromPriceText, fromWeightText, mattressPrice, sofaPrice, extraLabourPrice } from "../pricing";
 
 export const flatClearance: ServicePageData = {
   slug: "flat-clearance",
@@ -14,7 +14,7 @@ export const flatClearance: ServicePageData = {
     eyebrow: "Flat clearance · Apartments and maisonettes",
     heading: "Flat Clearance Windsor",
     lead: "Flats, apartments and maisonettes cleared across Windsor, Berkshire and around 30 miles beyond by a licensed, insured local team who are used to stairs, lifts, shared entrances and tight parking. Carrying and loading are included in every load price, with any extra labour charged only at the published rate.",
-    priceAnchor: `Clearance from ${fromPriceText}`,
+    priceAnchor: "Free quotes, fixed before we start",
     image: img.mixedHouseholdPile,
   },
   need: {
@@ -30,16 +30,19 @@ export const flatClearance: ServicePageData = {
   },
   pricing: {
     heading: "How much does flat clearance cost?",
-    capsule: `Flat clearance is priced by the load, from ${fromPriceText} for a quarter load (up to ${fromWeightText}) to ${fullPriceText} for a full load (up to ${fullWeightText}), with carrying, loading and disposal included. Most flats fall in the quarter-to-half-load range, and mattresses and sofas carry the itemised surcharges shown below.`,
+    capsule:
+      "Every flat is quoted individually, from photos on WhatsApp or a free look round. The figure covers carrying — however many floors — loading, transport and licensed disposal, and it is fixed in writing before we start.",
     variant: "standard",
-    note: "Carrying from upper floors is part of the loading time included in each load price. If a difficult access job runs past that time, extra labour is charged at the published rate, agreed with you first.",
+    typical:
+      "Most flats come out in a quarter to a half load: a bed, a sofa, a wardrobe, a few bags and the kitchen cupboards. Tell us the floor, the lift and the parking and we can usually price it from photos alone.",
+    note: "Carrying from upper floors is part of the price we quote, not an extra added on the day. If access is genuinely difficult we say so in the quote, before you book.",
   },
   included: {
     heading: "What is included in a flat clearance?",
     intro: "Carrying from the flat to the vehicle is part of the price, however many floors are in between.",
     rows: [
       { item: "Beds and mattresses", details: `Frames dismantled where needed. Mattresses carry the itemised surcharge (${mattressPrice}).` },
-      { item: "Sofas and armchairs", details: `Carried down stairs or through lifts, with the sofa surcharge (${sofaPrice}) shown in the pricing table.` },
+      { item: "Sofas and armchairs", details: `Carried down stairs or through lifts. Sofas carry an itemised surcharge (${sofaPrice}), listed on our price list.` },
       { item: "Wardrobes and storage", details: "Flat-pack and solid furniture, dismantled to get through doorways and lifts." },
       { item: "Kitchen contents and appliances", details: "Microwaves, kettles, crockery and small appliances. Fridges carry a surcharge for licensed disposal." },
       { item: "Bagged rubbish and boxes", details: "Bin bags, boxes, books, clothing and general contents." },
@@ -91,11 +94,12 @@ export const flatClearance: ServicePageData = {
     items: [
       {
         question: "How much does flat clearance cost?",
-        answer: `Flat clearance starts at ${fromPriceText} for a quarter load and rises to ${fullPriceText} for a full load, with carrying, loading and disposal included. Most flats are a quarter or half load, so they sit at the lower end of the range.`,
+        answer:
+          "We quote each flat individually rather than working from a fixed price, because the contents, the floor and the access all change the job. Send photos on WhatsApp or ask for a free look round and you get one figure in writing, covering carrying, loading, transport and licensed disposal. Most flats come out in a quarter to a half load.",
       },
       {
         question: "Do you charge extra for stairs?",
-        answer: `There is no separate stairs charge: carrying is part of the loading time included in each load price. If an unusually difficult access job runs past that time, extra labour is ${extraLabourPrice}, and we agree that with you before carrying on.`,
+        answer: `There is no separate stairs charge: the carry is one of the things we look at when we quote, so a third-floor flat with no lift is priced for what it is rather than surcharged on the day. If a job runs past the time we allowed, extra labour is ${extraLabourPrice}, and we agree that with you before carrying on.`,
         confirm: true,
       },
       {
@@ -108,11 +112,11 @@ export const flatClearance: ServicePageData = {
       },
       {
         question: "Do you take mattresses and sofas?",
-        answer: `Yes, both are taken and both carry an itemised surcharge on top of the load price: mattresses are ${mattressPrice} and sofas ${sofaPrice}. The surcharges are listed in the pricing table so there are no surprises on the day.`,
+        answer: `Yes, both are taken. Each carries an itemised surcharge — mattresses ${mattressPrice}, sofas ${sofaPrice} — and it is included in the figure we quote you, so nothing is added on the day. The full list is on our price list.`,
       },
       {
         question: "Can you clear a small amount from a flat?",
-        answer: `Yes, a quarter load at ${fromPriceText} covers up to ${fromWeightText}, which suits a bed, a sofa and a few bags from a studio or one-bedroom flat. There is no minimum beyond the quarter load.`,
+        answer: `Yes. A studio or one-bedroom flat — a bed, a sofa and a few bags — is usually a quarter load, up to ${fromWeightText}, and a quarter load is our minimum. Send a photo of what is going and we will price it.`,
       },
       {
         question: "Will you leave the communal areas clean?",

@@ -19,7 +19,7 @@
  * extent for the flood-channel works, or Thorpe Park / abbey / curfew-bell framing.
  */
 import { business } from "../business";
-import { fromPriceText, fromWeightText, fullPriceText, fullWeightText } from "../pricing";
+import { fromPriceText } from "../pricing";
 import { reg, costSentence, whyAccent } from "../servicePages/shared";
 import { img } from "../servicePages/images";
 import { areaProofPoints } from "./shared";
@@ -42,7 +42,7 @@ export const chertsey: AreaPageData = {
     paragraphs: [
       "Runnymede states it plainly: bulky items such as white goods or furniture cannot be collected through the household collection service. Instead the council points residents at a recycling centre, at the reuse-charity collection it works with, or at other licensed waste carriers. That is an unusually clean gap — in most boroughs a sofa is at least an option on the bin round, and in Chertsey it is not one at all.",
       "The charity collection is a genuine service and worth knowing about: £95 for one to five items, £125 for six to eight, a quote above that, with a £10 discount for people on income support or pension credit and everything left outside or in a garage on the morning. It works well for a handful of reusable pieces. It is not built for a house, a void or a strip-out, and the price does not change whether your five items are dining chairs or wardrobes.",
-      `That leaves the recycling centre at Lyne Lane, five open days a week, no pedestrians, and vehicles bigger than a car needing a county permit. Everything we do is priced from the same table instead, from ${fromPriceText} a quarter load, quoted from photographs before we book anything in.`,
+      "That leaves the recycling centre at Lyne Lane, five open days a week, no pedestrians, and vehicles bigger than a car needing a county permit. We quote from photographs instead, before anything is booked in, and the figure holds.",
     ],
     image: img.loadingWorkersAi, // <!-- AI ACCEPTABLE -->
   },
@@ -177,7 +177,7 @@ export const chertsey: AreaPageData = {
   },
   serviceLinks: {
     intro:
-      "All eight services run in Chertsey at the same published prices — domestic and commercial, single items to whole properties.",
+      "All eight services run in Chertsey, priced the same way as anywhere else we cover — domestic and commercial, single items to whole properties.",
   },
   faq: {
     heading: "Chertsey rubbish clearance — frequently asked questions",
@@ -189,7 +189,7 @@ export const chertsey: AreaPageData = {
       },
       {
         question: "How much does rubbish removal cost in Chertsey?",
-        answer: `From ${fromPriceText} for a quarter load (up to ${fromWeightText}) up to ${fullPriceText} for a full load (up to ${fullWeightText}), with labour and licensed disposal in the price. A one-bedroom flat is often a quarter or half load; a detached house with a loft and a garage is usually several.`,
+        answer: "Each job is quoted from photographs or a free look round, with labour, transport and licensed disposal in the price. A one-bedroom flat is often a quarter or half load; a detached house with a loft and a garage is usually several. Wait and load is sold at a published price because it is priced by the load.",
       },
       {
         question: "When is the Lyne Lane recycling centre open?",

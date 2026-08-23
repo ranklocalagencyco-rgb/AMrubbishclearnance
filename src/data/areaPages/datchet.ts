@@ -22,7 +22,7 @@
  * advice on listed buildings, planning, Green Belt or flood insurance, or Windsor tourism framing.
  */
 import { business } from "../business";
-import { fromPriceText, fromWeightText, fullPriceText, fullWeightText } from "../pricing";
+import { fromPriceText } from "../pricing";
 import { reg, costSentence, whyAccent } from "../servicePages/shared";
 import { img } from "../servicePages/images";
 import { areaProofPoints } from "./shared";
@@ -45,7 +45,7 @@ export const datchet: AreaPageData = {
     paragraphs: [
       "Stafferton Way is the Royal Borough's household waste and recycling centre, and it is for Royal Borough residents only — an Advantage Card, or photo ID with a council tax statement or utility bill, gets you in. From October to March the last entry is 4.15pm, and a van or commercial-type vehicle needs a permit for every single visit. Chalvey is closer, and Slough does let Royal Borough residents use it, but the entrance barrier is 1.7 metres and vans and pickup trucks are not permitted at all.",
       "The bigger problem is what Stafferton Way cannot take under any circumstances: demolition and construction waste, along with UPVC windows and frames, loft insulation, oils and car tyres. A Datchet bathroom, a stripped-out kitchen or a ripped-up floor has no self-service route anywhere in the borough — which is a large part of why refit and repair waste ends up with a licensed carrier here.",
-      `So we price by the load instead, from ${fromPriceText} a quarter load, quoted from photographs before anything is booked. We load it, we carry it, and the disposal is documented — no permits, no barriers and no wasted trip across the borough.`,
+      "So we quote from photographs instead, before anything is booked. We load it, we carry it, and the disposal is documented — no permits, no barriers and no wasted trip across the borough.",
     ],
     image: img.houseWorkerAi, // <!-- AI ACCEPTABLE -->
   },
@@ -180,7 +180,7 @@ export const datchet: AreaPageData = {
   },
   serviceLinks: {
     intro:
-      "All eight services run in Datchet at the same published prices — domestic and commercial, single items to whole properties.",
+      "All eight services run in Datchet, priced the same way as anywhere else we cover — domestic and commercial, single items to whole properties.",
   },
   faq: {
     heading: "Datchet rubbish clearance — frequently asked questions",
@@ -192,7 +192,7 @@ export const datchet: AreaPageData = {
       },
       {
         question: "How much does rubbish removal cost in Datchet?",
-        answer: `From ${fromPriceText} for a quarter load (up to ${fromWeightText}) to ${fullPriceText} for a full load (up to ${fullWeightText}), with labour and licensed disposal included. A single room or a flood-damaged ground floor is often a half load; a whole house with a loft, a garage and outbuildings is usually several.`,
+        answer: "It is quoted from photographs or a free look round, with labour, transport and licensed disposal included, and the figure is fixed before we start. A single room or a flood-damaged ground floor is often a half load; a whole house with a loft, a garage and outbuildings is usually several. Wait and load is the one service sold at a published price.",
       },
       {
         question: "Can I just take my own waste to a recycling centre?",

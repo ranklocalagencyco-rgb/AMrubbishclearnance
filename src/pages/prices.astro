@@ -1,0 +1,209 @@
+---
+/**
+ * Price list — /prices
+ *
+ * The single place on the site that carries the whole price list. Built to the client's own
+ * spec (WhatsApp, 2026-08-23): the load list first, then the itemised extras, then every
+ * service beneath it with a real price or "£Quote" against it.
+ *
+ * Assembled from the shared kit: PageHero → TrustBand → LoadPriceTable → ExtrasTables →
+ * PriceMatrix → FAQ accordion → ClosingCta. Copy and rows in src/data/pricesPage.ts; every
+ * figure resolves from src/data/pricing.ts.
+ *
+ * Schema: WebPage + BreadcrumbList + FAQPage. Deliberately no Offer or priceRange — see
+ * pricesPageSchema() in src/utils/schema.ts.
+ */
+import { getImage } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import PageHero from "../components/PageHero.astro";
+import TrustBand, { type TrustBandItem } from "../components/TrustBand.astro";
+import LoadPriceTable from "../components/LoadPriceTable.astro";
+import ExtrasTables from "../components/ExtrasTables.astro";
+import PriceMatrix from "../components/PriceMatrix.astro";
+import ClosingCta from "../components/ClosingCta.astro";
+import WhatsAppLink from "../components/WhatsAppLink.astro";
+import Button from "../components/Button.astro";
+import Icon from "../components/Icon.astro";
+import { business, absoluteUrl } from "../data/business";
+import { primaryCta } from "../data/navigation";
+import { googleRating, reviewsUrl } from "../data/reviews";
+import { img } from "../data/servicePages/images";
+import { pricesPageSchema } from "../utils/schema";
+import {
+  pricesPath,
+  meta,
+  hero,
+  loadSection,
+  extrasSection,
+  matrixSection,
+  priceGroups,
+  faq,
+} from "../data/pricesPage";
+
+const title = `${meta.title} | ${business.titleSuffix}`;
+const canonical = absoluteUrl(pricesPath);
+const crumbs = [
+  { name: "Home", url: "/" },
+  { name: "Prices", url: pricesPath },
+];
+
+const heroImage = await getImage({ src: img.loadedVehicleFeature.src, width: 1200, format: "jpg" });
+const primaryImage = absoluteUrl(heroImage.src);
+
+const schema = pricesPageSchema({
+  url: pricesPath,
+  pageName: hero.heading,
+  description: meta.description,
+  crumbs,
+  faqs: faq.items.map(({ question, answer }) => ({ question, answer })),
+  primaryImage,
+});
+
+const trust: TrustBandItem[] = [
+  {
+    icon: "shield-check",
+    title: "Licensed waste carrier",
+    body: `${business.wasteCarrierRegistration}.`,
+    link: { label: "Check the EA register", href: business.eaRegisterUrl, external: true },
+  },
+  { icon: "clipboard-check", title: "Free quotes", body: "Surveys and photo quotes, no obligation" },
+  {
+    icon: "clock",
+    title: business.openingHoursShort,
+    body: business.openingHoursDisplay.replace(/^Open 7 days a week, /, "Open "),
+  },
+  {
+    icon: "star",
+    title: `${googleRating.value.toFixed(1)} on Google`,
+    body: `${googleRating.count} reviews.`,
+    link: { label: "Read them", href: reviewsUrl, external: true },
+  },
+];
+---
+
+<BaseLayout title={title} description={meta.description} canonical={canonical} ogImage={primaryImage} schema={schema}>
+  <PageHero
+    id="prices-heading"
+    size="h1"
+    crumbs={crumbs}
+    eyebrow={hero.eyebrow}
+    heading={hero.heading}
+    tagline={hero.tagline}
+    lead={hero.lead}
+    image={img.loadedVehicleFeature}
+    primaryCta={{ label: "Send photos, get a price", href: primaryCta.href }}
+    secondaryCta={{ label: `Call ${business.phone}`, href: business.phoneTel, icon: "phone", ariaLabel: `Call ${business.phone}` }}
+  >
+    <Fragment slot="after">
+      <WhatsAppLink class="mt-5" data-animate="fade-up" data-delay="0.25" />
+      <p class="mt-6 text-small text-white/80 max-w-[46ch]" data-animate="fade-up" data-delay="0.3">{business.sameDayLine}</p>
+    </Fragment>
+  </PageHero>
+
+  <TrustBand items={trust} ariaLabel="Licence, quotes, hours and reviews" />
+
+  <Section bg="white" width="wide" id="load-prices" aria-labelledby="load-prices-heading">
+    <SectionHeading
+      id="load-prices-heading"
+      eyebrow={loadSection.eyebrow}
+      heading={loadSection.heading}
+      intro={loadSection.intro}
+      size="h2"
+    />
+    <div class="mt-10 lg:mt-12 grid gap-8 lg:grid-cols-12 lg:gap-x-12 lg:items-start">
+      <div class="min-w-0 lg:col-span-8" data-animate="fade-up">
+        <LoadPriceTable />
+      </div>
+      <div class="min-w-0 lg:col-span-4" data-animate="fade-up" data-delay="0.1">
+        <p class="flex items-start gap-2.5 text-small text-ink max-w-[42ch]">
+          <Icon name="info" class="size-[18px] shrink-0 text-green-deep mt-0.5" />
+          <span>{loadSection.note}</span>
+        </p>
+        <div class="mt-7 flex flex-col sm:flex-row sm:flex-wrap lg:flex-col lg:items-start gap-3">
+          <Button variant="primary" href={primaryCta.href}>Send photos, get a price</Button>
+          <WhatsAppLink tone="light" />
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section bg="off-white" width="wide" id="extras" aria-labelledby="extras-heading">
+    <SectionHeading
+      id="extras-heading"
+      eyebrow={extrasSection.eyebrow}
+      heading={extrasSection.heading}
+      intro={extrasSection.intro}
+      size="h2"
+    />
+    <div class="mt-10 lg:mt-12" data-animate="fade-up">
+      <ExtrasTables specialist />
+    </div>
+  </Section>
+
+  <Section bg="white" width="wide" id="by-service" aria-labelledby="by-service-heading">
+    <SectionHeading
+      id="by-service-heading"
+      eyebrow={matrixSection.eyebrow}
+      heading={matrixSection.heading}
+      intro={matrixSection.intro}
+      size="h2"
+    />
+    <div class="mt-10 lg:mt-12">
+      <PriceMatrix groups={priceGroups} footnote={matrixSection.footnote} />
+    </div>
+  </Section>
+
+  <Section bg="sage" width="wide" aria-labelledby="prices-faq-heading">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-x-12">
+      <div class="lg:col-span-4">
+        <p class="text-eyebrow text-green-deep mb-4" data-animate="fade-up">Questions answered</p>
+        <h2 id="prices-faq-heading" class="text-h2 max-w-[12ch]" data-animate="heading">{faq.heading}</h2>
+        <p class="mt-6 text-[1.0625rem] leading-relaxed text-slate max-w-[40ch]" data-animate="fade-up">{faq.intro}</p>
+        <p class="mt-6 text-[0.95rem] text-slate" data-animate="fade-up">
+          Not covered here? Call{" "}
+          <a href={business.phoneTel} class="font-semibold text-ink tnum underline-offset-[0.2em] hover:underline rounded-sm">{business.phone}</a>
+          {" "}and ask.
+        </p>
+      </div>
+
+      <div class="min-w-0 lg:col-span-8" data-animate="fade-up" data-delay="0.08">
+        <div class="divide-y divide-green-deep/15 border-y border-green-deep/15">
+          {
+            faq.items.map((item) => (
+              <details class="group/faq" name="prices-faq">
+                <summary class="flex cursor-pointer list-none items-start justify-between gap-5 py-5 min-h-[56px] [&::-webkit-details-marker]:hidden rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-deep">
+                  <h3 class="font-display font-semibold text-[1.1rem] md:text-[1.15rem] leading-snug text-ink group-hover/faq:text-green-deep">
+                    {item.question}
+                  </h3>
+                  <span
+                    class="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-green-deep/20 bg-white text-green-deep transition-transform duration-200 group-open/faq:rotate-45"
+                    aria-hidden="true"
+                  >
+                    <Icon name="plus" class="size-4" strokeWidth={2} />
+                  </span>
+                </summary>
+                <div class="pb-6 pr-2 md:pr-16 text-[1rem] leading-relaxed text-slate max-w-[68ch]">
+                  <p>{item.answer}</p>
+                </div>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <ClosingCta
+    id="prices-cta-heading"
+    heading="Tell us what needs clearing."
+    accent="We will tell you the price."
+    body={`Send a few photos or ask for a free walk-round and we will price the whole job in writing before anything is moved. ${business.openingHoursShort}, across Windsor, Berkshire and surrounding areas.`}
+    note={business.sameDayLine}
+    primary={{ label: "Send photos, get a price", href: primaryCta.href }}
+    secondary={{ label: `Call ${business.phone}`, href: business.phoneTel, icon: "phone", ariaLabel: `Call ${business.phone}` }}
+  >
+    <WhatsAppLink class="mt-5" data-animate="fade-up" data-delay="0.15" />
+  </ClosingCta>
+</BaseLayout>
