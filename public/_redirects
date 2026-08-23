@@ -4,3 +4,63 @@
 # crawlers and tools try first. Point it at the index, not sitemap-0.xml, so the redirect keeps
 # working if the sitemap ever splits across multiple files.
 /sitemap.xml  /sitemap-index.xml  301
+
+# Yoast names the index sitemap_index.xml. Anything that learned that path from the old site
+# should land on ours rather than 404.
+/sitemap_index.xml  /sitemap-index.xml  301
+
+# ---------------------------------------------------------------------------------------
+# Cutover from the old WordPress site at 109.228.60.28.
+#
+# Every source path below is a real page on the live site today: the 15 URLs in its Yoast
+# page-sitemap, plus /metal-clearance/, which sits in the nav but not the sitemap and already
+# 301s to /waste-removal/ there. No old URL matches a new one, so without these rules every
+# ranking page on the current site 404s the day DNS moves.
+#
+# Both forms of each path are listed because the old site uses trailing slashes and this one
+# does not (trailingSlash: "never").
+# ---------------------------------------------------------------------------------------
+
+# Services that map one to one
+/house-clearance/          /services/house-clearance    301
+/house-clearance           /services/house-clearance    301
+/garden-clearance/         /services/garden-clearance   301
+/garden-clearance          /services/garden-clearance   301
+/office-clearance/         /services/office-clearance   301
+/office-clearance          /services/office-clearance   301
+/wait-and-load-services/   /services/wait-and-load      301
+/wait-and-load-services    /services/wait-and-load      301
+
+# Generic service pages with no single equivalent here. Both are service pages about removing
+# waste in general, so they go to the service list rather than the homepage: closer in page
+# type and in topic, and the list links on to all eight. /metal-clearance/ follows them because
+# that is where the old site already sends it, and metal is not one of our eight services.
+/rubbish-removal/          /services                    301
+/rubbish-removal           /services                    301
+/waste-removal/            /services                    301
+/waste-removal             /services                    301
+/metal-clearance/          /services                    301
+/metal-clearance           /services                    301
+
+# Towns
+/ascot/                    /service-areas/ascot         301
+/ascot                     /service-areas/ascot         301
+/beaconsfield/             /service-areas/beaconsfield  301
+/beaconsfield              /service-areas/beaconsfield  301
+/maidenhead/               /service-areas/maidenhead    301
+/maidenhead                /service-areas/maidenhead    301
+/areas-we-cover/           /service-areas               301
+/areas-we-cover            /service-areas               301
+
+# Contact and legal
+/contact-us/               /contact                     301
+/contact-us                /contact                     301
+/privacy-policy/           /privacy                     301
+/privacy-policy            /privacy                     301
+
+# No equivalent page. The before and after gallery and the review wall are both sections of the
+# homepage here, so that is where these land.
+/gallery/                  /                            301
+/gallery                   /                            301
+/reviews/                  /                            301
+/reviews                   /                            301
