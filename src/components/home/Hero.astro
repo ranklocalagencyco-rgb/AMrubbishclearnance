@@ -2,7 +2,8 @@
 /**
  * Hero — homepage hero. Presentation lives in the shared PageHero (full-bleed photograph,
  * charcoal scrim, lime tagline, accent + outline CTAs); this file only binds the copy from
- * src/data/homepage.ts → hero. The background is an AI SUPPORTING image: atmosphere only.
+ * src/data/homepage.ts → hero. The background is the real cropped van photograph, not an AI
+ * image — swapped in f4c2973 when the client photo archive arrived.
  */
 import PageHero from "../PageHero.astro";
 import { hero } from "../../data/homepage";
@@ -32,7 +33,7 @@ import { fromPriceText } from "../../data/pricing";
       href="#pricing"
       class="font-display font-semibold text-[1.0625rem] text-green-lime tnum underline-offset-[0.25em] decoration-green-lime/40 hover:underline rounded-sm"
     >
-      Clearance from {fromPriceText}
+      Prices from {fromPriceText}
     </a>
     <span class="text-[0.95rem] text-white/80">{hero.priceNote}</span>
   </p>
