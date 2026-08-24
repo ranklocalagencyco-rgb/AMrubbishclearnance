@@ -10,6 +10,11 @@
  * load). Only a page whose data sets pricing.mode: "table" passes showLoadPrice — the same flag
  * that decides whether the page may render the load table at all, so the two can never disagree.
  *
+ * Slot one is either/or, never both: wait and load leads with the published load price, every
+ * other page leads with the free-quote fact. That is what a visitor to a surveyed service needs
+ * to know in the same breath, and it keeps all 24 strips at four items — a fifth would put
+ * TrustBand back on lg:grid-cols-4 with the hole on the right that 0e45df7 closed.
+ *
  * Every value is resolved from pricing.ts / business.ts; nothing is typed in here.
  */
 import TrustBand, { type TrustBandItem } from "../TrustBand.astro";
@@ -22,14 +27,20 @@ export interface Props {
 }
 const { showLoadPrice = false } = Astro.props;
 
-const loadPriceItem: TrustBandItem = {
-  icon: "pound-sterling",
-  title: `From ${fromPriceText} a load`,
-  body: `Quarter load, up to ${fromWeightText}. Loading and disposal included.`,
-};
+const leadItem: TrustBandItem = showLoadPrice
+  ? {
+      icon: "pound-sterling",
+      title: `From ${fromPriceText} a load`,
+      body: `Quarter load, up to ${fromWeightText}. Loading and disposal included.`,
+    }
+  : {
+      icon: "clipboard-check",
+      title: "Free quotations",
+      body: "No-obligation quotes, no hidden costs.",
+    };
 
 const items: TrustBandItem[] = [
-  ...(showLoadPrice ? [loadPriceItem] : []),
+  leadItem,
   {
     icon: "clock",
     title: business.openingHoursShort,
