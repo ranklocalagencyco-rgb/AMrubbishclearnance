@@ -10,7 +10,6 @@ import type { ImageMetadata } from "astro";
 import type { TrustBandItem } from "../components/TrustBand.astro";
 import { business, absoluteUrl } from "./business";
 import { services } from "./services";
-import { loadPrices, formatGBP } from "./pricing";
 
 import loadedBulky from "../assets/images/am-rubbish-clearance-loaded-vehicle-bulky-waste-01.jpg";
 
@@ -36,17 +35,44 @@ export const contactHero = {
 };
 
 /* ------------------------------------------------------------------ */
-/* Section 1b — Pricing summary (TrustBand binding)                    */
+/* Section 1b — How we price (TrustBand binding)                       */
 /* ------------------------------------------------------------------ */
+/**
+ * This band used to print the four load prices. It no longer does.
+ *
+ * The published load list describes wait and load and nothing else, and this is the funnel
+ * endpoint — the last thing somebody reads before they ring. Four figures under the hero of a
+ * page about house and office clearances is the exact claim the client objected to on 24 Aug,
+ * even though this section carried its own disclaimer. So the band now answers the same
+ * question by saying how a price is arrived at, and sends the figures to /prices, which is the
+ * one place the whole list lives. Do not put the load prices back here.
+ */
 export const contactPricing = {
-  ariaLabel: "Load prices, labour included",
-  items: loadPrices.map((load, i): TrustBandItem => ({
-    icon: "pound-sterling",
-    title: `${load.name.charAt(0).toUpperCase()}${load.name.slice(1)} ${formatGBP(load.price)}`,
-    body: `Up to ${load.maxWeightKg.toLocaleString("en-GB")} kg, ${load.labour} labour included.`,
-    link: i === loadPrices.length - 1 ? { label: "Full price list", href: "/prices" } : undefined,
-  })),
-  note: "Load prices for wait and load work, loading and disposal included. Every other service is quoted after a free survey or from your photos — the full list is on our price list.",
+  ariaLabel: "How we price a job",
+  items: [
+    {
+      icon: "clipboard-check",
+      title: "Free quotes",
+      body: "From a free walk-round, or from the photos you send us.",
+    },
+    {
+      icon: "file-text",
+      title: "Fixed in writing",
+      body: "You have the price before anything is moved. Nothing changes on the day.",
+    },
+    {
+      icon: "truck",
+      title: "Nothing added on",
+      body: "Labour, transport and licensed disposal are in every price we give.",
+    },
+    {
+      icon: "pound-sterling",
+      title: "Published prices",
+      body: "Wait and load rates, itemised extras and per-ton materials.",
+      link: { label: "See the price list", href: "/prices" },
+    },
+  ] satisfies TrustBandItem[],
+  note: "Wait and load work is priced from the published load list. Every other clearance is quoted individually after a free survey or from your photos.",
 };
 
 /* ------------------------------------------------------------------ */

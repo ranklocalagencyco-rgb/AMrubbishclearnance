@@ -62,7 +62,8 @@ Two deliberate exceptions, both from the client brief:
   proof.
 - **/contact** has no `ClosingCta` at all — it is the funnel endpoint every other CTA points to.
   The hero CTAs are Call (accent) + "Request a quote online" (outline → `#quote-form`), the
-  `TrustBand` carries the four load prices, and `BaseLayout` gets
+  `TrustBand` says how a job is priced and links to `/prices` (it used to carry the four load
+  prices — do not put them back), and `BaseLayout` gets
   `actionBarQuoteHref="#quote-form"` so the sticky mobile bar scrolls to the form.
 
 Noindex pages use `UtilityPage` and nothing else from the kit.
