@@ -79,7 +79,7 @@ const schema = servicePageSchema({
 
 <BaseLayout title={title} description={data.meta.description} canonical={canonical} ogImage={primaryImage} schema={schema}>
   <ServiceHero hero={data.hero} crumbs={crumbs} />
-  <FactsStrip />
+  <FactsStrip showLoadPrice={data.pricing.mode === "table"} />
   <NeedSection need={data.need} />
   <Pricing pricing={data.pricing} />
   {data.comparison && <ComparisonTable comparison={data.comparison} />}

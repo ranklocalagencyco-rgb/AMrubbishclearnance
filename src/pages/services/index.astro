@@ -20,7 +20,6 @@ import { services, getService } from "../../data/services";
 import { getServiceCard } from "../../data/serviceCards";
 import { primaryCta } from "../../data/navigation";
 import { googleRating, reviewsUrl } from "../../data/reviews";
-import { fromPriceText } from "../../data/pricing";
 import { hubMeta, hubCards } from "../../data/servicePages/hub";
 import { img } from "../../data/servicePages/images";
 import { hubSchema } from "../../utils/schema";
@@ -70,7 +69,7 @@ const trust: TrustBandItem[] = [
     crumbs={crumbs}
     eyebrow="Domestic and commercial clearance"
     heading={hubMeta.heading}
-    tagline={`Every service from ${fromPriceText} a load.`}
+    tagline="Free quotes, fixed before we start."
     lead={hubMeta.intro}
     image={img.rubbleBuildersWasteBefore}
     primaryCta={{ label: "Send photos, get a price", href: primaryCta.href }}

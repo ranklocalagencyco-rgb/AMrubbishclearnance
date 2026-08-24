@@ -25,11 +25,14 @@ export interface Props {
 }
 
 const { items, ariaLabel, note, class: className = "" } = Astro.props;
+
+/* Three facts sit in three columns, not three quarters of four with a hole on the right. */
+const columns = items.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4";
 ---
 
 <section class:list={["bg-green-deep text-white", className]} aria-label={ariaLabel} data-bg="green">
   <div class="container-wide py-8 lg:py-9">
-    <ul class="grid grid-cols-1 gap-y-6 gap-x-8 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+    <ul class:list={["grid grid-cols-1 gap-y-6 gap-x-8 sm:grid-cols-2", columns]} data-stagger>
       {
         items.map((item) => (
           <li class="flex items-start gap-4">

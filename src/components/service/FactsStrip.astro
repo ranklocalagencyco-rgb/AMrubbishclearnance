@@ -1,8 +1,14 @@
 ---
 /**
- * FactsStrip — the "answer block" under every service hero: four verifiable facts in the
- * shared TrustBand (Deep Green band, round icon badges — same as the homepage trust strip),
- * plus the conditional same-day line.
+ * FactsStrip — the "answer block" under every service hero: verifiable facts in the shared
+ * TrustBand (Deep Green band, round icon badges — same as the homepage trust strip), plus the
+ * conditional same-day line.
+ *
+ * The load price is NOT one of them by default. It was on all 24 pages that render this strip,
+ * where "From £130 a load" sat under a heading about house or office clearance and read as the
+ * price of that service (client instruction, 24 Aug: take it off everywhere, leave it on wait and
+ * load). Only a page whose data sets pricing.mode: "table" passes showLoadPrice — the same flag
+ * that decides whether the page may render the load table at all, so the two can never disagree.
  *
  * Every value is resolved from pricing.ts / business.ts; nothing is typed in here.
  */
@@ -10,12 +16,20 @@ import TrustBand, { type TrustBandItem } from "../TrustBand.astro";
 import { business } from "../../data/business";
 import { fromPriceText, fromWeightText } from "../../data/pricing";
 
+export interface Props {
+  /** Wait and load only: the published load prices describe that service and nothing else. */
+  showLoadPrice?: boolean;
+}
+const { showLoadPrice = false } = Astro.props;
+
+const loadPriceItem: TrustBandItem = {
+  icon: "pound-sterling",
+  title: `From ${fromPriceText} a load`,
+  body: `Quarter load, up to ${fromWeightText}. Loading and disposal included.`,
+};
+
 const items: TrustBandItem[] = [
-  {
-    icon: "pound-sterling",
-    title: `From ${fromPriceText} a load`,
-    body: `Quarter load, up to ${fromWeightText}. Loading and disposal included.`,
-  },
+  ...(showLoadPrice ? [loadPriceItem] : []),
   {
     icon: "clock",
     title: business.openingHoursShort,

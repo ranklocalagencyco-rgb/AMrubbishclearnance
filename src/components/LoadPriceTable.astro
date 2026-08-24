@@ -6,19 +6,30 @@
  * One copy, three callers: the homepage PriceBand, the wait-and-load PricingTable and the
  * /prices page. It was duplicated in all three; a price table that can drift between pages is
  * the failure this component exists to prevent.
+ *
+ * The heading bar is not decoration. Client instruction, 24 Aug: say on the table itself what
+ * these prices are for, so nobody reads them as the price of a house or office clearance. Heavy
+ * clean materials (soil, hardcore) are priced per ton instead and are not on this list.
  */
 import { loadPrices, formatGBP } from "../data/pricing";
 
 export interface Props {
   class?: string;
+  /** Pass null to drop the bar where the surrounding copy already says this. */
+  heading?: string | null;
 }
-const { class: className } = Astro.props;
+const { class: className, heading = "Price list for general and mixed waste" } = Astro.props;
 
 const th = "px-3 md:px-4 py-3 text-left text-eyebrow text-slate font-bold";
 const td = "px-3 md:px-4 py-3.5 align-top";
 ---
 
 <div class:list={["overflow-hidden rounded-md border border-border bg-white shadow-card", className]}>
+  {
+    heading && (
+      <p class="border-b border-border px-4 py-3 font-display font-semibold text-ink">{heading}</p>
+    )
+  }
   <div class="overflow-x-auto">
     <table class="w-full min-w-[440px] text-[0.95rem] md:text-base">
       <caption class="sr-only">Load prices, labour included and maximum weight</caption>
