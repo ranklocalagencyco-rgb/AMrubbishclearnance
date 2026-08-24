@@ -125,6 +125,7 @@ ${localPages.join("\n")}
 ## Company
 
 ${entry("Price list", "/prices", "Every service with its price or its pricing basis: the load prices, the itemised extras, the per-ton rates for soil and hardcore, and which services are quoted after a survey.")}
+${entry("Gallery", "/gallery", "Photographs from our own jobs: draggable before-and-after comparisons, plus the single frames and mid-job shots that go with them. No stock photography and no generated images.")}
 ${entry("About " + business.name, "/about", `How the company works, who does the clearing, and the licences and paperwork behind it.`)}
 ${entry("Contact and free quote", "/contact", `Phone, WhatsApp, email and an online quote form. ${business.openingHoursDisplay}.`)}
 

@@ -58,9 +58,10 @@
 /privacy-policy/           /privacy                     301
 /privacy-policy            /privacy                     301
 
-# No equivalent page. The before and after gallery and the review wall are both sections of the
-# homepage here, so that is where these land.
-/gallery/                  /                            301
-/gallery                   /                            301
+# /gallery exists here too, so the old slashed URL keeps its destination. There is no rule for
+# the unslashed form: that IS our page, and a rule would redirect it to itself.
+/gallery/                  /gallery                     301
+
+# No equivalent page. The review wall is a section of the homepage here.
 /reviews/                  /                            301
 /reviews                   /                            301

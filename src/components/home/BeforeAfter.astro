@@ -35,8 +35,9 @@ const SIZES = "(min-width: 1440px) 856px, (min-width: 1024px) 58vw, calc(100vw -
       <p class="mt-5 text-[1.0625rem] leading-relaxed text-slate max-w-[38ch]" data-animate="fade-up">
         {beforeAfter.intro}
       </p>
-      <div class="mt-7" data-animate="fade-up">
+      <div class="mt-7 flex flex-wrap items-center gap-3" data-animate="fade-up">
         <Button variant="primary" href={beforeAfter.cta.href}>{beforeAfter.cta.label}</Button>
+        <Button variant="secondary" href={beforeAfter.secondary.href}>{beforeAfter.secondary.label}</Button>
       </div>
     </div>
 

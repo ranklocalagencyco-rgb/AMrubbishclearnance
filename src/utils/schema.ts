@@ -372,6 +372,32 @@ export function pricesPageSchema(opts: {
   ]);
 }
 
+/**
+ * Gallery: ImageGallery + BreadcrumbList.
+ *
+ * ImageGallery is a subtype of CollectionPage, so this is a CollectionPage that also says what
+ * kind of collection it is. Deliberately no per-image ImageObject list — the page carries
+ * roughly eighty photographs and nothing consumes that markup, so it would be a hundred nodes
+ * of weight for no gain. The primary image is enough to give the page a social preview.
+ */
+export function galleryPageSchema(opts: {
+  url: string;
+  pageName: string;
+  description: string;
+  crumbs: BreadcrumbItem[];
+  primaryImage?: string;
+}): SchemaNode {
+  const breadcrumb = buildBreadcrumb(opts.crumbs);
+  const page = buildCollectionPage(opts.url, opts.pageName, opts.description, {
+    breadcrumbId: breadcrumb["@id"] as string,
+  });
+  page["@type"] = "ImageGallery";
+  if (opts.primaryImage) {
+    page.primaryImageOfPage = { "@type": "ImageObject", url: opts.primaryImage };
+  }
+  return buildGraph([page, breadcrumb]);
+}
+
 /** About page: AboutPage + BreadcrumbList. */
 export function aboutPageSchema(description: string): SchemaNode {
   const crumbs: BreadcrumbItem[] = [

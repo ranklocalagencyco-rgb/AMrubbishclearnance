@@ -22,17 +22,24 @@
  * cleared kitchen). They were swapped on disk on 2026-08-22, so the client's alt text — which
  * is keyed to the filename — is now correct.
  *
- * HELD BACK, do not wire in without a decision:
- *  - pair-03 (commercial refurbishment): a third party's shop signage is legible in both
- *    frames. Needs that business's written consent, or the signage blurred.
- *  - pair-16 (bagged mixed waste): the wheelie bin is branded Waltham Forest — a London
- *    borough outside the service area. Never caption it as a local job.
+ * HELD BACK FROM THE COMPARATOR. These pairs are not in `pairs` below and must never be shown
+ * behind a before/after wipe. Most of them ARE on /gallery, as single captioned photographs in
+ * the PhotoGrid section, where no before/after claim is made — see src/data/galleryPage.ts.
+ *
+ *  - pair-03 (commercial refurbishment): a third party's salon signage and its full service
+ *    list are legible in both frames. BARRED FROM THE SITE ENTIRELY, not just from the
+ *    comparator. Needs that business's written consent, or the signage blurred.
+ *  - pair-16 (bagged mixed waste): the AFTER frame's wheelie bin is branded Waltham Forest — a
+ *    London borough outside the service area, so that frame is BARRED. The BEFORE frame carries
+ *    no legible branding and is on /gallery, captioned without a location.
  *  - pair-02, pair-13, pair-14, pair-17: the "after" frame still shows waste, tools or an open
- *    trench. Honest mid-job shots, but they do not read as a finished result.
+ *    trench. Honest mid-job shots, but they do not read as a finished result. On /gallery with
+ *    captions that say the job was still running.
  *  - pair-06: same side passage as pair-08, photographed at an earlier stage of the same job.
- *    Using both would present one job as two.
+ *    Using both as pairs would present one job as two. On /gallery, captioned as the same job.
  *  - pair-01, pair-05, pair-07: usable but the camera angle moves between frames, so they do
- *    not read as a matched pair.
+ *    not read as a matched pair. On /gallery as single photographs; pair-05 is captioned as
+ *    another corner of the pair-01 garden, because it is the same property.
  */
 import type { BeforeAfterPair } from "./servicePages/types";
 

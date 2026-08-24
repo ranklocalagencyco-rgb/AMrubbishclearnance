@@ -27,6 +27,7 @@ construction. Do not design a new section style for a new page; bind the data to
 | `Section`, `SectionHeading`, `Button`, `Icon`, `service/Breadcrumbs` | Everything in between | `Section bg` is the only way to set a section background. |
 | `PriceMatrix`, `service/PricingQuote` | The pricing story on every page | `/prices` is the one place the whole price list lives. `PriceMatrix` renders the Service / Price (from) / Basis groups from `pricesPage.ts`; `PricingQuote` is the survey band every page except wait and load uses in place of `PricingTable`. Neither ever types a figure — both read `pricing.ts`. |
 | `home/LoadPriceTable`, `service/ExtrasTables` | The four load prices and the itemised extras | Extracted from `home/PriceBand` and `service/PricingTable` so `/prices` and the homepage show the same numbers from one source. |
+| `BeforeAfterCompare`, `PhotoGrid` | Job photography as proof | `BeforeAfterCompare` is the draggable curtain and throws unless BOTH frames are `kind: "real"`. `PhotoGrid` is a captioned grid that makes NO before/after claim, for single frames and honest mid-job shots; its `GalleryPhoto` type is `kind: "real"` only, so an AI image cannot compile into it. Both are bound by `src/data/galleryPage.ts` on `/gallery`. |
 | `QuoteForm` | The quote request form (/contact) | formsubmit.co POST, client-side validation, `_next` → /thank-you. Config in `src/data/contactPage.ts`; the endpoint must be confirmed before deployment. |
 | `BusinessDetails` | Address / phone / WhatsApp / email / hours card | Everything read from `business.ts`. `level="h2"` when it is its own section. |
 | `AreaGrid` | The 12-area link list + "View all areas" | Used on /about and /contact; names from `areas.ts`. |
@@ -98,6 +99,13 @@ Keep H2s short enough to hold in two lines at `max-w-[16ch]`; push the qualifier
   or the manifest image `branded-clearance-van-01`.
 - Always `astro:assets` `<Image>`/`<Picture>` with `widths` + `sizes`; hero images eager +
   `fetchpriority="high"`, everything else lazy.
+- `/gallery` is the one page that shows the whole photograph library, and
+  `src/data/galleryPage.ts` is the file to read before adding a photograph anywhere: it records
+  which frames are barred and why. Two are barred outright — pair-03 (a neighbouring
+  business's signage is legible) and the pair-16 after frame (a London borough's bin) — along
+  with the three delivery photos never registered in `images.ts`. A frame that was taken
+  part-way through a job may be shown, but only in `PhotoGrid` and only with a caption that
+  says so; it must never go behind a before/after wipe.
 
 ### Copy and data
 

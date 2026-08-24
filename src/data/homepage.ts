@@ -149,6 +149,8 @@ export const beforeAfter = {
   intro:
     "Real photographs from our own clearances, not stock or AI imagery. Drag across a photograph to reveal the finished job, or use the arrows for more examples.",
   cta: { label: "Get a Free Quote", href: "/contact" },
+  /** The ten pairs below are a selection. /gallery carries every one of them. */
+  secondary: { label: "See the full gallery", href: "/gallery" },
   /**
    * Every pair is two frames of the SAME job, checked against each other before being
    * published. Source and the pairs deliberately held back: src/data/gallery.ts.

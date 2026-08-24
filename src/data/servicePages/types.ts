@@ -50,6 +50,24 @@ export interface BeforeAfterPair {
   after: ServiceImage;
 }
 
+/**
+ * One photograph in the /gallery grid, rendered by src/components/PhotoGrid.astro.
+ *
+ * `kind: "real"` is narrowed deliberately. The `img` registry in images.ts is declared
+ * `satisfies Record<string, ServiceImage>`, so every entry keeps its literal kind — which
+ * means spreading an AI image into this type is a COMPILE ERROR, not a review note. The gallery
+ * presents photographs as our own work, and CLAUDE.md says AI images are atmosphere only and
+ * must never be described as a real job. The type enforces it.
+ *
+ * `caption` is visible text under the photograph, so it carries the honesty burden: if the
+ * frame was taken part-way through a job, or is the same job as another frame on the page,
+ * the caption has to say so.
+ */
+export interface GalleryPhoto extends ServiceImage {
+  kind: "real";
+  caption: string;
+}
+
 export interface ProofPoint {
   /** Lucide icon for the round badge (ProofPanel). Defaults to "check". */
   icon?: IconName;
