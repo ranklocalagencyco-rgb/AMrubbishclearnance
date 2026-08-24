@@ -4,11 +4,14 @@
  * charcoal scrim, lime tagline, accent + outline CTAs); this file only binds the copy from
  * src/data/homepage.ts → hero. The background is an AI SUPPORTING image: atmosphere only,
  * never captioned, never described as a real job. See the note on hero.image.
+ *
+ * No price chip. The client asked for the "from" figure off the homepage hero (24 Aug) — the
+ * published figures live in the pricing section further down this page and on /prices, both of
+ * which say the load list is for general and mixed waste. Do not reinstate it here.
  */
 import PageHero from "../PageHero.astro";
 import { hero } from "../../data/homepage";
 import { primaryCta } from "../../data/navigation";
-import { fromPriceText } from "../../data/pricing";
 ---
 
 <PageHero
@@ -21,20 +24,4 @@ import { fromPriceText } from "../../data/pricing";
   primaryCta={primaryCta}
   secondaryCta={hero.secondaryCta}
   size="display"
->
-  <!-- Price anchor: the figure comes from pricing.ts, never typed in copy. -->
-  <p
-    slot="chip"
-    class="mt-8 inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-full border border-white/20 bg-white/[0.08] px-5 py-3"
-    data-animate="fade-up"
-    data-delay="0.15"
-  >
-    <a
-      href="#pricing"
-      class="font-display font-semibold text-[1.0625rem] text-green-lime tnum underline-offset-[0.25em] decoration-green-lime/40 hover:underline rounded-sm"
-    >
-      Prices from {fromPriceText}
-    </a>
-    <span class="text-[0.95rem] text-white/80">{hero.priceNote}</span>
-  </p>
-</PageHero>
+/>

@@ -66,11 +66,6 @@ export const hero = {
   /** Lime tagline under the headline. */
   tagline: "Fast. Reliable. Responsible.",
   lead: "Professional, licensed rubbish clearance and waste removal for homes and businesses across Windsor, Berkshire and the surrounding areas. Free quotes, open seven days a week.",
-  /**
-   * Price anchor shown as the hero chip. The figure itself is never typed here — Hero.astro
-   * reads it from pricing.ts, so the anchor can never drift from the published table below.
-   */
-  priceNote: "Loading, transport and licensed disposal included.",
   secondaryCta: { label: "Our Services", href: "/services" },
   /**
    * AI SUPPORTING image, put back on the client's instruction (23 Aug) after f4c2973 had
