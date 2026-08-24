@@ -25,6 +25,12 @@ export interface Props {
   label?: string;
   /** Responsive sizes hint — set to match the grid the card sits in. */
   sizes?: string;
+  /**
+   * Heading level for the card title. Default 3, which is right wherever the grid sits
+   * under a section <h2>. The services hub has no <h2> above its grid — the cards ARE the
+   * page's top-level list — so it passes 2 and stops the outline skipping from h1 to h3.
+   */
+  headingLevel?: 2 | 3;
   loading?: "lazy" | "eager";
   class?: string;
 }
@@ -36,10 +42,13 @@ const {
   icon,
   image,
   label = "Learn more",
+  headingLevel = 3,
   sizes = "(min-width: 1024px) 30vw, (min-width: 640px) calc(50vw - 46px), calc(100vw - 40px)",
   loading = "lazy",
   class: className = "",
 } = Astro.props;
+
+const Heading = `h${headingLevel}` as "h2" | "h3";
 ---
 
 <article
@@ -71,14 +80,14 @@ const {
   </span>
 
   <div class="flex flex-1 flex-col px-6 pb-6 pt-4">
-    <h3 class="text-center font-display font-semibold text-[1.2rem] leading-snug text-ink">
+    <Heading class="text-center font-display font-semibold text-[1.2rem] leading-snug text-ink">
       <a
         href={href}
         class="outline-none after:absolute after:inset-0 after:content-[''] group-hover:text-green-deep transition-colors duration-200"
       >
         {title}
       </a>
-    </h3>
+    </Heading>
     <p class="mt-3 text-[0.95rem] leading-relaxed text-slate">{blurb}</p>
     <span class="mt-auto pt-5 inline-flex items-center gap-1.5 text-small font-semibold text-green-deep" aria-hidden="true">
       {label}

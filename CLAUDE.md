@@ -20,7 +20,7 @@ construction. Do not design a new section style for a new page; bind the data to
 | --- | --- | --- |
 | `PageHero` | The hero of EVERY page | Full-bleed photo on charcoal, left-weighted scrim, eyebrow → H1 → lime tagline → lead → accent + outline CTAs. `size="display"` on the homepage only; `size="h1"` + `crumbs` on inner pages. Slots: `chip`, `after`. |
 | `TrustBand` | Deep-green facts strip directly under the hero | Round `bg-white/10` icon badges, sage icons. 3–4 items, values from `business.ts` / `pricing.ts` / `reviews.ts`. Optional `note` (e.g. `business.sameDayLine`). |
-| `ServiceCard` | Any card that links to a service | Image-top, round Deep Green icon badge, centred title, stretched link. Presentation (icon, image, blurb) comes from `src/data/serviceCards.ts` — never re-declare it. |
+| `ServiceCard` | Any card that links to a service | Image-top, round Deep Green icon badge, centred title, stretched link. Presentation (icon, image, blurb) comes from `src/data/serviceCards.ts` — never re-declare it. Title is an `h3` unless `headingLevel={2}` says otherwise; pass 2 only where the grid has no section `h2` above it (the services hub), or the heading outline skips a level. |
 | `ProofPanel` | "Why choose AM" on any page | Charcoal, photo bleeding in from the right, H2 + lime `accent` line, 2-col icon-badge points, slot for extra proof (links, duty-of-care aside). |
 | `ClosingCta` | The last section of EVERY page | Charcoal, branded van bleeding in from the right (`hero-branded-van.jpg` by default — the cropped, approved photo), H2 + lime `accent`, accent + outline buttons, hours · email line. |
 | `WhatsAppLink` | The "WhatsApp photos for a fast quote" link | `tone="dark"` on charcoal, `tone="light"` on white/off-white. |

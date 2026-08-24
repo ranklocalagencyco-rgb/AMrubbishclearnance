@@ -27,32 +27,39 @@ const { process, id = "process-heading", note } = Astro.props;
     </p>
   </div>
 
-  <ol class="relative mt-12 lg:mt-16 grid gap-10 lg:grid-cols-3 lg:gap-x-10" data-stagger>
-    <!-- connecting line: vertical on small screens, horizontal on lg+ -->
+  <!--
+    The connecting line is a sibling of the <ol>, never a child: <ol> only accepts <li>,
+    and the W3C validator rejects a <span> in there. The wrapper takes the margin and the
+    positioning context the <ol> used to hold, so the line lands in exactly the same place.
+    Vertical on small screens, horizontal on lg+.
+  -->
+  <div class="relative mt-12 lg:mt-16">
     <span
       class="pointer-events-none absolute left-[27px] top-6 bottom-6 w-px bg-border lg:left-0 lg:right-0 lg:top-[27px] lg:bottom-auto lg:h-px lg:w-auto"
       aria-hidden="true"
     ></span>
-    {
-      process.steps.map((step, i) => (
-        <li class="relative flex gap-5 lg:block">
-          <span
-            class="relative z-10 inline-flex size-14 shrink-0 items-center justify-center rounded-full bg-ink text-white font-display font-bold text-[1.35rem] tnum ring-4 ring-white"
-            aria-hidden="true"
-          >
-            {i + 1}
-          </span>
-          <div class="lg:mt-6 pt-2 lg:pt-0">
-            <h3 class="font-display font-semibold text-[1.2rem] leading-snug text-ink">
-              <span class="sr-only">Step {i + 1}: </span>
-              {step.title}
-            </h3>
-            <p class="mt-2 text-[0.975rem] leading-relaxed text-slate max-w-[38ch]">{step.body}</p>
-          </div>
-        </li>
-      ))
-    }
-  </ol>
+    <ol class="grid gap-10 lg:grid-cols-3 lg:gap-x-10" data-stagger>
+      {
+        process.steps.map((step, i) => (
+          <li class="relative flex gap-5 lg:block">
+            <span
+              class="relative z-10 inline-flex size-14 shrink-0 items-center justify-center rounded-full bg-ink text-white font-display font-bold text-[1.35rem] tnum ring-4 ring-white"
+              aria-hidden="true"
+            >
+              {i + 1}
+            </span>
+            <div class="lg:mt-6 pt-2 lg:pt-0">
+              <h3 class="font-display font-semibold text-[1.2rem] leading-snug text-ink">
+                <span class="sr-only">Step {i + 1}: </span>
+                {step.title}
+              </h3>
+              <p class="mt-2 text-[0.975rem] leading-relaxed text-slate max-w-[38ch]">{step.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
   {
     note && (
       <p class="mt-12 flex items-start gap-3 rounded-md border border-border bg-off-white px-5 py-4 text-[0.975rem] leading-relaxed text-ink max-w-[72ch]" data-animate="fade-up">
