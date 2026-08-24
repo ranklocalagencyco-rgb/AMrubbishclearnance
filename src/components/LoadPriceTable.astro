@@ -10,8 +10,12 @@
  * The heading bar is not decoration. Client instruction, 24 Aug: say on the table itself what
  * these prices are for, so nobody reads them as the price of a house or office clearance. Heavy
  * clean materials (soil, hardcore) are priced per ton instead and are not on this list.
+ *
+ * The skip-equivalent column is the same instruction from the other direction (Halam, 24 Aug):
+ * a load fraction means nothing until it is measured against something the customer has hired
+ * before. Every yardage comes from vehicleCapacityYards in pricing.ts — none is typed here.
  */
-import { loadPrices, formatGBP } from "../data/pricing";
+import { loadPrices, formatGBP, loadVolumeText, vehicleCapacityLine } from "../data/pricing";
 
 export interface Props {
   class?: string;
@@ -31,12 +35,15 @@ const td = "px-3 md:px-4 py-3.5 align-top";
     )
   }
   <div class="overflow-x-auto">
-    <table class="w-full min-w-[440px] text-[0.95rem] md:text-base">
-      <caption class="sr-only">Load prices, labour included and maximum weight</caption>
+    <table class="w-full min-w-[560px] text-[0.95rem] md:text-base">
+      <caption class="sr-only">
+        Load prices, skip equivalent, labour included and maximum weight
+      </caption>
       <thead class="bg-surface-muted border-b border-border">
         <tr>
           <th scope="col" class={th}>Load size</th>
           <th scope="col" class={th}>Price</th>
+          <th scope="col" class={th}>Skip equivalent</th>
           <th scope="col" class={th}>Labour included</th>
           <th scope="col" class={th}>Max weight</th>
         </tr>
@@ -51,6 +58,7 @@ const td = "px-3 md:px-4 py-3.5 align-top";
               <td class:list={[td, "font-display font-semibold text-[1.125rem] text-green-deep tnum whitespace-nowrap"]}>
                 {formatGBP(row.price)}
               </td>
+              <td class:list={[td, "text-slate tnum whitespace-nowrap"]}>{loadVolumeText(row)}</td>
               <td class:list={[td, "text-slate tnum"]}>{row.labour}</td>
               <td class:list={[td, "text-slate tnum"]}>{row.maxWeightKg.toLocaleString("en-GB")} kg</td>
             </tr>
@@ -59,7 +67,8 @@ const td = "px-3 md:px-4 py-3.5 align-top";
       </tbody>
     </table>
   </div>
-  <p class="border-t border-border bg-off-white px-4 py-3 text-small text-slate">
-    Loading, transport and licensed disposal are included in every load price.
-  </p>
+  <div class="border-t border-border bg-off-white px-4 py-3 text-small leading-relaxed text-slate">
+    <p>Loading, transport and licensed disposal are included in every load price.</p>
+    <p class="mt-1">{vehicleCapacityLine}</p>
+  </div>
 </div>

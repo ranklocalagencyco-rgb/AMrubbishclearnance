@@ -16,6 +16,8 @@ export interface LoadPrice {
   label: string;
   /** Spoken form for prose and FAQ answers, e.g. "quarter load". */
   name: string;
+  /** Share of the vehicle this load fills. The only source of the yardage figures. */
+  fraction: number;
   /** Price in GBP. */
   price: number;
   /** Labour included, human-readable. */
@@ -25,11 +27,34 @@ export interface LoadPrice {
 }
 
 export const loadPrices: LoadPrice[] = [
-  { label: "1/4 load", name: "quarter load", price: 130, labour: "15 mins", maxWeightKg: 250 },
-  { label: "1/2 load", name: "half load", price: 220, labour: "30 mins", maxWeightKg: 500 },
-  { label: "3/4 load", name: "three-quarter load", price: 300, labour: "1 hour", maxWeightKg: 750 },
-  { label: "Full load", name: "full load", price: 390, labour: "1 hour", maxWeightKg: 1000 },
+  { label: "1/4 load", name: "quarter load", fraction: 0.25, price: 130, labour: "15 mins", maxWeightKg: 250 },
+  { label: "1/2 load", name: "half load", fraction: 0.5, price: 220, labour: "30 mins", maxWeightKg: 500 },
+  { label: "3/4 load", name: "three-quarter load", fraction: 0.75, price: 300, labour: "1 hour", maxWeightKg: 750 },
+  { label: "Full load", name: "full load", fraction: 1, price: 390, labour: "1 hour", maxWeightKg: 1000 },
 ];
+
+/**
+ * Capacity of the clearance vehicle, in cubic yards.
+ *
+ * CLIENT-CONFIRMED 2026-08-24: Halam asked for this on the price table so a customer can
+ * gauge a part load against a skip they have hired before — "just so they can gauge what they
+ * are getting from the volume of each part load". A full load IS the whole vehicle, so every
+ * other figure on the site is this number multiplied by the load fraction. Change it here and
+ * the table, the column and the footnote all move together; never type a yardage anywhere else.
+ */
+export const vehicleCapacityYards = 14;
+
+/** "3.5 yards" / "14 yards" — the volume of one load, for comparison with skip hire. */
+export const loadVolumeText = (load: LoadPrice) =>
+  `${(load.fraction * vehicleCapacityYards).toLocaleString("en-GB")} yards`;
+
+/** "14 yards" — the whole vehicle. */
+export const vehicleCapacityText = loadVolumeText(loadPrices[loadPrices.length - 1]);
+
+/** Defines the table column and states the vehicle fact in one line. */
+export const vehicleCapacityLine =
+  `Skip equivalent is the volume each load takes up: the clearance vehicle that attends holds ` +
+  `the same as a ${vehicleCapacityYards} yard builders skip.`;
 
 export interface PriceLine {
   item: string;
