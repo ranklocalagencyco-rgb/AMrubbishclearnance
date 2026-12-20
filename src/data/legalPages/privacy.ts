@@ -1,11 +1,11 @@
 /**
  * Privacy Policy — /privacy
  *
- * Written against what the site and the business ACTUALLY do, verified 2026-08-22:
+ * Website data flows, updated 20 December 2026:
  *   - one form (/contact) posting to formsubmit.co, fields: name, email, phone, postcode,
  *     service, message, photo attachments (accept="image/*", multiple)
- *   - no analytics, no tag manager, no advertising pixels, no embeds, no cookies
- *   - fonts and images self-hosted, so loading a page makes no third-party request
+ *   - optional GA4 after consent, with ad features and enhanced measurement off
+ *   - fonts and images self-hosted
  *   - WhatsApp (wa.me/447857647238) is a client-confirmed enquiry channel
  *
  * Retention periods below are grounded where the law fixes them (waste transfer notes 2 years,
@@ -37,10 +37,10 @@ export const privacyPage: LegalPageData = {
   path: "/privacy",
   heading: "Privacy Policy",
   title: "Privacy Policy",
-  description: `How ${business.name} collects, uses and protects the personal information you send us when you request a quote or book a clearance.`,
-  lead: "This policy explains what we do with your personal information when you ask us for a quote, book a clearance, or contact us. It is written in plain English rather than legal shorthand, because it is meant to be read.",
-  updatedISO: "2026-08-22",
-  updatedDisplay: "22 August 2026",
+  description: `How ${business.name} uses optional website analytics and handles your information when you request a quote or book a clearance.`,
+  lead: "This policy explains what we do with personal information when you visit our website, ask us for a quote, book a clearance or contact us.",
+  updatedISO: "2026-12-20",
+  updatedDisplay: "20 December 2026",
   sections: [
     {
       heading: "Who we are",
@@ -89,11 +89,15 @@ export const privacyPage: LegalPageData = {
       blocks: [
         {
           type: "p",
-          text: "We only ask for what we need to price a job and turn up at the right place with the right vehicle. In practice that is:",
+          text: "We ask for the information we need to price a job and arrive at the right place with the right vehicle. If you choose to allow analytics, we also measure how people use our website.",
         },
         {
           type: "dl",
           items: [
+            {
+              term: "Website use if you accept analytics",
+              detail: "The pages you view, the referring site, your device and browser type, approximate location, cookie identifiers, contact link clicks and completed quote requests. We keep form answers, uploaded photos and contact details out of Google Analytics.",
+            },
             {
               term: "Details you type into the quote form",
               detail: "Your name, email address, phone number, postcode, the type of clearance you need, and whatever you write in the message box.",
@@ -143,6 +147,11 @@ export const privacyPage: LegalPageData = {
           caption: "What we use personal information for and the lawful basis for each use",
           head: ["What we do", "Information used", "Lawful basis"],
           rows: [
+            [
+              "Improve our website and measure which contact options visitors use",
+              "Page and visit data, cookie identifiers, contact clicks and quote confirmations",
+              "Your consent, which you can withdraw in Cookie settings",
+            ],
             [
               "Reply to a quote request",
               "Name, contact details, postcode, job details, photos",
@@ -224,11 +233,15 @@ export const privacyPage: LegalPageData = {
       blocks: [
         {
           type: "p",
-          text: "We do not sell or rent your information. We share it only where we have to in order to run the business, and only as much as is needed:",
+          text: "We do not sell or rent your information. The following service providers and organisations may receive the details they need for the purposes explained here.",
         },
         {
           type: "dl",
           items: [
+            {
+              term: "Google Analytics",
+              detail: "With your consent, Google processes visit and event data for us. Google receives your IP address to handle the request and derive approximate location. We use these reports to improve the site. We have turned off Google signals and advertising personalisation for this tag.",
+            },
             {
               term: "FormSubmit — the website quote form",
               detail: 'The form on our contact page is delivered to our inbox by a third-party service, FormSubmit (formsubmit.co). Whatever you type into the form, including any photos, passes through that service on its way to us. If you would rather not use it, phone, text, WhatsApp or email us instead — the details are in section 1.',
@@ -267,7 +280,7 @@ export const privacyPage: LegalPageData = {
       blocks: [
         {
           type: "p",
-          text: "Some of the services we rely on — the form delivery service, WhatsApp and our website host among them — are run by companies based outside the United Kingdom, so your information may be processed abroad.",
+          text: "Some of the services we rely on — the form delivery service, WhatsApp, Google Analytics and our website host among them — are run by companies based outside the United Kingdom, so your information may be processed abroad.",
         },
         {
           type: "p",
@@ -288,6 +301,11 @@ export const privacyPage: LegalPageData = {
           caption: "How long each type of record is kept",
           head: ["Record", "How long", "Why"],
           rows: [
+            [
+              "Google Analytics event and user data",
+              "Two months for event data. New activity can extend the retention period for a user identifier. Summary reports can remain available for longer.",
+              "To see which pages help visitors get in touch and improve them",
+            ],
             [
               "Enquiries that do not become a job",
               "12 months from your last contact with us",
@@ -381,7 +399,7 @@ export const privacyPage: LegalPageData = {
       blocks: [
         {
           type: "p",
-          text: `This website does not set any cookies, does not use analytics, and does not carry advertising or tracking pixels. Loading a page here does not tell any third party that you visited. Our ${cookiesLink} explains this in full.`,
+          text: `Analytics is optional. Choose <strong>Reject analytics</strong> to keep it off. To withdraw your consent later, select <strong>Cookie settings</strong> at the bottom of any page and reject analytics. You can still request a quote or contact us. Our ${cookiesLink} lists the cookies and browser storage we use, what they do and how long they last.`,
         },
       ],
     },
@@ -401,7 +419,7 @@ export const privacyPage: LegalPageData = {
       blocks: [
         {
           type: "p",
-          text: "If we change how we handle personal information — for example if we start using website analytics — we will update this page and change the date at the top. Where a change materially affects you, we will do more than that and tell you directly.",
+          text: "If we change how we handle personal information, we will update this page and change the date at the top. Where a change materially affects you, we will do more than that and tell you directly.",
         },
       ],
     },

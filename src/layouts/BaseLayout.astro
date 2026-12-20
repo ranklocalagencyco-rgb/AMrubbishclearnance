@@ -21,6 +21,7 @@ import TopBar from "../components/TopBar.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import MobileActionBar from "../components/MobileActionBar.astro";
+import AnalyticsConsent from "../components/AnalyticsConsent.astro";
 import { business } from "../data/business";
 
 export interface Props {
@@ -122,6 +123,7 @@ const jsonLd = schema ? JSON.stringify(schema).replace(/</g, "\u003c") : null;
     <Footer />
 
     {actionBar && <MobileActionBar quoteHref={actionBarQuoteHref} />}
+    <AnalyticsConsent />
 
     <script>
       import { initAnimations } from "../scripts/animations";

@@ -1,0 +1,71 @@
+---
+/** Cookie choices remain available from the footer on every page. */
+---
+<section id="analytics-choice" aria-labelledby="analytics-label" hidden data-lenis-prevent>
+  <h2 id="analytics-label">Help us improve the website</h2>
+  <p>
+    Can we use Google Analytics cookies to count visits, contact clicks and quote requests?
+    You can change your mind at any time in <strong>Cookie settings</strong>.
+    <a href="/cookies">Cookie policy</a>
+  </p>
+  <div>
+    <button type="button" data-choice="no">Reject analytics</button>
+    <button type="button" data-choice="yes">Accept analytics</button>
+  </div>
+</section>
+
+<script>
+  import { initAnalytics } from "../scripts/analytics";
+  initAnalytics();
+</script>
+
+<style>
+  #analytics-choice {
+    position: fixed;
+    z-index: 39;
+    inset-inline-start: 1.25rem;
+    bottom: 1.25rem;
+    max-height: 76dvh;
+    overflow-y: auto;
+    width: min(27rem, calc(100vw - 2.5rem));
+    padding: 1.15rem;
+    border: 1px solid var(--color-border);
+    border-radius: .65rem;
+    box-shadow: 0 5px 30px #09281024;
+    background-color: white;
+    color: var(--color-ink);
+  }
+  #analytics-choice[hidden] { display: none; }
+  h2 { font: 700 1.075rem/1.2 var(--font-display); }
+  p { margin: .5rem 0 .9rem; font-size: .9rem; line-height: 1.5; }
+  a { color: var(--color-green-deep); text-decoration: underline; text-underline-offset: .15em; }
+  div { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  button {
+    min-height: 44px;
+    padding: .4rem;
+    border-radius: .25rem;
+    color: white;
+    font-weight: 600;
+    font-size: .9rem;
+    background-color: var(--color-green-deep);
+    cursor: pointer;
+  }
+  button:hover { background-color: var(--color-green-mid); }
+  button:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+  @media (width < 64rem) {
+    #analytics-choice {
+      inset-inline-start: .75rem;
+      width: min(27rem, calc(100vw - 1.5rem));
+      padding: .85rem;
+      bottom: calc(.75rem + env(safe-area-inset-bottom));
+      max-height: calc(100dvh - 10rem - env(safe-area-inset-bottom));
+    }
+    :global(body:has([aria-label="Quick contact"])) #analytics-choice {
+      bottom: calc(70px + env(safe-area-inset-bottom));
+    }
+  }
+  @media (width < 23rem) {
+    button { font-size: .815rem; }
+    div { gap: .35rem; }
+  }
+</style>

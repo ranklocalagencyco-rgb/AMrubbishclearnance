@@ -133,7 +133,7 @@ ${entry("Contact and free quote", "/contact", `Phone, WhatsApp, email and an onl
 
 ${entry("Privacy Policy", "/privacy", "How we handle personal data under UK GDPR.")}
 ${entry("Terms and Conditions", "/terms", "The terms our clearance work is carried out under.")}
-${entry("Cookie Policy", "/cookies", "This site sets no cookies and runs no analytics or tracking.")}
+${entry("Cookie Policy", "/cookies", "How to choose or turn off optional Google Analytics cookies.")}
 `;
 
 export const GET: APIRoute = () =>
