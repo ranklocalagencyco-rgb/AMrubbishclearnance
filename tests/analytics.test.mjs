@@ -55,7 +55,8 @@ function browser() {
       localStorage:local, sessionStorage:session});
     initAnalytics();
     const calls = ()=> (window.dataLayer || []).map(args=>Array.from(args));
-    const events = ()=>calls().filter(c=>c[0]==="event").map(c=>c[1]);
+  // Count the automatic page view on configuration as well as explicitly queued events.
+  const events = ()=>calls().flatMap(c=>c[0]==="config" ? ["page_view"] : c[0]==="event" ? [c[1]] : []);
     return {window, panel, settings, scripts, deleted, local, session, calls, events,
       accept:()=>yes.dispatch("click"), reject:()=>no.dispatch("click"),
       click:(href,place="main")=>document.dispatch("click",{target:new Link(href,place)}),
@@ -77,12 +78,19 @@ test("one page view, correct property, ad features off, no preview traffic",()=>
   p.accept();p.accept();
   assert.deepEqual(p.scripts,["https://www.googletagmanager.com/gtag/js?id="+measurement]);
   assert.deepEqual(p.events(),["page_view"]);
-  const [consent,,config]=p.calls();
+  const [consent,,settings,config]=p.calls();
   assert.equal(consent[2].ad_storage,"denied");
   assert.equal(config[1],measurement);
-  assert.equal(config[2].allow_google_signals,false);
-  assert.equal(config[2].allow_ad_personalization_signals,false);
-  assert.equal(config[2].send_page_view,false);
+  assert.equal(settings[0],"set");
+  assert.equal(settings[1].allow_google_signals,false);
+  assert.equal(settings[1].allow_ad_personalization_signals,false);
+  assert.equal(settings[1].page_location,"https://"+host+"/contact");
+  assert.equal(settings[1].page_referrer,"https://example.org/");
+  assert.deepEqual(config,["config",measurement]);
+  assert.equal(p.calls().filter(c=>c[0]==="event" && c[1]==="page_view").length,0);
+  p.reject();p.accept();
+  assert.equal(p.calls().filter(c=>c[0]==="config").length,1);
+  assert.deepEqual(p.events(),["page_view"]);
   assert.deepEqual(visit("/contact","am-rubbish-clearance.pages.dev").scripts,[]);
   assert.deepEqual(visit("/prices").events(),["page_view"]);
 });

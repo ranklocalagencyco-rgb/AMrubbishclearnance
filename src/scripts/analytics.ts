@@ -52,7 +52,6 @@ export function initAnalytics() {
   const path = new URL(safePage).pathname;
   let enabled = false;
   let loaded = false;
-  let pageSent = false;
 
   function emit(event: string, details: Record<string, string> = {}) {
     if (enabled) ga.gtag?.("event", event, { send_to: id, page_path: path, ...details });
@@ -71,22 +70,20 @@ export function initAnalytics() {
         analytics_storage: "granted",
       });
       ga.gtag("js", new Date());
-      ga.gtag("config", id, {
-        send_page_view: false,
+      // Set the privacy and URL overrides before Google's automatic first hit.
+      ga.gtag("set", {
         page_location: safePage, page_referrer: referral(),
         cookie_expires: lifetime, cookie_update: false,
         allow_google_signals: false, allow_ad_personalization_signals: false,
       });
+      // One configuration per document. The Google tag supplies the page view.
+      ga.gtag("config", id);
       const script = document.createElement("script");
       script.async = true;
       script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
       document.head.appendChild(script);
     } else {
       ga.gtag?.("consent", "update", { analytics_storage: "granted" });
-    }
-    if (!pageSent) {
-      pageSent = true;
-      emit("page_view", { page_location: safePage, page_referrer: referral() });
     }
   }
 
