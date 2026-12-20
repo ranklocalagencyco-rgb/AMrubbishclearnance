@@ -303,7 +303,7 @@ export const privacyPage: LegalPageData = {
           rows: [
             [
               "Google Analytics event and user data",
-              "Two months for event data. New activity can extend the retention period for a user identifier. Summary reports can remain available for longer.",
+              "Two months for event data and 14 months for user data. New activity restarts the user data period. Summary reports can remain available for longer.",
               "To see which pages help visitors get in touch and improve them",
             ],
             [
