@@ -15,7 +15,7 @@ export const houseClearance: ServicePageData = {
     eyebrow: "House clearance · Windsor and Berkshire",
     heading: "House Clearance Windsor",
     lead: "Full and part house clearances across Windsor, Berkshire and around 30 miles beyond, carried out by a licensed, insured local team. We do the lifting, the loading and the responsible disposal, whether you are clearing one room or a whole home.",
-    priceAnchor: "Free quotes, fixed before we start",
+    priceAnchor: `From ${fromPriceText} for a quarter load`,
     image: img.residentialRefurbBefore,
   },
   need: {
@@ -32,7 +32,7 @@ export const houseClearance: ServicePageData = {
   pricing: {
     heading: "How much does house clearance cost?",
     capsule:
-      "A house clearance is quoted for the house, not read off a list. Send photos of each room, the loft, the garage and the shed, or ask for a free walk-round, and you get one fixed figure covering labour, loading, transport and licensed disposal.",
+      `House clearance starts at ${fromPriceText} for a quarter load. For a whole house, send photos of each room, the loft, garage and shed, or ask for a free visit. We give you one written price for labour, loading, transport and licensed disposal.`,
     variant: "standard",
     note: "Photos are enough for most houses. If it is easier, we will come and walk round — free, and with no obligation to book.",
   },
@@ -96,7 +96,7 @@ export const houseClearance: ServicePageData = {
       {
         question: "How much does house clearance cost in Windsor?",
         answer:
-          "There is no fixed price for a house clearance, because no two houses hold the same amount. We quote each one individually from photos or a free walk-round, and the figure covers labour, loading, transport and licensed disposal, fixed in writing before we start. Only our wait and load service is sold at a published price, because it is sold by the load.",
+          `A quarter load starts at ${fromPriceText}. The cost of clearing the whole house depends on how much there is to take and how easy it is to get to the van. Send photos or book a free visit for a fixed written quote.`,
       },
       {
         question: "How long does it take to clear a house?",

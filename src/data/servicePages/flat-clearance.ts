@@ -14,7 +14,7 @@ export const flatClearance: ServicePageData = {
     eyebrow: "Flat clearance · Apartments and maisonettes",
     heading: "Flat Clearance Windsor",
     lead: "Flats, apartments and maisonettes cleared across Windsor, Berkshire and around 30 miles beyond by a licensed, insured local team who are used to stairs, lifts, shared entrances and tight parking. Carrying and loading are included in every load price, with any extra labour charged only at the published rate.",
-    priceAnchor: "Free quotes, fixed before we start",
+    priceAnchor: `From ${fromPriceText} for a quarter load`,
     image: img.mixedHouseholdPile,
   },
   need: {
@@ -31,7 +31,7 @@ export const flatClearance: ServicePageData = {
   pricing: {
     heading: "How much does flat clearance cost?",
     capsule:
-      "Every flat is quoted individually, from photos on WhatsApp or a free look round. The figure covers carrying — however many floors — loading, transport and licensed disposal, and it is fixed in writing before we start.",
+      `Flat clearance starts at ${fromPriceText} for a quarter load. Tell us which floor you’re on, whether there’s a lift and where we can park. We include the carry, loading, transport and licensed disposal in your written quote.`,
     variant: "standard",
     note: "Tell us the floor, the lift and the parking, and photographs are usually enough to price it. Carrying from upper floors is part of the price we quote, not an extra added on the day, and if access is genuinely difficult we say so in the quote, before you book.",
   },
@@ -93,7 +93,7 @@ export const flatClearance: ServicePageData = {
       {
         question: "How much does flat clearance cost?",
         answer:
-          "We quote each flat individually rather than working from a fixed price, because the contents, the floor and the access all change the job. Send photos on WhatsApp or ask for a free look round and you get one figure in writing, covering carrying, loading, transport and licensed disposal. Nothing is added on the day.",
+          `Prices start at ${fromPriceText} for a quarter load. For a whole flat, send photos on WhatsApp and tell us about stairs, lifts and parking. We can also visit for free and agree the price before work starts.`,
       },
       {
         question: "Do you charge extra for stairs?",

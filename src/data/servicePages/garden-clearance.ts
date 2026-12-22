@@ -15,7 +15,7 @@ export const gardenClearance: ServicePageData = {
     eyebrow: "Garden clearance · Windsor and Berkshire",
     heading: "Garden Clearance Windsor",
     lead: "Green waste, old fencing, shed contents, soil and rubble cleared from gardens across Windsor, Berkshire and around 30 miles beyond by a licensed, insured local team. We bag, carry and load everything ourselves, so you are not left with a pile by the gate.",
-    priceAnchor: "Free quotes, fixed before we start",
+    priceAnchor: `From ${fromPriceText} for a quarter load`,
     image: img.gardenRenovation,
   },
   need: {
@@ -31,7 +31,7 @@ export const gardenClearance: ServicePageData = {
   },
   pricing: {
     heading: "How much does garden clearance cost?",
-    capsule: `Mixed garden waste is quoted for your garden, from a photo of the pile or a free look round — cuttings compress, sheds do not, and a photograph tells us more than a room count. Clean soil and clean hardcore are the exception: they are heavy and uniform, so they carry a published rate of ${hardcoreRate} for hardcore and ${soilRate} for soil.`,
+    capsule: `Mixed garden waste starts at ${fromPriceText} for a quarter load. Send a photo of the pile with something beside it for scale, or arrange a free visit. Clean hardcore and clean soil are priced separately at ${hardcoreRate} and ${soilRate} respectively.`,
     variant: "garden",
     note: "Send a photo of the pile with something in shot for scale — a wheelie bin, a door, a person. Cutting, digging and dismantling are quoted separately from removal, so you can see what you are paying for; ask when you send the photos.",
   },
@@ -93,7 +93,7 @@ export const gardenClearance: ServicePageData = {
     items: [
       {
         question: "How much does garden clearance cost?",
-        answer: `Mixed garden waste is quoted for the garden in front of us rather than from a fixed price — send a photo of the pile with something for scale and we will price it, with cutting, loading and licensed disposal included. Clean soil and clean hardcore are the exception: they are charged at a published rate of ${hardcoreRate} for hardcore and ${soilRate} for soil.`,
+        answer: `A quarter load of mixed garden waste starts at ${fromPriceText}. A photo helps us price the cutting, loading and licensed disposal. Clean soil costs ${soilRate} and clean hardcore costs ${hardcoreRate}.`,
       },
       {
         question: "Do you take soil and rubble?",

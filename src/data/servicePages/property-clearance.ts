@@ -9,13 +9,13 @@ export const propertyClearance: ServicePageData = {
   slug: "property-clearance",
   meta: {
     title: `Property Clearance Windsor from ${fromPriceText}`,
-    description: `Property clearance in Windsor and Berkshire from ${fromPriceText} a load. Whole properties emptied for executors, agents and landlords, lofts and garages included.`,
+    description: `Property clearance in Windsor and Berkshire from ${fromPriceText} a quarter load. Whole properties emptied for executors, agents and landlords, lofts and garages included.`,
   },
   hero: {
     eyebrow: "Property clearance · Executors, solicitors, agents and landlords",
     heading: "Property Clearance Windsor",
     lead: "Whole properties emptied across Windsor, Berkshire and around 30 miles beyond by a licensed, insured local team: every room, the loft, the garage and the garden buildings, ready for sale, probate valuation or handover. We work from keys held by solicitors and agents, set valuables aside and confirm in writing when the property is clear.",
-    priceAnchor: "Free quotes, fixed before we start",
+    priceAnchor: `From ${fromPriceText} for a quarter load`,
     image: img.clutteredRoom,
   },
   need: {
@@ -32,7 +32,7 @@ export const propertyClearance: ServicePageData = {
   pricing: {
     heading: "How much does property clearance cost?",
     capsule:
-      "A whole property is quoted individually, from photos or a free walk-round, and the figure covers labour, loading, transport and licensed disposal. Executors, agents and landlords get it in writing before anything is moved, so it can go to the estate or the file as a single agreed cost.",
+      `Property clearance starts at ${fromPriceText} for a quarter load. We quote for the whole property from photos or a free visit. Executors, agents and landlords get one written figure covering labour, loading, transport and licensed disposal.`,
     variant: "standard",
     note: "Photos of each room and each outbuilding are enough for a fixed quote. If nobody local holds a key, we can survey and clear from key access and send photographs when it is empty.",
   },
@@ -121,7 +121,7 @@ export const propertyClearance: ServicePageData = {
       {
         question: "How much does it cost to clear a whole property?",
         answer:
-          "There is no fixed price for a property clearance — it depends entirely on what is inside. We quote the complete job in writing from photos or a free visit, covering labour, loading, transport and licensed disposal, and the figure does not change on the day. The survey covers the loft, the garage and the outbuildings as well as the rooms, so the price is for the whole site rather than for the parts that are easy to see.",
+          `A quarter load starts at ${fromPriceText}. The total depends on the contents and access. Show us the loft, garage and outbuildings as well as the main rooms so we can include everything in one written quote.`,
       },
       {
         question: "Do you clear garages, lofts and outbuildings?",

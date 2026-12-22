@@ -4,7 +4,7 @@
  * CLIENT-DIRECTED 2026-08-23. The load table used to be repeated on every service page under
  * a heading like "How much does house clearance cost?", which reads as a quote for the whole
  * house. It is not: the published load prices map 1:1 onto WAIT AND LOAD and nothing else.
- * Every other service is priced after a free survey or from photos.
+ * Five services share the quarter-load starting price. Quote the full job separately.
  *
  * So the list lives here once, and every other page links to it. The order below is the
  * client's: the load list first, then the itemised extras, then each service beneath the list
@@ -61,7 +61,7 @@ export const hero = {
   eyebrow: "Published prices",
   heading: "Clearance Prices",
   tagline: "Loading, transport and licensed disposal included.",
-  lead: `One page with every price on it. Wait and load runs off the published load list below. Clearances — houses, flats, offices, gardens — are quoted individually after a free survey or from photos you send us, because a price for "a house clearance" means nothing until we have seen what is in it.`,
+  lead: `House, flat, office and property clearances and mixed garden waste start at ${fromPriceText} for a quarter load. For a larger job, send photos or arrange a free visit. We’ll confirm the full price in writing before we start.`,
 };
 
 export const loadSection = {
@@ -83,8 +83,8 @@ export const matrixSection = {
   eyebrow: "Every service",
   heading: "What Each Service Costs",
   intro:
-    "Wait and load is charged straight off the list above. Everything else is quoted for the job in front of us — free, with no obligation, and fixed in writing before anyone starts.",
-  footnote: `Loading, transport and licensed disposal are included in every price. Services shown as ${QUOTE} are priced individually after a free survey or from your photos, and the price is fixed in writing before we start. Nothing changes on the day.`,
+    "The load list above covers wait and load. For clearances, use the starting prices below and ask for a quote for everything you need taken away.",
+  footnote: `Loading, transport and licensed disposal are included. For services marked ${QUOTE}, send us photos or arrange a free survey for a written price.`,
 };
 
 export const priceGroups: PriceGroup[] = [
@@ -109,10 +109,10 @@ export const priceGroups: PriceGroup[] = [
     intro:
       "Priced by the number of loads that leave the property, which we work out from photos or a free walk-round before quoting.",
     rows: [
-      { slug: "house-clearance", price: QUOTE, basis: SURVEY },
-      { slug: "flat-clearance", price: QUOTE, basis: SURVEY },
+      { slug: "house-clearance", price: fromPriceText, basis: "Quarter load. Full job quoted separately" },
+      { slug: "flat-clearance", price: fromPriceText, basis: "Quarter load. Full job quoted separately" },
       { slug: "end-of-tenancy-clearance", price: QUOTE, basis: SURVEY },
-      { slug: "property-clearance", price: QUOTE, basis: SURVEY },
+      { slug: "property-clearance", price: fromPriceText, basis: "Quarter load. Full job quoted separately" },
     ],
   },
   {
@@ -120,7 +120,7 @@ export const priceGroups: PriceGroup[] = [
     intro:
       "Quoted from a walk-round, a floor plan or a video, with waste transfer notes issued for every collection.",
     rows: [
-      { slug: "office-clearance", price: QUOTE, basis: SURVEY },
+      { slug: "office-clearance", price: fromPriceText, basis: "Quarter load. Full job quoted separately" },
       { slug: "commercial-clearance", price: QUOTE, basis: SURVEY },
     ],
   },
@@ -129,7 +129,7 @@ export const priceGroups: PriceGroup[] = [
     intro:
       "Mixed garden waste is quoted by load. Clean soil and clean hardcore are far heavier than general waste, so they are priced by weight instead.",
     rows: [
-      { slug: "garden-clearance", price: QUOTE, basis: SURVEY },
+      { slug: "garden-clearance", price: fromPriceText, basis: "Quarter load of mixed garden waste" },
       { label: "Clean hardcore", price: hardcoreRate, basis: "By weight, per load or ton" },
       { label: "Clean soil", price: soilRate, basis: "By weight, per load or ton" },
     ],
@@ -163,7 +163,7 @@ export const faq = {
   items: [
     {
       question: "Why is house clearance not a fixed price?",
-      answer: `Because two houses of the same size can hold completely different amounts. Clearance is priced by the number of loads that leave the property, so a fixed figure published in advance would be a guess. We look at photos or come out for a free walk-round, work out the loads, and give you one price for the whole job before anything is moved.`,
+      answer: `A quarter load starts at ${fromPriceText}. Two houses with the same number of bedrooms can need very different numbers of loads. Send photos or arrange a free visit so we can quote for the whole house.`,
     },
     {
       question: "What does subject to survey actually mean?",
@@ -179,7 +179,7 @@ export const faq = {
     },
     {
       question: "Which jobs are charged at the published load prices?",
-      answer: `Wait and load, and single items or part loads. Those are the jobs where you are simply buying space in the van, so the list applies directly: ${fromPriceText} for a quarter load up to ${fullPriceText} for a full load, with loading and licensed disposal included.`,
+      answer: `The full list applies to wait and load, single items and part loads, from ${fromPriceText} for a quarter load to ${fullPriceText} for a full load. House, flat, office and property clearances and mixed garden waste share the quarter-load starting price. We quote separately for the whole job.`,
     },
     {
       question: "What is the fastest way to get a price?",

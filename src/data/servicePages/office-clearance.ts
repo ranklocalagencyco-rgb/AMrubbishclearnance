@@ -8,13 +8,13 @@ export const officeClearance: ServicePageData = {
   slug: "office-clearance",
   meta: {
     title: `Office Clearance Windsor from ${fromPriceText}`,
-    description: `Office clearance in Windsor and Berkshire from ${fromPriceText} a load. Desks, chairs, IT and filing removed by a licensed carrier, with waste transfer notes.`,
+    description: `Office clearance in Windsor and Berkshire from ${fromPriceText} a quarter load. Desks, chairs, IT and filing removed by a licensed carrier, with waste transfer notes.`,
   },
   hero: {
     eyebrow: "Office clearance · Windsor and Berkshire",
     heading: "Office Clearance Windsor",
     lead: "Office furniture, IT equipment and fit-out waste cleared from workplaces across Windsor, Berkshire and around 30 miles beyond by a licensed, insured commercial waste carrier. We work to your lease dates and outside your working hours, so the business keeps running while the space is emptied.",
-    priceAnchor: "Free surveys, fixed prices in writing",
+    priceAnchor: `From ${fromPriceText} for a quarter load`,
     image: img.officeBulkBags,
   },
   need: {
@@ -31,7 +31,7 @@ export const officeClearance: ServicePageData = {
   pricing: {
     heading: "How much does office clearance cost?",
     capsule:
-      "Office clearance is quoted after a free survey, or from photos and a simple inventory if that is quicker. You get one fixed figure covering labour, loading, transport and licensed disposal, with waste transfer notes issued for the whole job.",
+      `Office clearance starts at ${fromPriceText} for a quarter load. Send photos and a list of what needs to go, or book a free survey. Your written quote includes labour, loading, transport and licensed disposal. We provide waste transfer notes.`,
     variant: "standard",
     note: "A floor plan, a photo of each area or a walk-round video is enough for a fixed quote. Out-of-hours and weekend work is quoted the same way.",
   },
@@ -94,7 +94,7 @@ export const officeClearance: ServicePageData = {
       {
         question: "How much does office clearance cost?",
         answer:
-          "Office clearance is priced after a free survey, or from photos and an inventory if that suits you better. The quote is one fixed figure covering labour, loading, transport and licensed disposal, and it does not change on the day. We do not publish a fixed office price because a serviced room and a whole floor are not the same job.",
+          `A quarter load starts at ${fromPriceText}. For a complete office, we check the furniture, equipment and access before quoting. Photos and a list of items usually help, or you can arrange a free survey.`,
       },
       {
         question: "Do you dispose of IT equipment and electricals?",
